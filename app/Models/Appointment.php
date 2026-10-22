@@ -15,7 +15,7 @@ class Appointment extends Model
 
     use HasUuids;
 
-    protected $fillable = ['patient_id', 'doctor_id', 'service_id', 'starts_at', 'ends_at', 'notes'];
+    protected $fillable = ['patient_id', 'doctor_id', 'service_id', 'starts_at', 'ends_at', 'notes','status'];
 
     /**
      * @return BelongsTo<User, $this>
