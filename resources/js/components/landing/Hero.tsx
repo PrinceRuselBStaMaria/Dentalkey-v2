@@ -4,10 +4,10 @@ import { CalendarDays, MapPin } from 'lucide-react';
 export default function Hero() {
     return (
         <section
-            className="border-b border-brand-100 bg-azure-surface"
+            className="flex border-b border-brand-100 bg-azure-surface lg:min-h-[calc(100svh-4rem)]"
             data-purpose="hero-section"
         >
-            <div className="mx-auto max-w-7xl px-4 pt-14 pb-20 sm:px-6 lg:px-8 lg:pt-20 lg:pb-28">
+            <div className="mx-auto flex w-full max-w-7xl items-center px-4 pt-14 pb-20 sm:px-6 lg:px-8 lg:pt-20 lg:pb-28">
                 <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
                     <div className="lg:col-span-6">
                         <h1 className="max-w-xl font-display text-4xl leading-[1.05] font-semibold tracking-[-0.015em] text-brand-950 sm:text-5xl xl:text-6xl">

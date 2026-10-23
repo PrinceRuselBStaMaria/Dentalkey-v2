@@ -15,15 +15,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-     // User::factory(10)->create();
-    $this->call(RoleSeeder::class);
-    
-    $user = User::factory()->create([
-        'name' => 'Test User',
-        'email' => 'test@example.com',
-        'password' => bcrypt('password'), // <--- Add this
-    ]);
-    
-    $user->assignRole('admin');
+        // User::factory(10)->create();
+        $this->call(RoleSeeder::class);
+
+        $user = User::factory()->create([
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+            'password' => bcrypt('password'), // <--- Add this
+        ]);
+
+        $user->assignRole('admin');
     }
 }
