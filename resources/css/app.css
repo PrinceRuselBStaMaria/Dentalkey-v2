@@ -13,6 +13,27 @@
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 
+    --color-brand-50: #F0F7FF;
+    --color-brand-100: #E0EFFF;
+    --color-brand-200: #BAE0FF;
+    --color-brand-300: #7CC4FA;
+    --color-brand-400: #38A3F8;
+    --color-brand-500: #0C83EB;
+    --color-brand-600: #0065CA;
+    --color-brand-700: #0051A4;
+    --color-brand-800: #074586;
+    --color-brand-900: #0C3A6E;
+    --color-brand-950: #082346;
+
+    --color-azure-surface: #F4F9FD;
+    --color-azure-card: #FFFFFF;
+    --color-azure-darkcard: #0c2e59;
+    --color-azure-darknavy: #051933;
+
+    --shadow-glow-cyan: 0 0 45px -10px rgba(56, 189, 248, 0.45);
+    --shadow-glass: 0 8px 32px 0 rgba(12, 58, 110, 0.08);
+    --shadow-premium: 0 20px 40px -15px rgba(2, 44, 94, 0.07);
+
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
