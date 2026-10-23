@@ -18,6 +18,19 @@ class Appointment extends Model
     protected $fillable = ['patient_id', 'doctor_id', 'service_id', 'starts_at', 'ends_at', 'notes', 'status'];
 
     /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'starts_at' => 'datetime',
+            'ends_at' => 'datetime',
+        ];
+    }
+
+    /**
      * @return BelongsTo<User, $this>
      */
     public function patient(): BelongsTo

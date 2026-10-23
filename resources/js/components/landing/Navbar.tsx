@@ -1,46 +1,129 @@
 import { Link } from '@inertiajs/react';
+import { Menu } from 'lucide-react';
+import {
+    Sheet,
+    SheetClose,
+    SheetContent,
+    SheetDescription,
+    SheetTitle,
+    SheetTrigger,
+} from '@/components/ui/sheet';
+
+const navLinks = [
+    { label: 'About', href: '#about' },
+    { label: 'Treatments', href: '#services' },
+    { label: 'Clinicians', href: '#specialists' },
+    { label: 'Stories', href: '#testimonials' },
+    { label: 'FAQ', href: '#faq' },
+];
 
 export default function Navbar() {
     return (
-        <header
-            className="w-full px-8 lg:px-14 py-6 flex items-center justify-between z-30 bg-white/90 backdrop-blur-md sticky top-0 border-b border-slate-100"
-            id="site-header"
-        >
-            <a className="flex items-center gap-2 group" data-purpose="brand-logo" href="#">
-                <svg className="w-7 h-7 text-brand-600" fill="none" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                        d="M16 4C11.5817 4 8 7.58172 8 12C8 17.5 11 22 13.5 26.5C14.2 27.8 15.1 28 16 28C16.9 28 17.8 27.8 18.5 26.5C21 22 24 17.5 24 12C24 7.58172 20.4183 4 16 4Z"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinejoin="round"
-                    />
-                    <path d="M16 9V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                    <circle cx="16" cy="21" r="1.5" fill="currentColor" />
-                </svg>
-                <span className="text-xl font-bold tracking-tight text-brand-950 font-sans">
-                    Celestia <span className="text-brand-600 font-semibold">Smiles</span>
-                </span>
-            </a>
-            <nav className="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
-                <a className="hover:text-brand-600 transition-colors" href="#about">About Us</a>
-                <a className="hover:text-brand-600 transition-colors" href="#services">Services</a>
-                <a className="hover:text-brand-600 transition-colors" href="#specialists">Specialists</a>
-                <a className="hover:text-brand-600 transition-colors" href="#calculator">Calculator</a>
-                <a className="hover:text-brand-600 transition-colors" href="#testimonials">Testimonials</a>
-            </nav>
-            <div className="flex items-center space-x-6">
-                <a className="hidden sm:inline-block text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors" href="#location">
-                    Contact
-                </a>
+        <header className="sticky top-0 z-40 border-b border-brand-100 bg-white/90 px-4 backdrop-blur-md sm:px-8 lg:px-14">
+            <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6">
                 <Link
-                    href="/login"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition-all"
+                    className="group flex min-h-11 items-center gap-2.5 rounded-md"
+                    href="/"
+                    aria-label="Celestia Smiles — home"
                 >
-                    <span>Consultation</span>
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                        <path d="M14 5l7 7m0 0l-7 7m7-7H3" strokeLinecap="round" strokeLinejoin="round" />
+                    <svg
+                        aria-hidden="true"
+                        className="h-7 w-7 text-brand-600"
+                        fill="none"
+                        viewBox="0 0 32 32"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <path
+                            d="M16 4C11.5817 4 8 7.58172 8 12C8 17.5 11 22 13.5 26.5C14.2 27.8 15.1 28 16 28C16.9 28 17.8 27.8 18.5 26.5C21 22 24 17.5 24 12C24 7.58172 20.4183 4 16 4Z"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinejoin="round"
+                        />
+                        <path
+                            d="M16 9V17"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                        />
+                        <circle cx="16" cy="21" r="1.5" fill="currentColor" />
                     </svg>
+                    <span className="font-display text-lg font-semibold tracking-[-0.01em] text-brand-950">
+                        Celestia{' '}
+                        <span className="font-semibold text-brand-600">
+                            Smiles
+                        </span>
+                    </span>
                 </Link>
+
+                <nav aria-label="Sections" className="hidden md:block">
+                    <ul className="flex items-center gap-7 text-sm font-medium text-slate-600">
+                        {navLinks.map((link) => (
+                            <li key={link.href}>
+                                <a
+                                    className="inline-flex min-h-11 items-center rounded-md transition-colors hover:text-brand-700"
+                                    href={link.href}
+                                >
+                                    {link.label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+
+                <div className="flex items-center gap-2 sm:gap-4">
+                    <Link
+                        href="/login"
+                        className="hidden min-h-11 items-center rounded-full bg-brand-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-700 sm:inline-flex"
+                    >
+                        Book a consultation
+                    </Link>
+
+                    <Sheet>
+                        <SheetTrigger
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-brand-100 text-brand-900 transition-colors hover:bg-brand-50 md:hidden"
+                            aria-label="Open menu"
+                        >
+                            <Menu aria-hidden="true" className="h-5 w-5" />
+                        </SheetTrigger>
+                        <SheetContent
+                            side="right"
+                            className="w-80 border-brand-100 bg-azure-surface"
+                        >
+                            <SheetTitle className="px-6 pt-6 text-left text-base font-bold text-brand-950">
+                                Celestia Smiles
+                            </SheetTitle>
+                            <SheetDescription className="sr-only">
+                                Section navigation and booking
+                            </SheetDescription>
+                            <nav aria-label="Sections" className="px-2">
+                                <ul className="flex flex-col gap-1 text-base font-medium text-brand-900">
+                                    {navLinks.map((link) => (
+                                        <li key={link.href}>
+                                            <SheetClose asChild>
+                                                <a
+                                                    className="flex min-h-12 items-center rounded-lg px-4 transition-colors hover:bg-brand-50"
+                                                    href={link.href}
+                                                >
+                                                    {link.label}
+                                                </a>
+                                            </SheetClose>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </nav>
+                            <div className="mt-auto px-6 pb-8">
+                                <SheetClose asChild>
+                                    <Link
+                                        href="/login"
+                                        className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brand-600 px-5 text-sm font-semibold text-white"
+                                    >
+                                        Book a consultation
+                                    </Link>
+                                </SheetClose>
+                            </div>
+                        </SheetContent>
+                    </Sheet>
+                </div>
             </div>
         </header>
     );

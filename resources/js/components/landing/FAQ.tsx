@@ -1,62 +1,61 @@
+import { ChevronDown } from 'lucide-react';
+
+const questions = [
+    {
+        question: 'Do you accept dental insurance?',
+        answer: 'We work as an out-of-network concierge provider for most major PPO plans. Our billing team files claims for you and gives you a written estimate before any treatment starts.',
+    },
+    {
+        question: 'How do you keep treatment comfortable?',
+        answer: 'Computerised wand anaesthesia, nitrous oxide where it helps, and calibrated micro-instruments. You keep a hand-signal stop protocol for the whole visit.',
+    },
+    {
+        question: 'Can I book a same-day appointment?',
+        answer: 'Yes. We reserve daily slots for cracked veneers, broken bridges, and acute pain. Call the concierge line and you will speak to someone on the clinical team.',
+    },
+    {
+        question: 'What is your cancellation policy?',
+        answer: 'Each clinician sees one patient per suite at a time, so we ask for 48 hours notice to move an appointment. Late cancellations are charged at half the visit fee.',
+    },
+];
+
 export default function FAQ() {
     return (
-        <section className="py-20 bg-slate-50 border-t border-slate-200/70" data-purpose="faq-section">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-12">
-                    <span className="text-xs font-bold uppercase tracking-widest text-brand-600">GOT QUESTIONS?</span>
-                    <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-950 mt-2">
-                        Frequently Asked Questions
+        <section
+            className="scroll-mt-20 bg-azure-surface"
+            data-purpose="faq-section"
+            id="faq"
+        >
+            <div className="mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+                <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+                    <h2 className="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-brand-950 sm:text-4xl lg:col-span-7">
+                        Questions we get before booking
                     </h2>
-                    <p className="text-slate-600 mt-2 text-sm">
-                        Transparent answers on dental insurance coverage, pain-free sedation, and our office guarantees.
+                    <p className="max-w-sm text-base leading-relaxed text-slate-600 lg:col-span-5">
+                        If yours is not here, the concierge line answers during
+                        opening hours.
                     </p>
                 </div>
-                {/* FAQ Items Container */}
-                <div className="space-y-4">
-                    <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                        <details className="group" open>
-                            <summary className="flex justify-between items-center font-bold text-sm text-slate-900 cursor-pointer list-none">
-                                <span>Do you accept dental insurance plans?</span>
-                                <span className="transition group-open:rotate-180 text-brand-600">▾</span>
+
+                <div className="mt-12 border-t border-brand-200">
+                    {questions.map((item, index) => (
+                        <details
+                            className="group border-b border-brand-200"
+                            key={item.question}
+                            open={index === 0}
+                        >
+                            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 text-base font-semibold text-brand-950 transition-colors hover:text-brand-700 [&::-webkit-details-marker]:hidden">
+                                {item.question}
+                                <ChevronDown
+                                    aria-hidden="true"
+                                    className="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-180"
+                                />
                             </summary>
-                            <p className="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
-                                Yes. We work as an out-of-network concierge provider for most major PPO insurances (Delta Dental, MetLife, Cigna, Guardian, Aetna). Our billing team handles all claim submissions for direct reimbursement and provides 100% upfront, transparent fee estimates before starting any procedure.
+                            <p className="max-w-[65ch] pb-5 text-sm leading-relaxed text-slate-600">
+                                {item.answer}
                             </p>
                         </details>
-                    </div>
-                    <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                        <details className="group">
-                            <summary className="flex justify-between items-center font-bold text-sm text-slate-900 cursor-pointer list-none">
-                                <span>How do you guarantee pain-free dental treatments?</span>
-                                <span className="transition group-open:rotate-180 text-brand-600">▾</span>
-                            </summary>
-                            <p className="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
-                                We combine computerized wand-delivery anesthesia (no needle pinch sensation), nitrous oxide relaxation, and calibrated micro-instruments. You remain relaxed and in complete control with hand-signal stop protocols throughout your visit.
-                            </p>
-                        </details>
-                    </div>
-                    <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                        <details className="group">
-                            <summary className="flex justify-between items-center font-bold text-sm text-slate-900 cursor-pointer list-none">
-                                <span>Can I book emergency or same-day appointments?</span>
-                                <span className="transition group-open:rotate-180 text-brand-600">▾</span>
-                            </summary>
-                            <p className="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
-                                Yes. We reserve daily priority slots for aesthetic and acute tooth trauma (cracked veneers, acute discomfort, or broken bridges). Call our direct concierge line at +1 (800) 555-CARE for immediate intake.
-                            </p>
-                        </details>
-                    </div>
-                    <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                        <details className="group">
-                            <summary className="flex justify-between items-center font-bold text-sm text-slate-900 cursor-pointer list-none">
-                                <span>What is your cancellation and rescheduling policy?</span>
-                                <span className="transition group-open:rotate-180 text-brand-600">▾</span>
-                            </summary>
-                            <p className="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
-                                Because we assign our doctors exclusively to one patient per penthouse suite at a time, we respectfully request at least 48 hours notice for schedule adjustments.
-                            </p>
-                        </details>
-                    </div>
+                    ))}
                 </div>
             </div>
         </section>

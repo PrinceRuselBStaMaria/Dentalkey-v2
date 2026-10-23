@@ -1,6 +1,8 @@
 <?php
 
+use App\Models\Appointment;
 use App\Models\User;
+use Inertia\Testing\AssertableInertia as Assert;
 
 test('guests are redirected to the login page', function () {
     $response = $this->get(route('dashboard'));
@@ -13,4 +15,47 @@ test('authenticated users can visit the dashboard', function () {
 
     $response = $this->get(route('dashboard'));
     $response->assertOk();
+});
+
+test('the dashboard summarises the clinic day', function () {
+    $user = User::factory()->create();
+    $this->actingAs($user);
+
+    Appointment::factory()->create([
+        'starts_at' => now()->setTime(10, 0),
+        'ends_at' => now()->setTime(10, 30),
+    ]);
+
+    Appointment::factory()->create([
+        'starts_at' => now()->addDays(2)->setTime(14, 0),
+        'ends_at' => now()->addDays(2)->setTime(14, 30),
+    ]);
+
+    $response = $this->get(route('dashboard'));
+
+    $response->assertInertia(fn (Assert $page) => $page
+        ->component('dashboard')
+        ->where('stats.appointmentsToday', 1)
+        ->where('stats.clinicians', 2)
+        ->has('todaySchedule', 1)
+        ->where('todaySchedule.0.service', fn ($service) => is_string($service))
+    );
+});
+
+test('cancelled appointments are left out of the day schedule', function () {
+    $user = User::factory()->create();
+    $this->actingAs($user);
+
+    Appointment::factory()->create([
+        'starts_at' => now()->setTime(10, 0),
+        'ends_at' => now()->setTime(10, 30),
+        'status' => 'cancelled',
+    ]);
+
+    $response = $this->get(route('dashboard'));
+
+    $response->assertInertia(fn (Assert $page) => $page
+        ->where('stats.appointmentsToday', 1)
+        ->has('todaySchedule', 0)
+    );
 });

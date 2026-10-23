@@ -9,24 +9,27 @@
 
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        var(--font-karla), ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 
-    --color-brand-50: #F0F7FF;
-    --color-brand-100: #E0EFFF;
-    --color-brand-200: #BAE0FF;
-    --color-brand-300: #7CC4FA;
-    --color-brand-400: #38A3F8;
-    --color-brand-500: #0C83EB;
-    --color-brand-600: #0065CA;
-    --color-brand-700: #0051A4;
+    --font-display:
+        var(--font-fraunces), ui-serif, Georgia, 'Times New Roman', serif;
+
+    --color-brand-50: #f0f7ff;
+    --color-brand-100: #e0efff;
+    --color-brand-200: #bae0ff;
+    --color-brand-300: #7cc4fa;
+    --color-brand-400: #38a3f8;
+    --color-brand-500: #0c83eb;
+    --color-brand-600: #0065ca;
+    --color-brand-700: #0051a4;
     --color-brand-800: #074586;
-    --color-brand-900: #0C3A6E;
+    --color-brand-900: #0c3a6e;
     --color-brand-950: #082346;
 
-    --color-azure-surface: #F4F9FD;
-    --color-azure-card: #FFFFFF;
+    --color-azure-surface: #f4f9fd;
+    --color-azure-card: #ffffff;
     --color-azure-darkcard: #0c2e59;
     --color-azure-darknavy: #051933;
 
@@ -158,7 +161,51 @@
         @apply border-border;
     }
 
+    html {
+        scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+    }
+
     body {
         @apply bg-background text-foreground;
+        caret-color: var(--color-brand-600);
+        text-rendering: optimizeLegibility;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        text-wrap: balance;
+    }
+
+    p,
+    li,
+    blockquote,
+    dd,
+    figcaption {
+        text-wrap: pretty;
+    }
+
+    ::selection {
+        background-color: var(--color-brand-600);
+        color: #ffffff;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brand-500);
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+
+    * {
+        scrollbar-color: var(--color-brand-200) transparent;
+        scrollbar-width: thin;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
     }
 }

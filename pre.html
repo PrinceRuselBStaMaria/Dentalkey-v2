@@ -1,0 +1,851 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Celestia Smiles — Luxury Orthodontic &amp; Aesthetic Dental Studio</title>
+<!-- Fonts: Plus Jakarta Sans & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F0F7FF',
+              100: '#E0EFFF',
+              200: '#BAE0FF',
+              300: '#7CC4FA',
+              400: '#38A3F8',
+              500: '#0C83EB',
+              600: '#0065CA',
+              700: '#0051A4',
+              800: '#074586',
+              900: '#0C3A6E',
+              950: '#082346',
+            },
+            azure: {
+              surface: '#F4F9FD',
+              card: '#FFFFFF',
+              darkcard: '#0c2e59',
+              darknavy: '#051933',
+            }
+          },
+          boxShadow: {
+            'glow-cyan': '0 0 45px -10px rgba(56, 189, 248, 0.45)',
+            'glass': '0 8px 32px 0 rgba(12, 58, 110, 0.08)',
+            'premium': '0 20px 40px -15px rgba(2, 44, 94, 0.07)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for Luxury Effects -->
+<style data-purpose="custom-typography">
+    body {
+      font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+      -webkit-font-smoothing: antialiased;
+    }
+    .watermark-text {
+      user-select: none;
+      pointer-events: none;
+    }
+  </style>
+<style data-purpose="glow-and-glass">
+    .glass-nav {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.88);
+    }
+    .glass-navy-card {
+      background: linear-gradient(135deg, rgba(14, 46, 88, 0.95) 0%, rgba(8, 30, 60, 0.98) 100%);
+      box-shadow: 0 25px 50px -12px rgba(8, 35, 70, 0.45);
+    }
+    .crystalline-glow {
+      filter: drop-shadow(0 0 35px rgba(56, 189, 248, 0.5));
+    }
+    .crystal-gradient-mesh {
+      background: radial-gradient(circle at 50% 50%, rgba(186, 224, 255, 0.28) 0%, rgba(255, 255, 255, 0) 70%);
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFD] text-slate-800 font-sans selection:bg-brand-500 selection:text-white">
+<!-- BEGIN: MainHeader -->
+<header class="w-full px-8 lg:px-14 py-6 flex items-center justify-between z-30 bg-white/90 backdrop-blur-md sticky top-0 border-b border-slate-100" id="site-header">
+  <a class="flex items-center gap-2 group" data-purpose="brand-logo" href="#">
+    <svg class="w-7 h-7 text-brand-600" fill="none" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 4C11.5817 4 8 7.58172 8 12C8 17.5 11 22 13.5 26.5C14.2 27.8 15.1 28 16 28C16.9 28 17.8 27.8 18.5 26.5C21 22 24 17.5 24 12C24 7.58172 20.4183 4 16 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M16 9V17" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      <circle cx="16" cy="21" r="1.5" fill="currentColor"></circle>
+    </svg>
+    <span class="text-xl font-bold tracking-tight text-brand-950 font-sans">Celestia <span class="text-brand-600 font-semibold">Smiles</span></span>
+  </a>
+  <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+    <a class="hover:text-brand-600 transition-colors" href="#about">About Us</a>
+    <a class="hover:text-brand-600 transition-colors" href="#services">Services</a>
+    <a class="hover:text-brand-600 transition-colors" href="#specialists">Specialists</a>
+    <a class="hover:text-brand-600 transition-colors" href="#calculator">Calculator</a>
+    <a class="hover:text-brand-600 transition-colors" href="#testimonials">Testimonials</a>
+  </nav>
+  <div class="flex items-center space-x-6">
+    <a class="hidden sm:inline-block text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors" href="#location">Contact</a>
+    <a class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition-all" href="#calculator">
+      <span class="">Consultation</span>
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </a>
+  </div>
+</header>
+<!-- END: MainHeader -->
+<main>
+<!-- BEGIN: HeroSection -->
+<section class="relative pt-12 pb-24 lg:pt-20 lg:pb-32 overflow-hidden crystal-gradient-mesh" data-purpose="hero-section">
+<!-- Background Giant Watermark Typography -->
+<div class="watermark-text absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[7rem] sm:text-[11rem] lg:text-[14rem] font-black text-brand-500/[0.035] tracking-tight whitespace-nowrap z-0">
+        Celestia Smiles — Soft. Defined.
+      </div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<!-- Left Column: Bold Headline & Ethos -->
+<div class="lg:col-span-4 text-left space-y-6">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100/70 border border-brand-200 text-brand-800 text-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>
+              Manhattan Flagship Penthouse
+            </div>
+<h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-950 leading-[1.08]">
+              Not all smiles need fixing, some need <span class="bg-gradient-to-r from-brand-600 to-cyan-500 bg-clip-text text-transparent">vision</span>
+</h1>
+<p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-md">
+              We’re a premium orthodontic and aesthetic studio crafting confident smiles for those who settle for nothing ordinary.
+            </p>
+</div>
+<!-- Center Column: Holographic 3D Tooth Artwork -->
+<div class="lg:col-span-4 flex justify-center items-center py-6 lg:py-0">
+<div class="relative w-72 h-80 sm:w-80 sm:h-96 flex items-center justify-center">
+<!-- Radial background aura -->
+<div class="absolute inset-0 bg-gradient-to-b from-cyan-300/30 via-brand-400/20 to-transparent rounded-full blur-3xl transform scale-90"></div>
+<!-- Crystalline Tooth Visual Render -->
+<div class="relative z-10 w-full h-full flex items-center justify-center crystalline-glow group">
+<svg class="w-64 sm:w-72 h-auto drop-shadow-2xl transition-transform duration-700 ease-out group-hover:scale-105" fill="none" viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient gradientUnits="userSpaceOnUse" id="toothGrad" x1="50" x2="280" y1="20" y2="360">
+<stop offset="0%" stop-color="#E1F4FF" stop-opacity="0.95"></stop>
+<stop offset="35%" stop-color="#70C5FF" stop-opacity="0.75"></stop>
+<stop offset="65%" stop-color="#2589EB" stop-opacity="0.85"></stop>
+<stop offset="100%" stop-color="#084E96" stop-opacity="0.92"></stop>
+</linearGradient>
+<linearGradient gradientUnits="userSpaceOnUse" id="facetHighlight" x1="90" x2="210" y1="40" y2="280">
+<stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"></stop>
+<stop offset="50%" stop-color="#a8e2ff" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#ffffff" stop-opacity="0.1"></stop>
+</linearGradient>
+<filter height="140%" id="innerGlow" width="140%" x="-20%" y="-20%">
+<feGaussianBlur result="blur" stdDeviation="8"></feGaussianBlur>
+<feComposite in2="SourceAlpha" k2="-1" k3="1" operator="arithmetic"></feComposite>
+</filter>
+</defs>
+<!-- Outer Anatomical Tooth Crown & Roots -->
+<path d="M70 120 C50 60, 110 30, 140 38 C155 42, 165 42, 180 38 C210 30, 270 60, 250 120 C240 160, 245 200, 235 260 C230 290, 215 350, 195 350 C180 350, 175 300, 168 250 C162 210, 158 210, 152 250 C145 300, 140 350, 125 350 C105 350, 90 290, 85 260 C75 200, 80 160, 70 120 Z" fill="url(#toothGrad)" stroke="#B3E5FC" stroke-linejoin="round" stroke-width="2.5"></path>
+<!-- Crystalline Optical Inner Refraction Lines -->
+<path d="M100 110 C120 70, 145 75, 160 90 C175 75, 200 70, 220 110 C205 160, 195 240, 185 300 M135 300 C125 240, 115 160, 100 110" fill="none" opacity="0.65" stroke="url(#facetHighlight)" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M125 55 C145 90, 175 90, 195 55" opacity="0.75" stroke="#FFFFFF" stroke-linecap="round" stroke-width="3"></path>
+<path d="M140 130 Q160 170 180 130" fill="none" opacity="0.5" stroke="#7FE0FF" stroke-width="1.8"></path>
+<circle cx="120" cy="115" fill="#FFFFFF" opacity="0.9" r="3.5"></circle>
+<circle cx="205" cy="105" fill="#FFFFFF" opacity="0.8" r="2.5"></circle>
+<circle cx="160" cy="190" fill="#E1F7FF" opacity="0.6" r="2"></circle>
+</svg>
+</div>
+</div>
+</div>
+<!-- Right Column: Micro Tagline & Schedule Pill -->
+<div class="lg:col-span-4 flex flex-col items-start lg:items-end text-left lg:text-right space-y-6">
+<h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-brand-950 leading-[1.12]">
+              Luxury care made personal
+            </h2>
+<div class="flex flex-col sm:flex-row items-center gap-3">
+<a class="inline-flex items-center gap-3 px-6 py-3.5 rounded-full text-base font-semibold text-white bg-gradient-to-r from-brand-600 via-brand-500 to-sky-600 hover:shadow-xl hover:shadow-brand-500/30 transition-all duration-200" href="#location">
+<svg class="w-5 h-5 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Schedule a visit</span>
+</a>
+</div>
+<p class="text-xs text-slate-500 tracking-wide font-medium">
+              Private Penthouse Suites • Zero Waiting Room • Complimentary Valet
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: AboutAndStatsSection -->
+<section class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" data-purpose="about-section" id="about">
+<div class="glass-navy-card rounded-3xl p-8 sm:p-12 lg:p-16 text-white relative overflow-hidden">
+<!-- Subtle background clinic graphic motif -->
+<div class="absolute -right-20 -bottom-20 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="relative z-10 max-w-3xl space-y-5 mb-14">
+<div class="inline-block text-xs uppercase font-extrabold tracking-widest text-cyan-300 bg-white/10 px-3 py-1 rounded-md">
+            ABOUT US
+          </div>
+<h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
+            Unveil excellence. Discover the Celestia Smiles difference.
+          </h2>
+<p class="text-slate-300 text-base sm:text-lg leading-relaxed font-light">
+            At Celestia Smiles, we believe that your smile deserves more than just care — it deserves celebration. Our board-certified experts offer a spa-like, comforting experience paired with cutting-edge digital and orthodontic treatments.
+          </p>
+</div>
+<!-- 4-Column Stat Tiles -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 relative z-10">
+<!-- Stat 1 -->
+<div class="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm hover:bg-white/10 transition-colors">
+<div class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-2">12+</div>
+<div class="text-xs sm:text-sm text-cyan-200 font-medium tracking-wide">Years of excellence</div>
+</div>
+<!-- Stat 2 -->
+<div class="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm hover:bg-white/10 transition-colors">
+<div class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-2">99%</div>
+<div class="text-xs sm:text-sm text-cyan-200 font-medium tracking-wide">Patient satisfaction rate</div>
+</div>
+<!-- Stat 3 -->
+<div class="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm hover:bg-white/10 transition-colors">
+<div class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-2">4,741 +</div>
+<div class="text-xs sm:text-sm text-cyan-200 font-medium tracking-wide">Smiles transformed</div>
+</div>
+<!-- Stat 4 -->
+<div class="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm hover:bg-white/10 transition-colors">
+<div class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-2">6</div>
+<div class="text-xs sm:text-sm text-cyan-200 font-medium tracking-wide">Certified specialists</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: AboutAndStatsSection -->
+<!-- BEGIN: ServicesSection -->
+<section class="py-20 lg:py-28" data-purpose="services-section" id="services">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-14">
+<span class="text-xs font-bold uppercase tracking-widest text-brand-600">SERVICES &amp; TREATMENTS</span>
+<h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-950 mt-3 tracking-tight">
+          Expert care for every smile
+        </h2>
+<p class="text-slate-600 mt-4 max-w-2xl mx-auto text-base">
+          We offer a full spectrum of treatments — each tailored to elevate your health, confidence, and natural organic beauty.
+        </p>
+</div>
+<!-- 5-Card Service Showcase -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-5">
+<!-- Service Card 1 -->
+<div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-premium flex flex-col justify-between hover:border-brand-300 hover:-translate-y-1 transition-all duration-300 group">
+<div>
+<div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-5 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<div class="text-[10px] uppercase font-bold tracking-wider text-slate-400 mb-1">Aesthetics</div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition-colors">Porcelain Veneers &amp; Bonding</h3>
+<p class="text-xs text-slate-500 mt-3 leading-relaxed">
+                Ultra-thin handcrafted ceramic laminates designed digitally to correct contour, spacing, and permanent shade.
+              </p>
+</div>
+<div class="pt-6 border-t border-slate-100 mt-6 flex items-center justify-between text-[11px] font-semibold text-slate-600">
+<span class="">Duration: 2 Visits</span>
+<span class="text-brand-700 bg-brand-50 px-2 py-0.5 rounded">Custom Plan</span>
+</div>
+</div>
+<!-- Service Card 2 -->
+<div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-premium flex flex-col justify-between hover:border-brand-300 hover:-translate-y-1 transition-all duration-300 group">
+<div>
+<div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-5 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<div class="text-[10px] uppercase font-bold tracking-wider text-slate-400 mb-1">Alignment</div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition-colors">Orthodontics &amp; Clear Aligners</h3>
+<p class="text-xs text-slate-500 mt-3 leading-relaxed">
+                Discrete transparent aligners engineered with 3D virtual movement tracking for seamless daily lifestyle alignment.
+              </p>
+</div>
+<div class="pt-6 border-t border-slate-100 mt-6 flex items-center justify-between text-[11px] font-semibold text-slate-600">
+<span class="">Free 3D Scan</span>
+<span class="text-brand-700 bg-brand-50 px-2 py-0.5 rounded">Flexible Plans</span>
+</div>
+</div>
+<!-- Service Card 3 (Signature Featured) -->
+<div class="bg-gradient-to-b from-brand-900 to-brand-950 text-white rounded-2xl p-6 shadow-xl relative ring-2 ring-cyan-400/50 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300 group">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-cyan-400 to-brand-500 text-brand-950 font-black text-[9px] uppercase tracking-widest px-3 py-0.5 rounded-full shadow-md">
+              SIGNATURE
+            </div>
+<div>
+<div class="w-12 h-12 rounded-xl bg-white/10 text-cyan-300 flex items-center justify-center mb-5 group-hover:bg-cyan-400 group-hover:text-brand-950 transition-colors">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<div class="text-[10px] uppercase font-bold tracking-wider text-cyan-300 mb-1">Restoration</div>
+<h3 class="text-lg font-bold text-white">Precision Implantology</h3>
+<p class="text-xs text-slate-300 mt-3 leading-relaxed font-light">
+                3D guided navigated surgery restoring full bite strength and lifelike ceramic crown aesthetics with lifetime warranty.
+              </p>
+</div>
+<div class="pt-6 border-t border-white/10 mt-6 flex items-center justify-between text-[11px] font-medium text-cyan-200">
+<span class="">Sedation Ready</span>
+<span class="text-white font-bold underline decoration-cyan-400 underline-offset-4">Consultation →</span>
+</div>
+</div>
+<!-- Service Card 4 -->
+<div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-premium flex flex-col justify-between hover:border-brand-300 hover:-translate-y-1 transition-all duration-300 group">
+<div>
+<div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-5 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<div class="text-[10px] uppercase font-bold tracking-wider text-slate-400 mb-1">Enamel Polish</div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition-colors">Laser Teeth Whitening</h3>
+<p class="text-xs text-slate-500 mt-3 leading-relaxed">
+                Non-invasive gentle photothermal illumination lifting up to 8 shades of deep stains in a single 60-minute relaxing session.
+              </p>
+</div>
+<div class="pt-6 border-t border-slate-100 mt-6 flex items-center justify-between text-[11px] font-semibold text-slate-600">
+<span class="">Duration: 60 min</span>
+<span class="text-brand-700 font-bold">From $199</span>
+</div>
+</div>
+<!-- Service Card 5 -->
+<div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-premium flex flex-col justify-between hover:border-brand-300 hover:-translate-y-1 transition-all duration-300 group">
+<div>
+<div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-5 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<div class="text-[10px] uppercase font-bold tracking-wider text-slate-400 mb-1">Gentle Endodontics</div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition-colors">Pain-Free Root Canal</h3>
+<p class="text-xs text-slate-500 mt-3 leading-relaxed">
+                Preserve your natural tooth with 3D high-magnification microscope precision and instant tranquilizing anesthesia.
+              </p>
+</div>
+<div class="pt-6 border-t border-slate-100 mt-6 flex items-center justify-between text-[11px] font-semibold text-slate-600">
+<span class="">Instant Relief</span>
+<span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Ins. Covered</span>
+</div>
+</div>
+</div>
+<!-- Center CTA Button -->
+<div class="mt-12 text-center">
+<a class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 shadow-md shadow-brand-600/30 hover:scale-105 transition-all" href="#specialists">
+<span class="">Schedule Specialist Evaluation</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</a>
+</div>
+</div>
+</section>
+<!-- END: ServicesSection -->
+<!-- BEGIN: ExperienceWorkflowSection -->
+<section class="py-20 bg-gradient-to-b from-white to-brand-50/40 border-y border-brand-100/50" data-purpose="workflow-section">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="text-xs font-bold uppercase tracking-widest text-brand-600">THE SEAMLESS EXPERIENCE</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-brand-950 mt-2">
+            How simple luxury dental care should be
+          </h2>
+<p class="text-slate-600 mt-3 text-sm">
+            No endless phone menus, paperwork clipboards, or sterile dread. Reserve your penthouse chair in 3 easy steps.
+          </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Step 1 -->
+<div class="bg-white p-8 rounded-2xl border border-brand-100 shadow-sm relative">
+<span class="inline-block px-3 py-1 rounded-lg bg-brand-50 text-brand-700 font-extrabold text-sm mb-4">01</span>
+<h3 class="text-lg font-bold text-slate-900 mb-2">Digital Consultation &amp; Booking</h3>
+<p class="text-xs text-slate-500 leading-relaxed">
+              Create your patient profile under 60 seconds online. Select your preferred doctor, time slot, and transparent self-pay or insurance estimate.
+            </p>
+<div class="mt-6 flex items-center text-xs font-semibold text-brand-600 gap-1.5">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="">Takes under 1 minute</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-white p-8 rounded-2xl border border-brand-100 shadow-sm relative">
+<span class="inline-block px-3 py-1 rounded-lg bg-brand-50 text-brand-700 font-extrabold text-sm mb-4">02</span>
+<h3 class="text-lg font-bold text-slate-900 mb-2">Relax in Spa-Level Comfort</h3>
+<p class="text-xs text-slate-500 leading-relaxed">
+              Step into our aromatherapy lounge. Enjoy ceiling entertainment displays, noise-cancelling headphones, and completely gentle, needle-free micro-numbing.
+            </p>
+<div class="mt-6 flex items-center text-xs font-semibold text-brand-600 gap-1.5">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="">Zero clinic anxiety guarantee</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-white p-8 rounded-2xl border border-brand-100 shadow-sm relative">
+<span class="inline-block px-3 py-1 rounded-lg bg-brand-50 text-brand-700 font-extrabold text-sm mb-4">03</span>
+<h3 class="text-lg font-bold text-slate-900 mb-2">Walk Out Radiating Confidence</h3>
+<p class="text-xs text-slate-500 leading-relaxed">
+              Instant digital review of your 3D before-and-after scans. Receive direct WhatsApp/SMS access to your personal clinical concierge and aftercare kit.
+            </p>
+<div class="mt-6 flex items-center text-xs font-semibold text-brand-600 gap-1.5">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="">Direct 24/7 doctor follow-up</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ExperienceWorkflowSection -->
+<!-- BEGIN: SpecialistsSection -->
+<section class="py-20 lg:py-28" data-purpose="specialists-section" id="specialists">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+<div>
+<span class="text-xs font-bold uppercase tracking-widest text-brand-600">MEET OUR CLINICIANS</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-brand-950 mt-2">
+              The minds behind your smile
+            </h2>
+<p class="text-slate-600 mt-2 text-sm max-w-xl">
+              Our team brings together Ivy-league training, empathetic care, and cutting-edge digital dentistry to ensure a soothing journey.
+            </p>
+</div>
+<div class="mt-6 md:mt-0">
+<a class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-800" href="#location">
+<span class="">View all 8 specialists</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+</div>
+<!-- Clinicians Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Specialist 1: Dr. David Wilson -->
+<div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-premium flex flex-col justify-between group hover:shadow-xl transition-all">
+<div>
+<div class="relative h-64 overflow-hidden bg-slate-100">
+<img alt="Dr. David Wilson, DMD" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvhf3bhyE1Mng4atabN1yBJvpPFsW4Y9WQhvfN1swZF7MD6lsgp2-2-XwYcM8Ks6MnpPpPqdi4k9LuCgeX5RHFSo8MLsxqMgyTkXjgrmzQvQI67x6rZ3usW3jUD3pl2CbsS8HF2_G6VBAGfbMTaiOOMkkNu7q053GXdbtCwJfEBGjCRymCzA69lIR-Wz02C5Qw1elQTwXA0RZ4qsfMKJxvra068gJ92ph8ZJNutuiobg5G8L83lEFw5g">
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-800 shadow-sm">
+                  Orthodontist &amp; Surgeon
+                </div>
+<div class="absolute top-3 right-3 bg-brand-900/90 text-cyan-300 backdrop-blur-md px-2 py-0.5 rounded text-[11px] font-bold flex items-center gap-1">
+<span class="">★</span> 4.98
+                </div>
+</div>
+<div class="p-6">
+<h3 class="text-lg font-bold text-slate-900">Dr. David Wilson, DMD</h3>
+<p class="text-xs text-brand-600 font-semibold mb-3">Harvard School of Dental Medicine</p>
+<p class="text-xs text-slate-500 leading-relaxed">
+                  Specialist in 3D-guided implant restoration and minimally-invasive porcelain veneer smile rejuvenations. Practicing since 2014.
+                </p>
+</div>
+</div>
+<div class="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between">
+<span class="text-[11px] text-slate-400">Next Slot: <strong class="text-slate-700">Today, 3:30 PM</strong></span>
+<a class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white hover:bg-brand-700 transition" href="#location">Book Visit</a>
+</div>
+</div>
+<!-- Specialist 2: Dr. Sarah Chen -->
+<div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-premium flex flex-col justify-between group hover:shadow-xl transition-all">
+<div>
+<div class="relative h-64 overflow-hidden bg-slate-100">
+<img alt="Dr. Sarah Chen, DDS" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOl4K-GlKN14qVn1fkKoZzynJw8picfKn2czleTzzqhsdZBoAPeqsHNkOUrrVXKCar18zs1fLDIckTQ-5t6ExvzSTrjYDWTkJfhqXGQ2Z_X4m4xyzqjN1elz7d1A8KfGSnRGnTmIoX15E-zlIbgDupu19GlStKyfEa43s6YHerkH4VT9qazAeK3KS-iCNYgEYmADqRMZc6VHVbSdmxvnDpLRg0yax31qa09IFO-yPKBAbOJ_tvEG2Fpg">
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-800 shadow-sm">
+                  Clear Aligner Lead
+                </div>
+<div class="absolute top-3 right-3 bg-brand-900/90 text-cyan-300 backdrop-blur-md px-2 py-0.5 rounded text-[11px] font-bold flex items-center gap-1">
+<span class="">★</span> 4.99
+                </div>
+</div>
+<div class="p-6">
+<h3 class="text-lg font-bold text-slate-900">Dr. Sarah Chen, DDS</h3>
+<p class="text-xs text-brand-600 font-semibold mb-3">Columbia University College of Dentistry</p>
+<p class="text-xs text-slate-500 leading-relaxed">
+                  Over 11+ years guiding children and adults to balanced, symmetrical smiles using predictive aligner mechanics.
+                </p>
+</div>
+</div>
+<div class="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between">
+<span class="text-[11px] text-slate-400">Next Slot: <strong class="text-slate-700">Tomorrow, 10:00 AM</strong></span>
+<a class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white hover:bg-brand-700 transition" href="#location">Book Visit</a>
+</div>
+</div>
+<!-- Specialist 3: Dr. Elena Rostova -->
+<div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-premium flex flex-col justify-between group hover:shadow-xl transition-all">
+<div>
+<div class="relative h-64 overflow-hidden bg-slate-100">
+<img alt="Dr. Elena Rostova, DDS" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDesVHnifQVzp4sef68IOxuULiXbZb69vJNkQX0w9juhR5kIrxxkcZUMx6KUUNHsJTLrMi_LDcBi1D_Fr6g-uDKFgk4XnQmG5XvbJB92pOI1PWwU0unxVWsYvbk3fUYsnyQiiss73cIMGYTr7zOxt0Ip1QF2rtgds1bBarq8SRU09nYgdd_0ACH_jRO6APAYp5ifxhG3UmtrWVB_XKtuoQ1ILRcYJZFPbdozQ0kqZ7O6Ican_NsoGyaMw">
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-800 shadow-sm">
+                  Endodontist &amp; Microsurgeon
+                </div>
+<div class="absolute top-3 right-3 bg-brand-900/90 text-cyan-300 backdrop-blur-md px-2 py-0.5 rounded text-[11px] font-bold flex items-center gap-1">
+<span class="">★</span> 4.97
+                </div>
+</div>
+<div class="p-6">
+<h3 class="text-lg font-bold text-slate-900">Dr. Elena Rostova, DDS, MS</h3>
+<p class="text-xs text-brand-600 font-semibold mb-3">UCSF Dental Microsurgery Fellow</p>
+<p class="text-xs text-slate-500 leading-relaxed">
+                  Pioneer in gentle ultrasonic root preservation and single-visit restorations with over 6,000 successful pain-free procedures.
+                </p>
+</div>
+</div>
+<div class="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between">
+<span class="text-[11px] text-slate-400">Next Slot: <strong class="text-slate-700">Thursday, 1:15 PM</strong></span>
+<a class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white hover:bg-brand-700 transition" href="#location">Book Visit</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: SpecialistsSection -->
+<!-- BEGIN: InteractiveCalculatorSection -->
+
+<!-- END: InteractiveCalculatorSection -->
+<!-- BEGIN: TestimonialsSection -->
+<section class="py-20 lg:py-28" data-purpose="testimonials-section" id="testimonials">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-xl mx-auto mb-16">
+<span class="text-xs font-bold uppercase tracking-widest text-brand-600">REAL STORIES, REAL SMILES</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-brand-950 mt-2">
+            Witness the transformation
+          </h2>
+<p class="text-slate-600 mt-2 text-sm">
+            Nothing speaks louder than the words and radiating smiles of patients who once dreaded the dental chair.
+          </p>
+</div>
+<!-- Featured Case: Christina's Transformation -->
+<div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-premium mb-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-5 space-y-4">
+<span class="text-[11px] font-bold text-brand-600 uppercase tracking-widest bg-brand-50 px-2.5 py-1 rounded-md">
+                Aesthetic Dentistry Case #1042
+              </span>
+<h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
+                Christina’s smile, completely transformed
+              </h3>
+<p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                “Christina felt self-conscious about gaps and uneven enamel edges. She wanted a natural, luminous radiance that still felt authentically like her own — just more confident and balanced.”
+              </p>
+<div class="space-y-1.5 pt-2">
+<div class="text-xs font-bold text-slate-800">WHAT WE PERFORMED:</div>
+<ul class="text-xs text-slate-500 space-y-1">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span> Digital smile design with 3D virtual simulation</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span> Zero-drilling micro enamel smoothing</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span> Placement of 8 bespoke ultra-thin porcelain veneers</li>
+</ul>
+</div>
+<div class="pt-4 text-xs text-slate-400">
+                Timeframe: <span class="font-bold text-slate-700">2 Visits</span> • Lead: <span class="font-bold text-slate-700">Dr. David Wilson</span>
+</div>
+</div>
+<!-- Before & After Comparison Showcase -->
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Before / After Smile Split -->
+<div class="relative rounded-2xl overflow-hidden shadow-md bg-slate-100 group">
+<img alt="Before and after dental veneer alignment" class="w-full h-64 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHBijgE-j3EfBmltYEh-VQdKpHb-tRceZITeEEmq0dR1TaLRjknFCYh-CO-tWQKdrxi9eiux2Ie20XG2siMunmQWIZVOt0d9JdBd93SBwUDthrSTz1inYeFV9839IHgHfL2ywVozP-Ia9XimblbBBefAClvY8phxli_bbdqczLbOKWvt1ifY6LK_Opqpxdzga66rEJOAgQckCziVZx4F2WSPNDvA8etaIlQeA5-arU7__djHVa0b8nzw">
+<div class="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded">
+                  BEFORE
+                </div>
+<div class="absolute top-3 right-3 bg-brand-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">
+                  AFTER
+                </div>
+<div class="absolute inset-y-0 left-1/2 w-0.5 bg-white/80 shadow-md"></div>
+<div class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-white/90 text-[10px] font-bold px-2 py-0.5 rounded-full text-slate-800 shadow">
+                  Interactive Result
+                </div>
+</div>
+<!-- Portrait After Transformation -->
+<div class="relative rounded-2xl overflow-hidden shadow-md bg-slate-100">
+<img alt="Smiling happy patient Christina" class="w-full h-64 object-cover object-top" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDN4o8ftH6BIr6TtJ7jrpuSxac1oVbIBRNkTLft3PvRYDckODHCx1Q42conZCUugeZ0E3JV2Qrv9Vqv9oJ42m7uW79NRA9h9XQQCXeRKY4tmFK83qNmdYqlwcl3AMJHddVMioNH9iW7o0uU0ixxKRXTv1Upgsoyc45Olx9hczDWCwb2tU_UtoP5ySnc9zZG7vyk_r03cK40RLDNuDz8-KM5IFt968IU6PEZg1FG7iO92BUJ484ZrHipjA">
+<div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent p-4 text-white">
+<p class="text-xs font-medium italic">“I finally smile without covering my mouth. It changed my life.”</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 3 Patient Testimonial Quote Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-3">
+<div class="flex text-amber-400 text-sm">★★★★★</div>
+<p class="text-xs text-slate-600 leading-relaxed italic">
+              “I avoided the dentist for 7 years out of sheer dread. Dr. Chen and the Celestia team completely rewrote that trauma. No lectures, zero pain during deep laser cleaning, and Netflix with noise-canceling headphones!”
+            </p>
+<div class="pt-3 border-t border-slate-100 flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-xs">KL</div>
+<div>
+<div class="text-xs font-bold text-slate-900">Kendra Lawson</div>
+<div class="text-[10px] text-emerald-600 font-semibold">Verified Patient • Invisalign</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-3">
+<div class="flex text-amber-400 text-sm">★★★★★</div>
+<p class="text-xs text-slate-600 leading-relaxed italic">
+              “Booking was unbelievably easy. I cracked a front molar on Sunday night, saw Dr. Wilson Monday morning, and had chipped teeth restored under 45 minutes with perfect shade color matching.”
+            </p>
+<div class="pt-3 border-t border-slate-100 flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-xs">DM</div>
+<div>
+<div class="text-xs font-bold text-slate-900">David Miller</div>
+<div class="text-[10px] text-emerald-600 font-semibold">Verified Patient • Cosmetic Bonding</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-3">
+<div class="flex text-amber-400 text-sm">★★★★★</div>
+<p class="text-xs text-slate-600 leading-relaxed italic">
+              “Their clinic feels like an upscale boutique spa rather than a medical office. Zero waiting room delays. The root canal was 100% pain-free — I genuinely almost fell asleep in the chair!”
+            </p>
+<div class="pt-3 border-t border-slate-100 flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-xs">AR</div>
+<div>
+<div class="text-xs font-bold text-slate-900">Alisha Ramos</div>
+<div class="text-[10px] text-emerald-600 font-semibold">Verified Patient • Endodontics</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: TestimonialsSection -->
+<!-- BEGIN: FAQSection -->
+<section class="py-20 bg-slate-50 border-t border-slate-200/70" data-purpose="faq-section">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+<span class="text-xs font-bold uppercase tracking-widest text-brand-600">GOT QUESTIONS?</span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-brand-950 mt-2">
+            Frequently Asked Questions
+          </h2>
+<p class="text-slate-600 mt-2 text-sm">
+            Transparent answers on dental insurance coverage, pain-free sedation, and our office guarantees.
+          </p>
+</div>
+<!-- FAQ Items Container -->
+<div class="space-y-4">
+<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+<details class="group" open="">
+<summary class="flex justify-between items-center font-bold text-sm text-slate-900 cursor-pointer list-none">
+<span class="">Do you accept dental insurance plans?</span>
+<span class="transition group-open:rotate-180 text-brand-600">▾</span>
+</summary>
+<p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                Yes. We work as an out-of-network concierge provider for most major PPO insurances (Delta Dental, MetLife, Cigna, Guardian, Aetna). Our billing team handles all claim submissions for direct reimbursement and provides 100% upfront, transparent fee estimates before starting any procedure.
+              </p>
+</details>
+</div>
+<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+<details class="group">
+<summary class="flex justify-between items-center font-bold text-sm text-slate-900 cursor-pointer list-none">
+<span class="">How do you guarantee pain-free dental treatments?</span>
+<span class="transition group-open:rotate-180 text-brand-600">▾</span>
+</summary>
+<p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                We combine computerized wand-delivery anesthesia (no needle pinch sensation), nitrous oxide relaxation, and calibrated micro-instruments. You remain relaxed and in complete control with hand-signal stop protocols throughout your visit.
+              </p>
+</details>
+</div>
+<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+<details class="group">
+<summary class="flex justify-between items-center font-bold text-sm text-slate-900 cursor-pointer list-none">
+<span class="">Can I book emergency or same-day appointments?</span>
+<span class="transition group-open:rotate-180 text-brand-600">▾</span>
+</summary>
+<p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                Yes. We reserve daily priority slots for aesthetic and acute tooth trauma (cracked veneers, acute discomfort, or broken bridges). Call our direct concierge line at +1 (800) 555-CARE for immediate intake.
+              </p>
+</details>
+</div>
+<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+<details class="group">
+<summary class="flex justify-between items-center font-bold text-sm text-slate-900 cursor-pointer list-none">
+<span class="">What is your cancellation and rescheduling policy?</span>
+<span class="transition group-open:rotate-180 text-brand-600">▾</span>
+</summary>
+<p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                Because we assign our doctors exclusively to one patient per penthouse suite at a time, we respectfully request at least 48 hours notice for schedule adjustments.
+              </p>
+</details>
+</div>
+</div>
+</div>
+</section>
+<!-- END: FAQSection -->
+<!-- BEGIN: LocationMapSection -->
+<section class="py-20 lg:py-24" data-purpose="location-map-section" id="location">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="bg-brand-950 text-white rounded-3xl overflow-hidden shadow-2xl border border-brand-800 grid grid-cols-1 lg:grid-cols-12">
+<!-- Location Info Column -->
+<div class="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-between space-y-8">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 text-cyan-300 text-xs font-bold mb-4">
+<span class="w-2 h-2 rounded-full bg-cyan-400"></span> Flagship Aesthetic Penthouse
+              </div>
+<h2 class="text-3xl font-extrabold text-white tracking-tight">Celestia Smiles Studio</h2>
+<p class="text-slate-300 text-xs sm:text-sm mt-3 leading-relaxed">
+                Equipped with underground valet validation parking, fully ADA-accessible facilities, private treatment suites, and a calming rooftop garden lounge.
+              </p>
+<div class="mt-8 space-y-4 text-xs">
+<div class="flex items-start gap-3">
+<div class="w-7 h-7 rounded-lg bg-white/10 text-cyan-300 flex items-center justify-center shrink-0 mt-0.5">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<strong class="text-white block">Physical Address</strong>
+<span class="text-slate-300">450 Avenue of the Americas, Penthouse Suite 700<br>New York, NY 10011</span>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-7 h-7 rounded-lg bg-white/10 text-cyan-300 flex items-center justify-center shrink-0 mt-0.5">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<strong class="text-white block">Opening Hours</strong>
+<span class="text-slate-300">Monday - Friday: 8:00 AM - 7:00 PM<br>Saturday: 9:00 AM - 4:00 PM<br><em class="text-cyan-300 not-italic">Sunday: Reserved for VIP surgical appointments</em></span>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-7 h-7 rounded-lg bg-white/10 text-cyan-300 flex items-center justify-center shrink-0 mt-0.5">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<strong class="text-white block">VIP Direct Concierge</strong>
+<span class="text-cyan-200">+1 (800) 555-CARE • hello@celestiasmiles.com</span>
+</div>
+</div>
+</div>
+</div>
+<div>
+<a class="inline-block w-full text-center py-3.5 px-6 rounded-xl font-bold text-xs uppercase tracking-wider text-brand-950 bg-gradient-to-r from-cyan-300 via-sky-300 to-brand-300 hover:brightness-110 shadow-lg transition" href="#calculator">
+                Reserve VIP Suite Visit
+              </a>
+</div>
+</div>
+<!-- Stylized Architectural Map Container -->
+<div class="lg:col-span-7 bg-slate-900 relative min-h-[380px] flex items-center justify-center overflow-hidden border-t lg:border-t-0 lg:border-l border-white/10">
+<!-- Simulated Stylized Dark Map Grid -->
+<div class="absolute inset-0 opacity-40 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:20px_20px]"></div>
+<svg class="absolute inset-0 w-full h-full text-slate-800" xmlns="http://www.w3.org/2000/svg">
+<!-- Simulated NYC Manhattan Street Grid Lines -->
+<line stroke="#1e293b" stroke-width="2" x1="0" x2="100%" y1="20%" y2="20%"></line>
+<line stroke="#1e293b" stroke-width="2" x1="0" x2="100%" y1="40%" y2="40%"></line>
+<line stroke="#334155" stroke-width="3" x1="0" x2="100%" y1="60%" y2="60%"></line>
+<line stroke="#1e293b" stroke-width="2" x1="0" x2="100%" y1="80%" y2="80%"></line>
+<line stroke="#1e293b" stroke-width="2" x1="25%" x2="25%" y1="0" y2="100%"></line>
+<line stroke="#334155" stroke-width="3" x1="50%" x2="50%" y1="0" y2="100%"></line>
+<line stroke="#1e293b" stroke-width="2" x1="75%" x2="75%" y1="0" y2="100%"></line>
+</svg>
+<!-- Location Marker Pin -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="flex items-center gap-2 bg-brand-900/95 border border-cyan-400 text-white px-4 py-2 rounded-xl shadow-2xl backdrop-blur-md animate-bounce">
+<span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+<span class="text-xs font-bold">Celestia Smiles Studio</span>
+<span class="text-[10px] text-cyan-200 border-l border-white/20 pl-2">Free 2-Hour Garage Valet Available</span>
+</div>
+<div class="w-3 h-3 bg-cyan-400 rotate-45 -mt-1.5 shadow-md"></div>
+<div class="w-8 h-2 bg-black/50 rounded-full blur-[2px] mt-2"></div>
+</div>
+<!-- Compass Motif -->
+<div class="absolute bottom-4 right-4 text-slate-500 font-mono text-[10px] tracking-widest flex items-center gap-1">
+<span class="">LAT 40.7381° N</span> • <span class="">LONG 73.9984° W</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: LocationMapSection -->
+</main>
+<!-- BEGIN: MainFooter -->
+<footer class="bg-azure-darknavy text-white pt-16 pb-12 border-t border-brand-900" data-purpose="site-footer">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
+<!-- Brand & Mission Col -->
+<div class="lg:col-span-2 space-y-4">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-brand-500 flex items-center justify-center text-white">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 8c0 3.5 1.5 6 2 9.5.5 3.5 2 4.5 4 4.5s3.5-1 4-4.5c.5-3.5 2-6 2-9.5 0-3.5-2.5-6-6-6Z"></path></svg>
+</div>
+<span class="text-xl font-black tracking-tight text-white">Celestia<span class="text-brand-400">Smiles</span></span>
+</div>
+<p class="text-xs text-slate-400 max-w-sm leading-relaxed">
+            Elevating dental care to an art form. Modern aesthetic dentistry, board-certified orthodontics, and gentle restorative comfort in New York.
+          </p>
+<div class="pt-2 flex items-center space-x-3 text-xs text-slate-400">
+<a class="hover:text-cyan-300" href="#">Instagram</a>
+<span class="">•</span>
+<a class="hover:text-cyan-300" href="#">LinkedIn</a>
+<span class="">•</span>
+<a class="hover:text-cyan-300" href="#">YouTube</a>
+</div>
+</div>
+<!-- Links: Treatments -->
+<div class="space-y-3">
+<div class="text-xs font-bold uppercase tracking-wider text-white">Treatments</div>
+<ul class="space-y-2 text-xs text-slate-400">
+<li class=""><a class="hover:text-cyan-300 transition" href="#services">Clear Aligners &amp; Invisalign</a></li>
+<li class=""><a class="hover:text-cyan-300 transition" href="#services">Porcelain Ceramic Veneers</a></li>
+<li class=""><a class="hover:text-cyan-300 transition" href="#services">Precision 3D Implants</a></li>
+<li class=""><a class="hover:text-cyan-300 transition" href="#services">Deluxe Laser Whitening</a></li>
+<li class=""><a class="hover:text-cyan-300 transition" href="#services">Painless Root Canal Therapy</a></li>
+<li class=""><a class="hover:text-cyan-300 transition" href="#services">Microscopic Endodontics</a></li>
+</ul>
+</div>
+<!-- Links: Patient Hub -->
+<div class="space-y-3">
+<div class="text-xs font-bold uppercase tracking-wider text-white">Patient Hub</div>
+<ul class="space-y-2 text-xs text-slate-400">
+<li class=""><a class="hover:text-cyan-300 transition" href="#location">Schedule Consultation</a></li>
+<li class=""><a class="hover:text-cyan-300 transition" href="#specialists">Our Board Specialists</a></li>
+<li class=""><a class="hover:text-cyan-300 transition" href="#testimonials">Before &amp; After Gallery</a></li>
+<li class=""><a class="hover:text-cyan-300 transition" href="#calculator">Insurance &amp; Financing</a></li>
+<li class=""><a class="hover:text-cyan-300 transition" href="#about">Sterilization Standards</a></li>
+<li class=""><a class="hover:text-cyan-300 transition" href="#location">VIP Patient Suites</a></li>
+</ul>
+</div>
+<!-- Emergency & Hours -->
+<div class="space-y-3">
+<div class="text-xs font-bold uppercase tracking-wider text-white">Emergency Care</div>
+<p class="text-xs text-slate-400 leading-relaxed">
+            24/7 dedicated line for trauma, chipped teeth, and acute pain relief.
+          </p>
+<div class="text-base font-extrabold text-cyan-300 tracking-wide">
+            +1 (800) 555-CARE
+          </div>
+<div class="text-[11px] text-slate-500 pt-1">
+            ADA Member #94201 • NY State Board of Dentistry
+          </div>
+</div>
+</div>
+<!-- Legal / Copyright Bottom Bar -->
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+<div class="">
+          © <span id="current-year" class="">2026</span> Celestia Smiles Dental Studio. All rights reserved.
+        </div>
+<div class="flex space-x-6">
+<a class="hover:text-slate-400" href="#">Privacy Policy</a>
+<a class="hover:text-slate-400" href="#">Terms of Service</a>
+<a class="hover:text-slate-400" href="#">HIPAA Compliance</a>
+<a class="hover:text-slate-400" href="#">Accessibility Statement</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- END: MainFooter -->
+<!-- Script for Year & Micro Interactivity -->
+<script data-purpose="dynamic-year">
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+
+
+
+
+</body></html>

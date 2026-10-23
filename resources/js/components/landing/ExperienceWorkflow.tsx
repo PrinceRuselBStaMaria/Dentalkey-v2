@@ -1,62 +1,56 @@
+const steps = [
+    {
+        title: 'Book the scan',
+        description:
+            'Choose a clinician and a time online. The form takes about a minute, and you get the estimate before you confirm.',
+    },
+    {
+        title: 'See the plan',
+        description:
+            'Your 3D scan is reviewed with you on screen. You leave with a written plan, the timeline, and the full cost.',
+    },
+    {
+        title: 'Start treatment',
+        description:
+            'One clinician, one suite, for every visit. Aftercare is a direct line to the person who did the work.',
+    },
+];
+
 export default function ExperienceWorkflow() {
     return (
-        <section className="py-20 bg-gradient-to-b from-white to-brand-50/40 border-y border-brand-100/50" data-purpose="workflow-section">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center max-w-2xl mx-auto mb-16">
-                    <span className="text-xs font-bold uppercase tracking-widest text-brand-600">THE SEAMLESS EXPERIENCE</span>
-                    <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-950 mt-2">
-                        How simple luxury dental care should be
+        <section
+            className="border-y border-brand-100 bg-white"
+            data-purpose="workflow-section"
+        >
+            <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+                <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+                    <h2 className="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-brand-950 sm:text-4xl lg:col-span-6 lg:text-5xl">
+                        Three steps, no paperwork
                     </h2>
-                    <p className="text-slate-600 mt-3 text-sm">
-                        No endless phone menus, paperwork clipboards, or sterile dread. Reserve your penthouse chair in 3 easy steps.
+                    <p className="max-w-md text-base leading-relaxed text-slate-600 lg:col-span-5 lg:col-start-8">
+                        Nothing about booking should feel like a dental office.
+                        This part takes ten minutes of your time.
                     </p>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {/* Step 1 */}
-                    <div className="bg-white p-8 rounded-2xl border border-brand-100 shadow-sm relative">
-                        <span className="inline-block px-3 py-1 rounded-lg bg-brand-50 text-brand-700 font-extrabold text-sm mb-4">01</span>
-                        <h3 className="text-lg font-bold text-slate-900 mb-2">Digital Consultation &amp; Booking</h3>
-                        <p className="text-xs text-slate-500 leading-relaxed">
-                            Create your patient profile under 60 seconds online. Select your preferred doctor, time slot, and transparent self-pay or insurance estimate.
-                        </p>
-                        <div className="mt-6 flex items-center text-xs font-semibold text-brand-600 gap-1.5">
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-                            </svg>
-                            <span>Takes under 1 minute</span>
-                        </div>
-                    </div>
 
-                    {/* Step 2 */}
-                    <div className="bg-white p-8 rounded-2xl border border-brand-100 shadow-sm relative">
-                        <span className="inline-block px-3 py-1 rounded-lg bg-brand-50 text-brand-700 font-extrabold text-sm mb-4">02</span>
-                        <h3 className="text-lg font-bold text-slate-900 mb-2">Relax in Spa-Level Comfort</h3>
-                        <p className="text-xs text-slate-500 leading-relaxed">
-                            Step into our aromatherapy lounge. Enjoy ceiling entertainment displays, noise-cancelling headphones, and completely gentle, needle-free micro-numbing.
-                        </p>
-                        <div className="mt-6 flex items-center text-xs font-semibold text-brand-600 gap-1.5">
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-                            </svg>
-                            <span>Zero clinic anxiety guarantee</span>
-                        </div>
-                    </div>
-
-                    {/* Step 3 */}
-                    <div className="bg-white p-8 rounded-2xl border border-brand-100 shadow-sm relative">
-                        <span className="inline-block px-3 py-1 rounded-lg bg-brand-50 text-brand-700 font-extrabold text-sm mb-4">03</span>
-                        <h3 className="text-lg font-bold text-slate-900 mb-2">Walk Out Radiating Confidence</h3>
-                        <p className="text-xs text-slate-500 leading-relaxed">
-                            Instant digital review of your 3D before-and-after scans. Receive direct WhatsApp/SMS access to your personal clinical concierge and aftercare kit.
-                        </p>
-                        <div className="mt-6 flex items-center text-xs font-semibold text-brand-600 gap-1.5">
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-                            </svg>
-                            <span>Direct 24/7 doctor follow-up</span>
-                        </div>
-                    </div>
-                </div>
+                <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+                    {steps.map((step, index) => (
+                        <li
+                            className="border-t border-brand-200 pt-6"
+                            key={step.title}
+                        >
+                            <span className="text-sm font-semibold text-brand-700 tabular-nums">
+                                0{index + 1}
+                            </span>
+                            <h3 className="mt-4 font-display text-xl font-semibold tracking-[-0.01em] text-brand-950">
+                                {step.title}
+                            </h3>
+                            <p className="mt-3 max-w-[42ch] text-sm leading-relaxed text-slate-600">
+                                {step.description}
+                            </p>
+                        </li>
+                    ))}
+                </ol>
             </div>
         </section>
     );

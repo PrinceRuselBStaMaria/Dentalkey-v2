@@ -1,82 +1,125 @@
 import { Link } from '@inertiajs/react';
 
+const treatmentLinks = [
+    { label: 'Clear aligners', href: '#services' },
+    { label: 'Porcelain veneers', href: '#services' },
+    { label: 'Implant restoration', href: '#services' },
+    { label: 'Laser whitening', href: '#services' },
+    { label: 'Root canal therapy', href: '#services' },
+];
+
+const studioLinks = [
+    { label: 'About the studio', href: '#about' },
+    { label: 'Our clinicians', href: '#specialists' },
+    { label: 'Patient stories', href: '#testimonials' },
+    { label: 'Visit and parking', href: '#location' },
+    { label: 'Common questions', href: '#faq' },
+];
+
 export default function Footer() {
     return (
-        <footer className="bg-azure-darknavy text-white pt-16 pb-12 border-t border-brand-900" data-purpose="site-footer">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
-                    {/* Brand & Mission Col */}
-                    <div className="lg:col-span-2 space-y-4">
-                        <div className="flex items-center gap-2.5">
-                            <div className="w-7 h-7 rounded-lg bg-brand-500 flex items-center justify-center text-white">
-                                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+        <footer
+            className="bg-azure-darknavy text-white"
+            data-purpose="site-footer"
+        >
+            <div className="mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-6 lg:px-8">
+                <div className="grid gap-10 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-12">
+                    <div className="lg:col-span-5">
+                        <Link
+                            className="inline-flex min-h-11 items-center gap-2.5 rounded-md font-display text-lg font-semibold tracking-[-0.01em]"
+                            href="/"
+                        >
+                            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500 text-white">
+                                <svg
+                                    aria-hidden="true"
+                                    className="h-4 w-4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    viewBox="0 0 24 24"
+                                >
                                     <path d="M12 2C8.5 2 6 4.5 6 8c0 3.5 1.5 6 2 9.5.5 3.5 2 4.5 4 4.5s3.5-1 4-4.5c.5-3.5 2-6 2-9.5 0-3.5-2.5-6-6-6Z" />
                                 </svg>
-                            </div>
-                            <span className="text-xl font-black tracking-tight text-white">
-                                Celestia<span className="text-brand-400">Smiles</span>
                             </span>
-                        </div>
-                        <p className="text-xs text-slate-400 max-w-sm leading-relaxed">
-                            Elevating dental care to an art form. Modern aesthetic dentistry, board-certified orthodontics, and gentle restorative comfort in New York.
+                            Celestia Smiles
+                        </Link>
+                        <p className="mt-5 max-w-sm text-sm leading-relaxed text-brand-200">
+                            An orthodontic and aesthetic studio in Manhattan,
+                            built around one patient at a time.
                         </p>
-                        <div className="pt-2 flex items-center space-x-3 text-xs text-slate-400">
-                            <a className="hover:text-cyan-300" href="#">Instagram</a>
-                            <span>•</span>
-                            <a className="hover:text-cyan-300" href="#">LinkedIn</a>
-                            <span>•</span>
-                            <a className="hover:text-cyan-300" href="#">YouTube</a>
-                        </div>
-                    </div>
-                    {/* Links: Treatments */}
-                    <div className="space-y-3">
-                        <div className="text-xs font-bold uppercase tracking-wider text-white">Treatments</div>
-                        <ul className="space-y-2 text-xs text-slate-400">
-                            <li><a className="hover:text-cyan-300 transition" href="#services">Clear Aligners &amp; Invisalign</a></li>
-                            <li><a className="hover:text-cyan-300 transition" href="#services">Porcelain Ceramic Veneers</a></li>
-                            <li><a className="hover:text-cyan-300 transition" href="#services">Precision 3D Implants</a></li>
-                            <li><a className="hover:text-cyan-300 transition" href="#services">Deluxe Laser Whitening</a></li>
-                            <li><a className="hover:text-cyan-300 transition" href="#services">Painless Root Canal Therapy</a></li>
-                            <li><a className="hover:text-cyan-300 transition" href="#services">Microscopic Endodontics</a></li>
-                        </ul>
-                    </div>
-                    {/* Links: Patient Hub */}
-                    <div className="space-y-3">
-                        <div className="text-xs font-bold uppercase tracking-wider text-white">Patient Hub</div>
-                        <ul className="space-y-2 text-xs text-slate-400">
-                            <li><Link className="hover:text-cyan-300 transition" href="/login">Schedule Consultation</Link></li>
-                            <li><a className="hover:text-cyan-300 transition" href="#specialists">Our Board Specialists</a></li>
-                            <li><a className="hover:text-cyan-300 transition" href="#testimonials">Before &amp; After Gallery</a></li>
-                            <li><a className="hover:text-cyan-300 transition" href="#calculator">Insurance &amp; Financing</a></li>
-                            <li><a className="hover:text-cyan-300 transition" href="#about">Sterilization Standards</a></li>
-                            <li><a className="hover:text-cyan-300 transition" href="#location">VIP Patient Suites</a></li>
-                        </ul>
-                    </div>
-                    {/* Emergency & Hours */}
-                    <div className="space-y-3">
-                        <div className="text-xs font-bold uppercase tracking-wider text-white">Emergency Care</div>
-                        <p className="text-xs text-slate-400 leading-relaxed">
-                            24/7 dedicated line for trauma, chipped teeth, and acute pain relief.
+                        <p className="mt-6 text-sm text-brand-200">
+                            <a
+                                className="inline-flex min-h-6 items-center rounded font-medium underline decoration-white/30 underline-offset-4 hover:text-white"
+                                href="tel:+18005552273"
+                            >
+                                +1 (800) 555-2273
+                            </a>
                         </p>
-                        <div className="text-base font-extrabold text-cyan-300 tracking-wide">
-                            +1 (800) 555-CARE
-                        </div>
-                        <div className="text-[11px] text-slate-500 pt-1">
-                            ADA Member #94201 • NY State Board of Dentistry
-                        </div>
+                    </div>
+
+                    <nav aria-label="Treatments" className="lg:col-span-3">
+                        <h2 className="text-sm font-semibold text-white">
+                            Treatments
+                        </h2>
+                        <ul className="mt-4 space-y-1">
+                            {treatmentLinks.map((link) => (
+                                <li key={link.label}>
+                                    <a
+                                        className="inline-flex min-h-11 items-center rounded text-sm text-brand-200 transition-colors hover:text-white"
+                                        href={link.href}
+                                    >
+                                        {link.label}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+
+                    <nav aria-label="Studio" className="lg:col-span-2">
+                        <h2 className="text-sm font-semibold text-white">
+                            Studio
+                        </h2>
+                        <ul className="mt-4 space-y-1">
+                            {studioLinks.map((link) => (
+                                <li key={link.label}>
+                                    <a
+                                        className="inline-flex min-h-11 items-center rounded text-sm text-brand-200 transition-colors hover:text-white"
+                                        href={link.href}
+                                    >
+                                        {link.label}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+
+                    <div className="lg:col-span-2">
+                        <h2 className="text-sm font-semibold text-white">
+                            Visit
+                        </h2>
+                        <address className="mt-4 text-sm leading-relaxed text-brand-200 not-italic">
+                            450 Avenue of the Americas
+                            <br />
+                            Penthouse Suite 700
+                            <br />
+                            New York, NY 10011
+                        </address>
+                        <a
+                            className="mt-3 inline-flex min-h-11 items-center rounded text-sm font-medium text-brand-200 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
+                            href="mailto:hello@celestiasmiles.com"
+                        >
+                            hello@celestiasmiles.com
+                        </a>
                     </div>
                 </div>
-                {/* Legal / Copyright Bottom Bar */}
-                <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-                    <div>
-                        © <span id="current-year">{new Date().getFullYear()}</span> Celestia Smiles Dental Studio. All rights reserved.
-                    </div>
-                    <div className="flex space-x-6">
-                        <a className="hover:text-slate-400" href="#">Privacy Policy</a>
-                        <a className="hover:text-slate-400" href="#">Terms of Service</a>
-                        <a className="hover:text-slate-400" href="#">HIPAA Compliance</a>
-                        <a className="hover:text-slate-400" href="#">Accessibility Statement</a>
-                    </div>
+
+                <div className="flex flex-col gap-3 pt-8 text-sm text-brand-200 sm:flex-row sm:items-center sm:justify-between">
+                    <p>© {new Date().getFullYear()} Celestia Smiles Studio</p>
+                    <p className="max-w-xl text-xs leading-relaxed">
+                        Demonstration project. Practice details, clinician
+                        profiles, and patient stories on this site are
+                        illustrative, not real.
+                    </p>
                 </div>
             </div>
         </footer>
