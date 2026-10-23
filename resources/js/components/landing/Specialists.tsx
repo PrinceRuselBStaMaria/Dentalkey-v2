@@ -1,118 +1,98 @@
+import { Link } from '@inertiajs/react';
+import { ArrowRight } from 'lucide-react';
+
+type Clinician = {
+    name: string;
+    credential: string;
+    focus: string;
+    training: string;
+    portrait: string;
+};
+
+const clinicians: Clinician[] = [
+    {
+        name: 'Dr. David Wilson',
+        credential: 'DMD',
+        focus: 'Implant restoration and minimally invasive veneers',
+        training: 'Harvard School of Dental Medicine',
+        portrait:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuBvhf3bhyE1Mng4atabN1yBJvpPFsW4Y9WQhvfN1swZF7MD6lsgp2-2-XwYcM8Ks6MnpPpPqdi4k9LuCgeX5RHFSo8MLsxqMgyTkXjgrmzQvQI67x6rZ3usW3jUD3pl2CbsS8HF2_G6VBAGfbMTaiOOMkkNu7q053GXdbtCwJfEBGjCRymCzA69lIR-Wz02C5Qw1elQTwXA0RZ4qsfMKJxvra068gJ92ph8ZJNutuiobg5G8L83lEFw5g',
+    },
+    {
+        name: 'Dr. Sarah Chen',
+        credential: 'DDS',
+        focus: 'Clear aligner mechanics for adults and children',
+        training: 'Columbia University College of Dentistry',
+        portrait:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuAOl4K-GlKN14qVn1fkKoZzynJw8picfKn2czleTzzqhsdZBoAPeqsHNkOUrrVXKCar18zs1fLDIckTQ-5t6ExvzSTrjYDWTkJfhqXGQ2Z_X4m4xyzqjN1elz7d1A8KfGSnRGnTmIoX15E-zlIbgDupu19GlStKyfEa43s6YHerkH4VT9qazAeK3KS-iCNYgEYmADqRMZc6VHVbSdmxvnDpLRg0yax31qa09IFO-yPKBAbOJ_tvEG2Fpg',
+    },
+    {
+        name: 'Dr. Elena Rostova',
+        credential: 'DDS, MS',
+        focus: 'Microscope-guided endodontics and tooth preservation',
+        training: 'UCSF Dental Microsurgery',
+        portrait:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuDesVHnifQVzp4sef68IOxuULiXbZb69vJNkQX0w9juhR5kIrxxkcZUMx6KUUNHsJTLrMi_LDcBi1D_Fr6g-uDKFgk4XnQmG5XvbJB92pOI1PWwU0unxVWsYvbk3fUYsnyQiiss73cIMGYTr7zOxt0Ip1QF2rtgds1bBarq8SRU09nYgdd_0ACH_jRO6APAYp5ifxhG3UmtrWVB_XKtuoQ1ILRcYJZFPbdozQ0kqZ7O6Ican_NsoGyaMw',
+    },
+];
+
 export default function Specialists() {
     return (
-        <section className="py-20 lg:py-28" data-purpose="specialists-section" id="specialists">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
-                    <div>
-                        <span className="text-xs font-bold uppercase tracking-widest text-brand-600">MEET OUR CLINICIANS</span>
-                        <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-950 mt-2">
-                            The minds behind your smile
-                        </h2>
-                        <p className="text-slate-600 mt-2 text-sm max-w-xl">
-                            Our team brings together Ivy-league training, empathetic care, and cutting-edge digital dentistry to ensure a soothing journey.
-                        </p>
-                    </div>
-                    <div className="mt-6 md:mt-0">
-                        <a className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-800" href="#location">
-                            <span>View all 8 specialists</span>
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path d="M14 5l7 7m0 0l-7 7m7-7H3" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-                            </svg>
-                        </a>
-                    </div>
+        <section
+            className="scroll-mt-20"
+            data-purpose="specialists-section"
+            id="specialists"
+        >
+            <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+                <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+                    <h2 className="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-brand-950 sm:text-4xl lg:col-span-6 lg:text-5xl">
+                        The people who will treat you
+                    </h2>
+                    <p className="max-w-md text-base leading-relaxed text-slate-600 lg:col-span-5 lg:col-start-8">
+                        Three board-certified specialists, each working inside
+                        their own discipline rather than across all of them.
+                    </p>
                 </div>
-                {/* Clinicians Cards Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {/* Specialist 1: Dr. David Wilson */}
-                    <div className="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-premium flex flex-col justify-between group hover:shadow-xl transition-all">
-                        <div>
-                            <div className="relative h-64 overflow-hidden bg-slate-100">
-                                <img
-                                    alt="Dr. David Wilson, DMD"
-                                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvhf3bhyE1Mng4atabN1yBJvpPFsW4Y9WQhvfN1swZF7MD6lsgp2-2-XwYcM8Ks6MnpPpPqdi4k9LuCgeX5RHFSo8MLsxqMgyTkXjgrmzQvQI67x6rZ3usW3jUD3pl2CbsS8HF2_G6VBAGfbMTaiOOMkkNu7q053GXdbtCwJfEBGjCRymCzA69lIR-Wz02C5Qw1elQTwXA0RZ4qsfMKJxvra068gJ92ph8ZJNutuiobg5G8L83lEFw5g"
-                                />
-                                <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-800 shadow-sm">
-                                    Orthodontist &amp; Surgeon
-                                </div>
-                                <div className="absolute top-3 right-3 bg-brand-900/90 text-cyan-300 backdrop-blur-md px-2 py-0.5 rounded text-[11px] font-bold flex items-center gap-1">
-                                    <span>★</span> 4.98
-                                </div>
-                            </div>
-                            <div className="p-6">
-                                <h3 className="text-lg font-bold text-slate-900">Dr. David Wilson, DMD</h3>
-                                <p className="text-xs text-brand-600 font-semibold mb-3">Harvard School of Dental Medicine</p>
-                                <p className="text-xs text-slate-500 leading-relaxed">
-                                    Specialist in 3D-guided implant restoration and minimally-invasive porcelain veneer smile rejuvenations. Practicing since 2014.
-                                </p>
-                            </div>
-                        </div>
-                        <div className="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between">
-                            <span className="text-[11px] text-slate-400">Next Slot: <strong className="text-slate-700">Today, 3:30 PM</strong></span>
-                            <a className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white hover:bg-brand-700 transition" href="#location">Book Visit</a>
-                        </div>
-                    </div>
 
-                    {/* Specialist 2: Dr. Sarah Chen */}
-                    <div className="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-premium flex flex-col justify-between group hover:shadow-xl transition-all">
-                        <div>
-                            <div className="relative h-64 overflow-hidden bg-slate-100">
+                <ul className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+                    {clinicians.map((clinician) => (
+                        <li
+                            className="flex flex-col border-t border-brand-200 pt-6"
+                            key={clinician.name}
+                        >
+                            <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-brand-100">
                                 <img
-                                    alt="Dr. Sarah Chen, DDS"
-                                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOl4K-GlKN14qVn1fkKoZzynJw8picfKn2czleTzzqhsdZBoAPeqsHNkOUrrVXKCar18zs1fLDIckTQ-5t6ExvzSTrjYDWTkJfhqXGQ2Z_X4m4xyzqjN1elz7d1A8KfGSnRGnTmIoX15E-zlIbgDupu19GlStKyfEa43s6YHerkH4VT9qazAeK3KS-iCNYgEYmADqRMZc6VHVbSdmxvnDpLRg0yax31qa09IFO-yPKBAbOJ_tvEG2Fpg"
+                                    alt={`Illustrative portrait of ${clinician.name}, ${clinician.credential}`}
+                                    className="h-full w-full object-cover object-top"
+                                    decoding="async"
+                                    height={800}
+                                    loading="lazy"
+                                    src={clinician.portrait}
+                                    width={640}
                                 />
-                                <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-800 shadow-sm">
-                                    Clear Aligner Lead
-                                </div>
-                                <div className="absolute top-3 right-3 bg-brand-900/90 text-cyan-300 backdrop-blur-md px-2 py-0.5 rounded text-[11px] font-bold flex items-center gap-1">
-                                    <span>★</span> 4.99
-                                </div>
                             </div>
-                            <div className="p-6">
-                                <h3 className="text-lg font-bold text-slate-900">Dr. Sarah Chen, DDS</h3>
-                                <p className="text-xs text-brand-600 font-semibold mb-3">Columbia University College of Dentistry</p>
-                                <p className="text-xs text-slate-500 leading-relaxed">
-                                    Over 11+ years guiding children and adults to balanced, symmetrical smiles using predictive aligner mechanics.
-                                </p>
-                            </div>
-                        </div>
-                        <div className="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between">
-                            <span className="text-[11px] text-slate-400">Next Slot: <strong className="text-slate-700">Tomorrow, 10:00 AM</strong></span>
-                            <a className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white hover:bg-brand-700 transition" href="#location">Book Visit</a>
-                        </div>
-                    </div>
-
-                    {/* Specialist 3: Dr. Elena Rostova */}
-                    <div className="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-premium flex flex-col justify-between group hover:shadow-xl transition-all">
-                        <div>
-                            <div className="relative h-64 overflow-hidden bg-slate-100">
-                                <img
-                                    alt="Dr. Elena Rostova, DDS"
-                                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDesVHnifQVzp4sef68IOxuULiXbZb69vJNkQX0w9juhR5kIrxxkcZUMx6KUUNHsJTLrMi_LDcBi1D_Fr6g-uDKFgk4XnQmG5XvbJB92pOI1PWwU0unxVWsYvbk3fUYsnyQiiss73cIMGYTr7zOxt0Ip1QF2rtgds1bBarq8SRU09nYgdd_0ACH_jRO6APAYp5ifxhG3UmtrWVB_XKtuoQ1ILRcYJZFPbdozQ0kqZ7O6Ican_NsoGyaMw"
+                            <h3 className="mt-5 font-display text-xl font-semibold tracking-[-0.01em] text-brand-950">
+                                {clinician.name}, {clinician.credential}
+                            </h3>
+                            <p className="mt-1 text-sm font-medium text-brand-700">
+                                {clinician.training}
+                            </p>
+                            <p className="mt-3 max-w-[38ch] text-sm leading-relaxed text-slate-600">
+                                {clinician.focus}
+                            </p>
+                            <Link
+                                className="mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-md pt-5 text-sm font-semibold text-brand-700 underline decoration-brand-300 decoration-1 underline-offset-4 transition-colors hover:text-brand-900"
+                                href="/login"
+                            >
+                                Book with {clinician.name.split(' ')[1]}
+                                <ArrowRight
+                                    aria-hidden="true"
+                                    className="h-4 w-4"
                                 />
-                                <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-800 shadow-sm">
-                                    Endodontist &amp; Microsurgeon
-                                </div>
-                                <div className="absolute top-3 right-3 bg-brand-900/90 text-cyan-300 backdrop-blur-md px-2 py-0.5 rounded text-[11px] font-bold flex items-center gap-1">
-                                    <span>★</span> 4.97
-                                </div>
-                            </div>
-                            <div className="p-6">
-                                <h3 className="text-lg font-bold text-slate-900">Dr. Elena Rostova, DDS, MS</h3>
-                                <p className="text-xs text-brand-600 font-semibold mb-3">UCSF Dental Microsurgery Fellow</p>
-                                <p className="text-xs text-slate-500 leading-relaxed">
-                                    Pioneer in gentle ultrasonic root preservation and single-visit restorations with over 6,000 successful pain-free procedures.
-                                </p>
-                            </div>
-                        </div>
-                        <div className="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between">
-                            <span className="text-[11px] text-slate-400">Next Slot: <strong className="text-slate-700">Thursday, 1:15 PM</strong></span>
-                            <a className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white hover:bg-brand-700 transition" href="#location">Book Visit</a>
-                        </div>
-                    </div>
-                </div>
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </section>
     );

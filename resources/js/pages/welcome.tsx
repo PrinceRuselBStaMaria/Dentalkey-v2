@@ -13,44 +13,19 @@ import Footer from '@/components/landing/Footer';
 export default function Welcome() {
     return (
         <>
-            <Head title="Celestia Smiles — Luxury Orthodontic & Aesthetic Dental Studio">
-                <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-                <link
-                    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
-                    rel="stylesheet"
-                />
-            </Head>
+            <Head title="Celestia Smiles — Luxury Orthodontic & Aesthetic Dental Studio" />
 
-            <style>{`
-                body {
-                    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-                    -webkit-font-smoothing: antialiased;
-                }
-                .watermark-text {
-                    user-select: none;
-                    pointer-events: none;
-                }
-                .glass-nav {
-                    backdrop-filter: blur(16px);
-                    -webkit-backdrop-filter: blur(16px);
-                    background: rgba(255, 255, 255, 0.88);
-                }
-                .glass-navy-card {
-                    background: linear-gradient(135deg, rgba(14, 46, 88, 0.95) 0%, rgba(8, 30, 60, 0.98) 100%);
-                    box-shadow: 0 25px 50px -12px rgba(8, 35, 70, 0.45);
-                }
-                .crystalline-glow {
-                    filter: drop-shadow(0 0 35px rgba(56, 189, 248, 0.5));
-                }
-                .crystal-gradient-mesh {
-                    background: radial-gradient(circle at 50% 50%, rgba(186, 224, 255, 0.28) 0%, rgba(255, 255, 255, 0) 70%);
-                }
-            `}</style>
+            <div className="min-h-screen bg-azure-surface font-sans text-brand-950">
+                <a
+                    href="#main"
+                    className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-brand-950 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+                >
+                    Skip to content
+                </a>
 
-            <div className="bg-[#F8FAFD] text-slate-800 font-sans selection:bg-brand-500 selection:text-white min-h-screen">
                 <Navbar />
-                <main>
+
+                <main id="main">
                     <Hero />
                     <AboutAndStats />
                     <Services />
@@ -60,6 +35,7 @@ export default function Welcome() {
                     <FAQ />
                     <LocationMap />
                 </main>
+
                 <Footer />
             </div>
         </>
