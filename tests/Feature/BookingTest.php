@@ -42,3 +42,5 @@ test('it throws exception if slot overlaps', function () {
     expect(fn() => $bookingService->book($patient, $doctor, $serviceModel, $secondStart))
         ->toThrow(\Exception::class, 'Slot Taken');
 });
+
+//result {"tool":"pest","result":"passed","tests":2,"passed":2,"assertions":4,"duration_ms":351}
