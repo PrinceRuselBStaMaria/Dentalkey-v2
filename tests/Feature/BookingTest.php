@@ -1,8 +1,8 @@
 <?php
 
-use App\Models\User;
 use App\Models\Doctor;
 use App\Models\Service;
+use App\Models\User;
 use App\Services\BookingService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -14,10 +14,10 @@ test('it books an appointment when slot is free', function () {
     $patient = User::factory()->create();
     $doctor = Doctor::factory()->create();
     $serviceModel = Service::factory()->create(['duration_minutes' => 30]);
-    
-    $bookingService = new BookingService();
+
+    $bookingService = new BookingService;
     $startsAt = Carbon::parse('2026-10-22 10:00:00');
-    
+
     $appointment = $bookingService->book($patient, $doctor, $serviceModel, $startsAt);
 
     expect($appointment->exists)->toBeTrue()
@@ -29,9 +29,9 @@ test('it throws exception if slot overlaps', function () {
     $patient = User::factory()->create();
     $doctor = Doctor::factory()->create();
     $serviceModel = Service::factory()->create(['duration_minutes' => 60]); // 1 hour service
-    
-    $bookingService = new BookingService();
-    
+
+    $bookingService = new BookingService;
+
     // First booking: 10:00 to 11:00
     $bookingService->book($patient, $doctor, $serviceModel, Carbon::parse('2026-10-22 10:00:00'));
 
@@ -39,8 +39,8 @@ test('it throws exception if slot overlaps', function () {
     $secondStart = Carbon::parse('2026-10-22 10:30:00');
 
     // The finished line:
-    expect(fn() => $bookingService->book($patient, $doctor, $serviceModel, $secondStart))
-        ->toThrow(\Exception::class, 'Slot Taken');
+    expect(fn () => $bookingService->book($patient, $doctor, $serviceModel, $secondStart))
+        ->toThrow(Exception::class, 'Slot Taken');
 });
 
-//result {"tool":"pest","result":"passed","tests":2,"passed":2,"assertions":4,"duration_ms":351}
+// result {"tool":"pest","result":"passed","tests":2,"passed":2,"assertions":4,"duration_ms":351}
