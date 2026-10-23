@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Appointment;
+use App\Models\Doctor;
+use App\Models\Service;
+use App\Models\User;
+use Carbon\Carbon;
+use Exception;
+use Illuminate\Support\Facades\DB;
+
+class BookingService
+{
+    public function book(User $patient, Doctor $doctor, Service $service, Carbon $startsAt): Appointment
+    {
+        $endsAt = $startsAt->copy()->addMinutes($service->duration_minutes);
+
+        return DB::transaction(function () use ($patient, $doctor, $service, $startsAt, $endsAt) {
+            Doctor::where('id', $doctor->id)->lockForUpdate()->first();
+
+            $overlap = Appointment::where('doctor_id', $doctor->id)
+                ->where('status', '!=', 'cancelled')
+                ->where('starts_at', '<', $endsAt)
+                ->where('ends_at', '>', $startsAt)
+                ->exists();
+
+            if ($overlap) {
+                throw new Exception('Slot Taken');
+            }
+
+            return Appointment::create([
+                'patient_id' => $patient->id,
+                'doctor_id' => $doctor->id,
+                'service_id' => $service->id,
+                'starts_at' => $startsAt,
+                'ends_at' => $endsAt,
+                'status' => 'confirmed',
+            ]);
+        });
+    }
+}
