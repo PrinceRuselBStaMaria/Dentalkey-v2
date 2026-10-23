@@ -1,10 +1,18 @@
-import { ArrowRight } from 'lucide-react';
+import {
+    ArrowUpRight,
+    Smile,
+    Sparkles,
+    Stethoscope,
+    Wand2,
+    Wind,
+} from 'lucide-react';
 
 type Treatment = {
     name: string;
     category: string;
     description: string;
     meta: string;
+    icon: React.ElementType;
     featured?: boolean;
 };
 
@@ -13,117 +21,159 @@ const treatments: Treatment[] = [
         name: 'Porcelain veneers & bonding',
         category: 'Aesthetics',
         description:
-            'Hand-layered ceramic laminates designed digitally to correct contour, spacing, and permanent shade.',
+            'Hand-layered ceramic laminates mapped to your bite before they are ever placed, so shade and contour match from the first fitting.',
         meta: 'Two visits',
+        icon: Sparkles,
     },
     {
-        name: 'Orthodontics & clear aligners',
+        name: 'Clear aligner therapy',
         category: 'Alignment',
         description:
-            'Transparent aligners tracked in 3D, so movement is planned visit by visit instead of guessed.',
-        meta: 'Free 3D scan',
+            'Invisible trays engineered in-house with 3D movement tracking, keeping your daily routine uninterrupted while your smile shifts.',
+        meta: 'Scan included',
+        icon: Smile,
     },
     {
         name: 'Precision implantology',
         category: 'Restoration',
         description:
-            '3D-guided placement that restores full bite strength under a ceramic crown matched to the neighbouring teeth.',
-        meta: 'Signature treatment',
+            'Guided 3D surgery anchored to your exact bone anatomy, restoring full bite strength with a crown no one will clock as a crown.',
+        meta: 'Signature experience',
+        icon: Stethoscope,
         featured: true,
     },
     {
-        name: 'Laser whitening',
-        category: 'Enamel',
+        name: 'Laser teeth whitening',
+        category: 'Enamel polish',
         description:
-            'A single 60-minute photothermal session that lifts deep staining without touching enamel structure.',
-        meta: '60 minutes',
+            'Photothermal light lifts years of deep staining in a single one-hour session, zero downtime, zero sensitivity hangover.',
+        meta: '60 min · One session',
+        icon: Wand2,
     },
     {
-        name: 'Root canal therapy',
-        category: 'Endodontics',
+        name: 'Gentle endodontics',
+        category: 'Root canals',
         description:
-            'Microscope-guided work under micro-anaesthesia, so the tooth is kept and the visit stays calm.',
-        meta: 'Single visit where possible',
+            'Microscope-guided treatment under micro-anaesthesia keeps the natural tooth intact and the entire procedure painless.',
+        meta: 'Insurance friendly',
+        icon: Wind,
     },
 ];
 
 export default function Services() {
     return (
         <section
-            className="scroll-mt-20"
+            className="mx-auto max-w-7xl scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
             data-purpose="services-section"
             id="services"
         >
-            <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-                <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-                    <h2 className="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-brand-950 sm:text-4xl lg:col-span-6 lg:text-5xl">
-                        The treatments we actually do
-                    </h2>
-                    <p className="max-w-md text-base leading-relaxed text-slate-600 lg:col-span-5 lg:col-start-8">
-                        Five specialties, one team. Each plan is quoted in
-                        writing before treatment begins.
-                    </p>
-                </div>
+            <div className="mx-auto mb-14 max-w-3xl text-center">
+                <span className="text-xs font-bold tracking-widest text-brand-600 uppercase">
+                    WHAT WE DO
+                </span>
+                <h2 className="mt-3 font-display text-3xl leading-tight font-semibold tracking-tight text-brand-950 sm:text-4xl lg:text-5xl">
+                    Expert care for every smile
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-slate-600">
+                    A full spectrum of treatments, each built around your
+                    natural features, budget, and lifestyle.
+                </p>
+            </div>
 
-                <ul className="mt-14 border-t border-brand-100">
-                    {treatments.map((treatment) => (
-                        <li key={treatment.name}>
-                            <div
-                                className={
-                                    treatment.featured
-                                        ? 'grid gap-4 border-b border-brand-100 bg-brand-950 px-6 py-8 text-white md:grid-cols-12 md:items-start md:gap-8'
-                                        : 'grid gap-4 border-b border-brand-100 py-8 md:grid-cols-12 md:items-start md:gap-8'
-                                }
-                            >
-                                <div className="md:col-span-4">
-                                    <h3
-                                        className={
-                                            treatment.featured
-                                                ? 'font-display text-xl font-semibold tracking-[-0.01em] text-white'
-                                                : 'font-display text-xl font-semibold tracking-[-0.01em] text-brand-950'
-                                        }
-                                    >
-                                        {treatment.name}
-                                    </h3>
-                                    <p
-                                        className={
-                                            treatment.featured
-                                                ? 'mt-1 text-sm text-cyan-300'
-                                                : 'mt-1 text-sm text-slate-600'
-                                        }
-                                    >
-                                        {treatment.category}
-                                    </p>
+            {/* 5-Card Service Showcase with Editorial Balance */}
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:grid-cols-5">
+                {treatments.map((treatment) => {
+                    const Icon = treatment.icon;
+                    return (
+                        <div
+                            key={treatment.name}
+                            className={
+                                treatment.featured
+                                    ? 'group relative flex flex-col justify-between rounded-2xl bg-brand-950 p-6 text-white shadow-xl ring-2 ring-cyan-400/40 transition-all duration-300 hover:-translate-y-1'
+                                    : 'group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-premium transition-all duration-300 hover:-translate-y-1 hover:border-brand-300'
+                            }
+                        >
+                            {treatment.featured && (
+                                <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-cyan-400 px-3 py-0.5 text-xs font-extrabold tracking-widest text-brand-950 uppercase shadow-md">
+                                    Signature
                                 </div>
+                            )}
+                            <div>
+                                <div
+                                    className={
+                                        treatment.featured
+                                            ? 'mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-cyan-300 transition-colors group-hover:bg-cyan-400 group-hover:text-brand-950'
+                                            : 'mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition-colors group-hover:bg-brand-600 group-hover:text-white'
+                                    }
+                                >
+                                    <Icon
+                                        className="h-6 w-6"
+                                        aria-hidden="true"
+                                    />
+                                </div>
+                                <div
+                                    className={
+                                        treatment.featured
+                                            ? 'mb-1 text-xs font-bold tracking-wider text-cyan-300 uppercase'
+                                            : 'mb-1 text-xs font-bold tracking-wider text-slate-600 uppercase'
+                                    }
+                                >
+                                    {treatment.category}
+                                </div>
+                                <h3
+                                    className={
+                                        treatment.featured
+                                            ? 'font-display text-lg font-semibold text-white'
+                                            : 'font-display text-lg font-semibold text-slate-900 transition-colors group-hover:text-brand-600'
+                                    }
+                                >
+                                    {treatment.name}
+                                </h3>
                                 <p
                                     className={
                                         treatment.featured
-                                            ? 'max-w-[60ch] text-sm leading-relaxed text-brand-100 md:col-span-5'
-                                            : 'max-w-[60ch] text-sm leading-relaxed text-slate-600 md:col-span-5'
+                                            ? 'mt-3 max-w-[38ch] text-xs leading-relaxed text-slate-200'
+                                            : 'mt-3 text-xs leading-relaxed text-slate-600'
                                     }
                                 >
                                     {treatment.description}
                                 </p>
-                                <p
+                            </div>
+                            <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-100 pt-6 text-xs font-semibold text-slate-600">
+                                <span
                                     className={
                                         treatment.featured
-                                            ? 'text-sm font-medium text-cyan-200 md:col-span-3 md:text-right'
-                                            : 'text-sm font-medium text-slate-600 md:col-span-3 md:text-right'
+                                            ? 'text-cyan-200'
+                                            : ''
                                     }
                                 >
                                     {treatment.meta}
-                                </p>
+                                </span>
+                                {treatment.featured ? (
+                                    <span className="font-bold text-white underline decoration-cyan-400 underline-offset-4">
+                                        Book consult
+                                    </span>
+                                ) : (
+                                    <span className="rounded-full bg-brand-50 px-2 py-0.5 text-brand-700">
+                                        {treatment.meta === 'Scan included'
+                                            ? 'Flexible'
+                                            : 'Custom plan'}
+                                    </span>
+                                )}
                             </div>
-                        </li>
-                    ))}
-                </ul>
+                        </div>
+                    );
+                })}
+            </div>
 
+            {/* Center CTA Button */}
+            <div className="mt-12 text-center">
                 <a
-                    className="mt-10 inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-600 px-6 text-sm font-bold text-white transition-colors hover:bg-brand-700"
+                    className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-600 px-8 py-3.5 text-sm font-bold text-white shadow-md shadow-brand-600/30 transition-all hover:scale-105 hover:bg-brand-700"
                     href="#specialists"
                 >
-                    Book a specialist evaluation
-                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    <span>Schedule a specialist evaluation</span>
+                    <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                 </a>
             </div>
         </section>
