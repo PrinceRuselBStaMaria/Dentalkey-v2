@@ -10,7 +10,7 @@ const stories = [
         treatment: 'Bonding',
     },
     {
-        quote: '“It feels like a small studio, not a clinic. No waiting room, no queue, and the root canal genuinely did not hurt.”',
+        quote: '“It feels calm and personal, not like a clinic. No waiting room, no queue, and the root canal genuinely did not hurt.”',
         name: 'Alisha Ramos',
         treatment: 'Endodontics',
     },
@@ -28,13 +28,13 @@ export default function Testimonials() {
                     <h2 className="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-brand-950 sm:text-4xl lg:col-span-6 lg:text-5xl">
                         What patients say afterwards
                     </h2>
-                    <p className="max-w-md text-base leading-relaxed text-slate-600 lg:col-span-5 lg:col-start-8">
+                    <p className="max-w-md text-base leading-relaxed text-slate-600 lg:col-span-5 lg:col-start-7">
                         Illustrative patient stories. Ask us for current
                         references before you book.
                     </p>
                 </div>
 
-                <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-8">
+                <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-8">
                     <figure className="lg:col-span-5">
                         <div className="overflow-hidden rounded-xl bg-brand-100">
                             <img

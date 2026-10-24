@@ -8,8 +8,8 @@ const treatmentLinks = [
     { label: 'Root canal therapy', href: '#services' },
 ];
 
-const studioLinks = [
-    { label: 'About the studio', href: '#about' },
+const clinicLinks = [
+    { label: 'About the clinic', href: '#about' },
     { label: 'Our clinicians', href: '#specialists' },
     { label: 'Patient stories', href: '#testimonials' },
     { label: 'Visit and parking', href: '#location' },
@@ -41,18 +41,18 @@ export default function Footer() {
                                     <path d="M12 2C8.5 2 6 4.5 6 8c0 3.5 1.5 6 2 9.5.5 3.5 2 4.5 4 4.5s3.5-1 4-4.5c.5-3.5 2-6 2-9.5 0-3.5-2.5-6-6-6Z" />
                                 </svg>
                             </span>
-                            Celestia Smiles
+                            Dentalkey
                         </Link>
                         <p className="mt-5 max-w-sm text-sm leading-relaxed text-brand-200">
-                            An orthodontic and aesthetic studio in Manhattan,
-                            built around one patient at a time.
+                            Gentle, precise dental care in Demoville,
+                            Philippines.
                         </p>
                         <p className="mt-6 text-sm text-brand-200">
                             <a
                                 className="inline-flex min-h-6 items-center rounded font-medium underline decoration-white/30 underline-offset-4 hover:text-white"
-                                href="tel:+18005552273"
+                                href="tel:09000000000"
                             >
-                                +1 (800) 555-2273
+                                0900 000 0000
                             </a>
                         </p>
                     </div>
@@ -75,12 +75,12 @@ export default function Footer() {
                         </ul>
                     </nav>
 
-                    <nav aria-label="Studio" className="lg:col-span-2">
+                    <nav aria-label="Clinic" className="lg:col-span-2">
                         <h2 className="text-sm font-semibold text-white">
-                            Studio
+                            Clinic
                         </h2>
                         <ul className="mt-4 space-y-1">
-                            {studioLinks.map((link) => (
+                            {clinicLinks.map((link) => (
                                 <li key={link.label}>
                                     <a
                                         className="inline-flex min-h-11 items-center rounded text-sm text-brand-200 transition-colors hover:text-white"
@@ -98,23 +98,21 @@ export default function Footer() {
                             Visit
                         </h2>
                         <address className="mt-4 text-sm leading-relaxed text-brand-200 not-italic">
-                            450 Avenue of the Americas
+                            123 Fake Street
                             <br />
-                            Penthouse Suite 700
-                            <br />
-                            New York, NY 10011
+                            Demoville, Philippines 0000
                         </address>
                         <a
                             className="mt-3 inline-flex min-h-11 items-center rounded text-sm font-medium text-brand-200 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
-                            href="mailto:hello@celestiasmiles.com"
+                            href="mailto:notarealemail@dentalkey.example"
                         >
-                            hello@celestiasmiles.com
+                            notarealemail@dentalkey.example
                         </a>
                     </div>
                 </div>
 
                 <div className="flex flex-col gap-3 pt-8 text-sm text-brand-200 sm:flex-row sm:items-center sm:justify-between">
-                    <p>© {new Date().getFullYear()} Celestia Smiles Studio</p>
+                    <p>© {new Date().getFullYear()} Dentalkey</p>
                     <p className="max-w-xl text-xs leading-relaxed">
                         Demonstration project. Practice details, clinician
                         profiles, and patient stories on this site are

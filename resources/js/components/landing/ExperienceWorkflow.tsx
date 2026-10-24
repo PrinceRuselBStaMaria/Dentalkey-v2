@@ -12,7 +12,7 @@ const steps = [
     {
         title: 'Start treatment',
         description:
-            'One clinician, one suite, for every visit. Aftercare is a direct line to the person who did the work.',
+            'One clinician for every visit. Aftercare is a direct line to the person who did the work.',
     },
 ];
 

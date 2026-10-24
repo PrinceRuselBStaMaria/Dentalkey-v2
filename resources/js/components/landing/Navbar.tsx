@@ -24,7 +24,7 @@ export default function Navbar() {
                 <Link
                     className="group flex min-h-11 items-center gap-2.5 rounded-md"
                     href="/"
-                    aria-label="Celestia Smiles — home"
+                    aria-label="Dentalkey — home"
                 >
                     <svg
                         aria-hidden="true"
@@ -48,10 +48,7 @@ export default function Navbar() {
                         <circle cx="16" cy="21" r="1.5" fill="currentColor" />
                     </svg>
                     <span className="font-display text-lg font-semibold tracking-[-0.01em] text-brand-950">
-                        Celestia{' '}
-                        <span className="font-semibold text-brand-600">
-                            Smiles
-                        </span>
+                        Dentalkey
                     </span>
                 </Link>
 
@@ -90,7 +87,7 @@ export default function Navbar() {
                             className="w-80 border-brand-100 bg-azure-surface"
                         >
                             <SheetTitle className="px-6 pt-6 text-left text-base font-bold text-brand-950">
-                                Celestia Smiles
+                                Dentalkey
                             </SheetTitle>
                             <SheetDescription className="sr-only">
                                 Section navigation and booking

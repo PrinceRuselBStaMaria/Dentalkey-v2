@@ -13,7 +13,7 @@ import Footer from '@/components/landing/Footer';
 export default function Welcome() {
     return (
         <>
-            <Head title="Celestia Smiles — Luxury Orthodontic & Aesthetic Dental Studio" />
+            <Head title="Dentalkey — Gentle. Precise." />
 
             <div className="min-h-screen bg-azure-surface font-sans text-brand-950">
                 <a

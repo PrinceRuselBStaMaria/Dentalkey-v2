@@ -253,7 +253,7 @@ export default function Hero() {
                 <div className="absolute top-1/2 left-1/2 h-125 w-125 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(120,190,246,0.32)_0%,rgba(120,190,246,0)_65%)]" />
                 <div className="absolute inset-x-0 bottom-8 flex justify-center px-2 sm:bottom-10">
                     <span className="text-center font-sans text-[clamp(2.25rem,6.8vw,6.2rem)] leading-none font-bold tracking-[-0.03em] whitespace-nowrap text-brand-200/45">
-                        Celestia Smiles – Soft. Defined.
+                        Dentalkey – Gentle. Precise.
                     </span>
                 </div>
             </div>
@@ -266,23 +266,22 @@ export default function Hero() {
 
             <div className="relative z-[2] mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-10 pb-16 sm:px-6 lg:px-8 lg:pt-24 lg:pb-28">
                 <div className="grid flex-1 grid-cols-1 items-start gap-y-10 lg:grid-cols-12">
-                    {/* Headline + studio note */}
+                    {/* Headline + clinic note */}
                     <div className="lg:col-span-7">
                         <h1 className="font-sans text-4xl leading-[1.04] font-bold tracking-[-0.025em] text-brand-900 sm:text-5xl md:text-6xl xl:text-7xl">
                             <span className="block pl-[0.35em] lg:pl-24">
-                                Not all smiles
+                                Every smile has a key.
                             </span>
                             <span className="block pl-[0.35em] lg:pl-6">
-                                need fixing, some
+                                We help
                             </span>
                             <span className="block pl-[0.35em] lg:pl-6">
-                                need vision
+                                you find it.
                             </span>
                         </h1>
                         <p className="mt-8 max-w-64 text-sm leading-relaxed text-slate-600 lg:mt-10">
-                            We&rsquo;re a premium orthodontic and aesthetic
-                            studio crafting confident smiles for those who
-                            settle for nothing ordinary.
+                            We&rsquo;re a dental clinic in Demoville crafting
+                            healthy, confident smiles for every patient.
                         </p>
                     </div>
 
@@ -290,8 +289,8 @@ export default function Hero() {
                     <div className="lg:col-span-4 lg:col-start-9 lg:pt-66">
                         <div className="max-w-md lg:pl-8">
                             <p className="font-sans text-3xl leading-[1.1] font-bold tracking-[-0.02em] text-brand-600 sm:text-4xl xl:text-[2.75rem]">
-                                <span className="block">Luxury care</span>
-                                <span className="block">made personal</span>
+                                <span className="block">Gentle care.</span>
+                                <span className="block">Precise results.</span>
                             </p>
                             <Link
                                 href="/login"
