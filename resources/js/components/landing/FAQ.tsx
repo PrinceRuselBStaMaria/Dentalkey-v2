@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react';
 const questions = [
     {
         question: 'Do you accept dental insurance?',
-        answer: 'We work as an out-of-network concierge provider for most major PPO plans. Our billing team files claims for you and gives you a written estimate before any treatment starts.',
+        answer: 'We work as an out-of-network provider for most major PPO plans. Our billing team files claims for you and gives you a written estimate before any treatment starts.',
     },
     {
         question: 'How do you keep treatment comfortable?',
@@ -11,11 +11,11 @@ const questions = [
     },
     {
         question: 'Can I book a same-day appointment?',
-        answer: 'Yes. We reserve daily slots for cracked veneers, broken bridges, and acute pain. Call the concierge line and you will speak to someone on the clinical team.',
+        answer: 'Yes. We reserve daily slots for cracked veneers, broken bridges, and acute pain. Call the clinic and you will speak to someone on the clinical team.',
     },
     {
         question: 'What is your cancellation policy?',
-        answer: 'Each clinician sees one patient per suite at a time, so we ask for 48 hours notice to move an appointment. Late cancellations are charged at half the visit fee.',
+        answer: 'Each clinician sees one patient at a time, so we ask for 48 hours notice to move an appointment. Late cancellations are charged at half the visit fee.',
     },
 ];
 
@@ -32,8 +32,8 @@ export default function FAQ() {
                         Questions we get before booking
                     </h2>
                     <p className="max-w-sm text-base leading-relaxed text-slate-600 lg:col-span-5">
-                        If yours is not here, the concierge line answers during
-                        opening hours.
+                        If yours is not here, the clinic answers during opening
+                        hours.
                     </p>
                 </div>
 
