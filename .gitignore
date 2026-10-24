@@ -43,3 +43,8 @@ yarn-error.log
 /opencode.json
 /opencode.jsonc
 *.sql
+.codex/
+.impeccable/
+.github/agents/
+.github/hooks/
+.github/skills/

@@ -9,9 +9,33 @@
 
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        var(--font-karla), ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+
+    --font-display:
+        var(--font-fraunces), ui-serif, Georgia, 'Times New Roman', serif;
+
+    --color-brand-50: #f0f7ff;
+    --color-brand-100: #e0efff;
+    --color-brand-200: #bae0ff;
+    --color-brand-300: #7cc4fa;
+    --color-brand-400: #38a3f8;
+    --color-brand-500: #0c83eb;
+    --color-brand-600: #0065ca;
+    --color-brand-700: #0051a4;
+    --color-brand-800: #074586;
+    --color-brand-900: #0c3a6e;
+    --color-brand-950: #082346;
+
+    --color-azure-surface: #f4f9fd;
+    --color-azure-card: #ffffff;
+    --color-azure-darkcard: #0c2e59;
+    --color-azure-darknavy: #051933;
+
+    --shadow-glow-cyan: 0 0 45px -10px rgba(56, 189, 248, 0.45);
+    --shadow-glass: 0 8px 32px 0 rgba(12, 58, 110, 0.08);
+    --shadow-premium: 0 20px 40px -15px rgba(2, 44, 94, 0.07);
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -137,7 +161,61 @@
         @apply border-border;
     }
 
+    html {
+        scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+    }
+
     body {
         @apply bg-background text-foreground;
+        caret-color: var(--color-brand-600);
+        text-rendering: optimizeLegibility;
     }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        text-wrap: balance;
+    }
+
+    p,
+    li,
+    blockquote,
+    dd,
+    figcaption {
+        text-wrap: pretty;
+    }
+
+    ::selection {
+        background-color: var(--color-brand-600);
+        color: #ffffff;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brand-500);
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+
+    * {
+        scrollbar-color: var(--color-brand-200) transparent;
+        scrollbar-width: thin;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+}
+
+/* Editorial navy container card for the landing page (matches pre.html world) */
+.glass-navy-card {
+    background: linear-gradient(
+        135deg,
+        rgba(14, 46, 88, 0.95) 0%,
+        rgba(8, 30, 60, 0.98) 100%
+    );
+    box-shadow: 0 20px 40px -15px rgba(2, 44, 94, 0.1);
 }
