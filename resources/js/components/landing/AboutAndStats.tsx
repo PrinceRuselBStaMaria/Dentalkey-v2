@@ -16,22 +16,22 @@ const stats: Stat[] = [
 export default function AboutAndStats() {
     return (
         <section
-            className="mx-auto max-w-7xl scroll-mt-20 px-4 py-12 sm:px-6 lg:px-8"
+            className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
             data-purpose="about-section"
             id="about"
         >
-            <div className="glass-navy-card relative overflow-hidden rounded-3xl p-8 text-white sm:p-12 lg:p-16">
+            <div className="glass-navy-card relative overflow-hidden rounded-2xl p-8 text-white sm:p-12 lg:p-16">
                 {/* Subtle background clinic graphic motif */}
                 <div className="pointer-events-none absolute -right-20 -bottom-20 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl"></div>
-                <div className="relative z-10 mb-14 max-w-3xl space-y-5">
-                    <div className="inline-block rounded-md bg-white/10 px-3 py-1 text-xs font-extrabold tracking-widest text-cyan-300 uppercase">
-                        ABOUT US
-                    </div>
-                    <h2 className="font-display text-3xl leading-tight font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                        Unveil excellence. Discover the Celestia Smiles
+                <div className="relative z-10 grid gap-6 lg:grid-cols-12 lg:items-end">
+                    <h2 className="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-white sm:text-4xl lg:col-span-8 lg:text-5xl">
+                        Unveil excellence. Discover the{' '}
+                        <span className="whitespace-nowrap">
+                            Celestia Smiles
+                        </span>{' '}
                         difference.
                     </h2>
-                    <p className="max-w-[62ch] text-base leading-relaxed text-brand-200 sm:text-lg">
+                    <p className="max-w-md text-base leading-relaxed text-brand-200 lg:col-span-4 lg:col-start-9">
                         At Celestia Smiles, we believe that your smile deserves
                         more than just care — it deserves celebration. Our
                         board-certified experts offer a spa-like, comforting
@@ -40,22 +40,22 @@ export default function AboutAndStats() {
                     </p>
                 </div>
                 {/* 4-Column Stat Tiles */}
-                <div className="relative z-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+                <div className="relative z-10 mt-12 grid grid-cols-2 gap-x-6 gap-y-8 lg:mt-14 lg:grid-cols-4 lg:gap-8">
                     {stats.map((stat) => {
                         const Icon = stat.icon;
                         return (
                             <div
-                                className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition-colors hover:bg-white/10"
+                                className="border-t border-white/15 pt-5"
                                 key={stat.label}
                             >
                                 <Icon
                                     aria-hidden="true"
-                                    className="mb-4 h-5 w-5 text-cyan-300"
+                                    className="h-4 w-4 text-brand-300"
                                 />
-                                <div className="mb-2 text-3xl font-black tracking-tight text-white tabular-nums sm:text-4xl lg:text-5xl">
+                                <div className="mt-4 font-display text-4xl font-semibold tracking-[-0.01em] text-white tabular-nums sm:text-5xl">
                                     {stat.value}
                                 </div>
-                                <div className="text-xs font-medium tracking-wide text-brand-200 sm:text-sm">
+                                <div className="mt-2 text-xs font-medium tracking-wide text-brand-200 sm:text-sm">
                                     {stat.label}
                                 </div>
                             </div>

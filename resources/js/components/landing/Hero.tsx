@@ -1,142 +1,319 @@
 import { Link } from '@inertiajs/react';
-import { CalendarDays, MapPin } from 'lucide-react';
+import { CalendarDays } from 'lucide-react';
+
+function ToothGlyph({ idPrefix, className }: { idPrefix: string; className?: string }) {
+    const glass = `${idPrefix}-glass`;
+    const deep = `${idPrefix}-deep`;
+    const glow = `${idPrefix}-glow`;
+    const blur7 = `${idPrefix}-blur7`;
+    const blur12 = `${idPrefix}-blur12`;
+    const blur16 = `${idPrefix}-blur16`;
+    const soft = `${idPrefix}-soft`;
+    const shadow = `${idPrefix}-shadow`;
+    const clip = `${idPrefix}-clip`;
+
+    return (
+        <svg
+            viewBox="0 0 240 290"
+            fill="none"
+            aria-hidden="true"
+            className={className}
+        >
+            <defs>
+                <linearGradient id={glass} x1="0.15" y1="0" x2="0.45" y2="1">
+                    <stop offset="0" stopColor="#f4fcff" stopOpacity="0.97" />
+                    <stop offset="0.22" stopColor="#c9e9fc" stopOpacity="0.96" />
+                    <stop offset="0.45" stopColor="#8fc9f7" stopOpacity="0.93" />
+                    <stop offset="0.68" stopColor="#5ba6ee" stopOpacity="0.92" />
+                    <stop offset="0.86" stopColor="#3a86dc" stopOpacity="0.9" />
+                    <stop offset="1" stopColor="#2e74cc" stopOpacity="0.88" />
+                </linearGradient>
+                <linearGradient id={deep} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#2f7cd4" stopOpacity="0" />
+                    <stop offset="0.65" stopColor="#1d5cb8" stopOpacity="0.35" />
+                    <stop offset="1" stopColor="#14509f" stopOpacity="0.6" />
+                </linearGradient>
+                <radialGradient id={glow} cx="0.45" cy="0.38" r="0.6">
+                    <stop offset="0" stopColor="#c8f0ff" stopOpacity="0.9" />
+                    <stop offset="0.55" stopColor="#5db6f5" stopOpacity="0.35" />
+                    <stop offset="1" stopColor="#2f7cd4" stopOpacity="0" />
+                </radialGradient>
+                <filter id={blur7} x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="7" />
+                </filter>
+                <filter id={blur12} x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="12" />
+                </filter>
+                <filter id={blur16} x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="16" />
+                </filter>
+                <filter id={soft} x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="2" />
+                </filter>
+                <filter id={shadow} x="-50%" y="-50%" width="200%" height="200%">
+                    <feDropShadow
+                        dx="0"
+                        dy="16"
+                        stdDeviation="13"
+                        floodColor="#0a3c82"
+                        floodOpacity="0.26"
+                    />
+                </filter>
+                <clipPath id={clip}>
+                    <path d="M120 14 C 96 6 66 12 48 32 C 30 52 28 80 34 104 C 38 122 46 132 48 150 C 50 162 46 172 44 186 C 40 212 40 234 48 252 C 54 266 68 268 74 252 C 80 232 84 214 94 198 C 100 190 110 188 114 192 C 118 196 122 196 126 192 C 130 188 140 190 146 198 C 156 214 160 232 166 252 C 172 268 186 266 192 252 C 200 234 200 212 196 186 C 194 172 190 162 192 150 C 194 132 202 122 206 104 C 212 80 210 52 192 32 C 174 12 144 6 120 14 Z" />
+                </clipPath>
+            </defs>
+
+            <g filter={`url(#${shadow})`}>
+                <path
+                    d="M120 14 C 96 6 66 12 48 32 C 30 52 28 80 34 104 C 38 122 46 132 48 150 C 50 162 46 172 44 186 C 40 212 40 234 48 252 C 54 266 68 268 74 252 C 80 232 84 214 94 198 C 100 190 110 188 114 192 C 118 196 122 196 126 192 C 130 188 140 190 146 198 C 156 214 160 232 166 252 C 172 268 186 266 192 252 C 200 234 200 212 196 186 C 194 172 190 162 192 150 C 194 132 202 122 206 104 C 212 80 210 52 192 32 C 174 12 144 6 120 14 Z"
+                    fill={`url(#${glass})`}
+                />
+
+                <g clipPath={`url(#${clip})`}>
+                    <ellipse
+                        cx="112"
+                        cy="108"
+                        rx="94"
+                        ry="100"
+                        fill={`url(#${glow})`}
+                    />
+                    <path
+                        d="M40 170 C 60 200 66 236 74 268 L 200 268 C 190 232 186 200 194 164 C 176 200 160 214 140 260 L 128 268 L 96 268 C 84 226 66 210 40 170 Z"
+                        fill={`url(#${deep})`}
+                        filter={`url(#${blur16})`}
+                    />
+                    <path
+                        d="M196 60 C 214 120 200 190 186 256 L 158 256 C 174 200 176 140 170 96 Z"
+                        fill="#1a56ae"
+                        opacity="0.26"
+                        filter={`url(#${blur16})`}
+                    />
+                    <ellipse
+                        cx="124"
+                        cy="128"
+                        rx="42"
+                        ry="56"
+                        fill="#9eddff"
+                        opacity="0.85"
+                        filter={`url(#${blur12})`}
+                        transform="rotate(-14 124 128)"
+                    />
+                    <ellipse
+                        cx="104"
+                        cy="94"
+                        rx="30"
+                        ry="20"
+                        fill="#c8f2ff"
+                        opacity="0.9"
+                        filter={`url(#${blur12})`}
+                        transform="rotate(-18 104 94)"
+                    />
+                    <ellipse
+                        cx="148"
+                        cy="180"
+                        rx="26"
+                        ry="34"
+                        fill="#63b4f2"
+                        opacity="0.8"
+                        filter={`url(#${blur12})`}
+                        transform="rotate(10 148 180)"
+                    />
+                    <path
+                        d="M70 40 C 118 28 166 44 178 84 C 188 118 168 134 174 164"
+                        stroke="#59b6f2"
+                        strokeWidth="30"
+                        strokeLinecap="round"
+                        filter={`url(#${blur12})`}
+                        opacity="0.9"
+                    />
+                    <path
+                        d="M62 96 C 58 134 76 152 72 186 C 68 214 78 232 92 248"
+                        stroke="#3f98e8"
+                        strokeWidth="26"
+                        strokeLinecap="round"
+                        filter={`url(#${blur12})`}
+                        opacity="0.85"
+                    />
+                    <path
+                        d="M186 110 C 190 150 178 168 184 198"
+                        stroke="#2e7ede"
+                        strokeWidth="20"
+                        strokeLinecap="round"
+                        filter={`url(#${blur12})`}
+                        opacity="0.85"
+                    />
+                    <path
+                        d="M160 60 C 138 44 112 46 100 62 C 88 78 96 96 112 104 C 128 112 126 130 112 140"
+                        stroke="#a8e2ff"
+                        strokeWidth="12"
+                        strokeLinecap="round"
+                        filter={`url(#${blur7})`}
+                        opacity="0.8"
+                    />
+                    <path
+                        d="M74 70 C 96 56 132 56 152 74"
+                        stroke="#e2f6ff"
+                        strokeWidth="4.5"
+                        strokeLinecap="round"
+                        filter={`url(#${soft})`}
+                        opacity="0.75"
+                    />
+                    <path
+                        d="M88 150 C 100 164 100 184 90 200 C 82 214 82 232 90 244"
+                        stroke="#bfe8fd"
+                        strokeWidth="4"
+                        strokeLinecap="round"
+                        filter={`url(#${soft})`}
+                        opacity="0.6"
+                    />
+                    <path
+                        d="M150 132 C 160 148 158 168 150 184"
+                        stroke="#d2eeff"
+                        strokeWidth="3.5"
+                        strokeLinecap="round"
+                        filter={`url(#${soft})`}
+                        opacity="0.6"
+                    />
+                    <path
+                        d="M112 196 C 117 212 122 236 122 264 L 102 264 C 100 236 102 212 106 198 Z"
+                        fill="#0f4796"
+                        opacity="0.45"
+                        filter={`url(#${blur7})`}
+                    />
+                    <ellipse
+                        cx="76"
+                        cy="46"
+                        rx="34"
+                        ry="18"
+                        fill="#ffffff"
+                        filter={`url(#${soft})`}
+                        opacity="0.92"
+                        transform="rotate(-16 76 46)"
+                    />
+                    <ellipse
+                        cx="98"
+                        cy="40"
+                        rx="16"
+                        ry="8"
+                        fill="#ffffff"
+                        opacity="0.9"
+                        transform="rotate(-16 98 40)"
+                    />
+                    <ellipse
+                        cx="196"
+                        cy="86"
+                        rx="7"
+                        ry="20"
+                        fill="#ffffff"
+                        opacity="0.7"
+                        filter={`url(#${soft})`}
+                        transform="rotate(10 196 86)"
+                    />
+                    <ellipse
+                        cx="126"
+                        cy="118"
+                        rx="12"
+                        ry="5"
+                        fill="#ffffff"
+                        opacity="0.65"
+                        filter={`url(#${soft})`}
+                        transform="rotate(26 126 118)"
+                    />
+                    <path
+                        d="M120 16 C 98 8 70 13 52 32 C 62 20 88 12 120 20 Z"
+                        fill="#ffffff"
+                        opacity="0.85"
+                        filter={`url(#${soft})`}
+                    />
+                </g>
+
+                <path
+                    d="M120 14 C 96 6 66 12 48 32 C 30 52 28 80 34 104 C 38 122 46 132 48 150 C 50 162 46 172 44 186 C 40 212 40 234 48 252 C 54 266 68 268 74 252 C 80 232 84 214 94 198 C 100 190 110 188 114 192 C 118 196 122 196 126 192 C 130 188 140 190 146 198 C 156 214 160 232 166 252 C 172 268 186 266 192 252 C 200 234 200 212 196 186 C 194 172 190 162 192 150 C 194 132 202 122 206 104 C 212 80 210 52 192 32 C 174 12 144 6 120 14 Z"
+                    stroke="#ffffff"
+                    strokeOpacity="0.55"
+                    strokeWidth="2.5"
+                />
+            </g>
+        </svg>
+    );
+}
 
 export default function Hero() {
     return (
         <section
-            className="flex border-b border-brand-100 bg-azure-surface lg:min-h-[calc(100svh-4rem)]"
+            className="relative flex border-b border-brand-100 bg-[radial-gradient(120%_90%_at_50%_0%,#e9f3fb_0%,#f6fbfe_45%,#ffffff_100%)] lg:min-h-[calc(100svh-4rem)]"
             data-purpose="hero-section"
         >
-            <div className="mx-auto flex w-full max-w-7xl items-center px-4 pt-14 pb-20 sm:px-6 lg:px-8 lg:pt-20 lg:pb-28">
-                <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
-                    <div className="lg:col-span-6">
-                        <h1 className="max-w-xl font-display text-4xl leading-[1.05] font-semibold tracking-[-0.015em] text-brand-950 sm:text-5xl xl:text-6xl">
-                            Not all smiles need fixing. Some need{' '}
-                            <span className="text-brand-600">vision</span>.
+            {/* Decorative layer: soft glow behind the tooth + giant wordmark */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-0"
+            >
+                <div className="absolute top-1/2 left-1/2 h-125 w-125 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(120,190,246,0.32)_0%,rgba(120,190,246,0)_65%)]" />
+                <div className="absolute inset-x-0 bottom-8 flex justify-center px-2 sm:bottom-10">
+                    <span className="text-center font-sans text-[clamp(2.25rem,6.8vw,6.2rem)] leading-none font-bold tracking-[-0.03em] whitespace-nowrap text-brand-200/45">
+                        Celestia Smiles – Soft. Defined.
+                    </span>
+                </div>
+            </div>
+
+            {/* Center-stage glass tooth (desktop) */}
+            <ToothGlyph
+                idPrefix="tooth-hero"
+                className="pointer-events-none absolute top-[56%] left-[48.5%] z-[1] hidden max-w-none -translate-x-1/2 -translate-y-1/2 rotate-[7deg] lg:block lg:w-88 xl:w-100"
+            />
+
+            <div className="relative z-[2] mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-10 pb-16 sm:px-6 lg:px-8 lg:pt-24 lg:pb-28">
+                <div className="grid flex-1 grid-cols-1 items-start gap-y-10 lg:grid-cols-12">
+                    {/* Headline + studio note */}
+                    <div className="lg:col-span-7">
+                        <h1 className="font-sans text-4xl leading-[1.04] font-bold tracking-[-0.025em] text-brand-900 sm:text-5xl md:text-6xl xl:text-7xl">
+                            <span className="block pl-[0.35em] lg:pl-24">
+                                Not all smiles
+                            </span>
+                            <span className="block pl-[0.35em] lg:pl-6">
+                                need fixing, some
+                            </span>
+                            <span className="block pl-[0.35em] lg:pl-6">
+                                need vision
+                            </span>
                         </h1>
-                        <p className="mt-6 max-w-md text-base leading-relaxed text-slate-600 sm:text-lg">
-                            A premium orthodontic and aesthetic studio for
-                            people who want their smile to look like theirs,
-                            only resolved.
+                        <p className="mt-8 max-w-64 text-sm leading-relaxed text-slate-600 lg:mt-10">
+                            We&rsquo;re a premium orthodontic and aesthetic
+                            studio crafting confident smiles for those who
+                            settle for nothing ordinary.
                         </p>
                     </div>
 
-                    <div className="flex items-center justify-center lg:col-span-3">
-                        <svg
-                            aria-label="Layered illustration of a tooth rendered in glass and enamel"
-                            className="h-auto w-56 sm:w-64 lg:w-full lg:max-w-[19rem]"
-                            role="img"
-                            viewBox="0 0 320 380"
-                            xmlns="http://www.w3.org/2000/svg"
-                        >
-                            <defs>
-                                <linearGradient
-                                    gradientUnits="userSpaceOnUse"
-                                    id="toothGrad"
-                                    x1="50"
-                                    x2="280"
-                                    y1="20"
-                                    y2="360"
+                    {/* Value statement + CTA */}
+                    <div className="lg:col-span-4 lg:col-start-9 lg:pt-66">
+                        <div className="max-w-md lg:pl-8">
+                            <p className="font-sans text-3xl leading-[1.1] font-bold tracking-[-0.02em] text-brand-600 sm:text-4xl xl:text-[2.75rem]">
+                                <span className="block">Luxury care</span>
+                                <span className="block">made personal</span>
+                            </p>
+                            <Link
+                                href="/login"
+                                className="mt-6 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-brand-600 py-1.5 pr-6 pl-1.5 text-base font-semibold text-white transition-colors hover:bg-brand-700"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-700"
                                 >
-                                    <stop offset="0%" stopColor="#E1F4FF" />
-                                    <stop offset="35%" stopColor="#70C5FF" />
-                                    <stop offset="65%" stopColor="#2589EB" />
-                                    <stop offset="100%" stopColor="#084E96" />
-                                </linearGradient>
-                                <linearGradient
-                                    gradientUnits="userSpaceOnUse"
-                                    id="facetHighlight"
-                                    x1="90"
-                                    x2="210"
-                                    y1="40"
-                                    y2="280"
-                                >
-                                    <stop
-                                        offset="0%"
-                                        stopColor="#FFFFFF"
-                                        stopOpacity="0.8"
-                                    />
-                                    <stop
-                                        offset="50%"
-                                        stopColor="#A8E2FF"
-                                        stopOpacity="0.35"
-                                    />
-                                    <stop
-                                        offset="100%"
-                                        stopColor="#FFFFFF"
-                                        stopOpacity="0.1"
-                                    />
-                                </linearGradient>
-                            </defs>
-                            <path
-                                d="M70 120 C50 60, 110 30, 140 38 C155 42, 165 42, 180 38 C210 30, 270 60, 250 120 C240 160, 245 200, 235 260 C230 290, 215 350, 195 350 C180 350, 175 300, 168 250 C162 210, 158 210, 152 250 C145 300, 140 350, 125 350 C105 350, 90 290, 85 260 C75 200, 80 160, 70 120 Z"
-                                fill="url(#toothGrad)"
-                                stroke="#B3E5FC"
-                                strokeLinejoin="round"
-                                strokeWidth="2"
-                            />
-                            <path
-                                d="M100 110 C120 70, 145 75, 160 90 C175 75, 200 70, 220 110 C205 160, 195 240, 185 300 M135 300 C125 240, 115 160, 100 110"
-                                fill="none"
-                                opacity="0.7"
-                                stroke="url(#facetHighlight)"
-                                strokeLinecap="round"
-                                strokeWidth="2"
-                            />
-                            <path
-                                d="M125 55 C145 90, 175 90, 195 55"
-                                fill="none"
-                                opacity="0.8"
-                                stroke="#FFFFFF"
-                                strokeLinecap="round"
-                                strokeWidth="2.5"
-                            />
-                            <path
-                                d="M140 130 Q160 170 180 130"
-                                fill="none"
-                                opacity="0.55"
-                                stroke="#7FE0FF"
-                                strokeWidth="1.5"
-                            />
-                            <circle
-                                cx="120"
-                                cy="115"
-                                fill="#FFFFFF"
-                                opacity="0.9"
-                                r="3"
-                            />
-                            <circle
-                                cx="205"
-                                cy="105"
-                                fill="#FFFFFF"
-                                opacity="0.75"
-                                r="2"
-                            />
-                        </svg>
+                                    <CalendarDays className="h-4 w-4" />
+                                </span>
+                                Schedule a visit
+                            </Link>
+                        </div>
                     </div>
 
-                    <div className="lg:col-span-3 lg:justify-self-end">
-                        <p className="max-w-xs text-2xl leading-snug font-semibold tracking-tight text-brand-950 sm:text-3xl">
-                            Luxury care made personal
-                        </p>
-                        <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-slate-600">
-                            <MapPin
-                                aria-hidden="true"
-                                className="mt-0.5 h-4 w-4 shrink-0 text-brand-600"
-                            />
-                            Manhattan flagship penthouse. Private suites, no
-                            waiting room.
-                        </p>
-                        <Link
-                            href="/login"
-                            className="mt-8 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-brand-600 px-6 text-base font-semibold text-white transition-colors hover:bg-brand-700"
-                        >
-                            <CalendarDays
-                                aria-hidden="true"
-                                className="h-5 w-5"
-                            />
-                            Schedule a visit
-                        </Link>
+                    {/* Center-stage glass tooth (mobile flow) */}
+                    <div className="flex justify-center lg:hidden">
+                        <ToothGlyph
+                            idPrefix="tooth-hero-sm"
+                            className="w-64 max-w-none rotate-[7deg] sm:w-72"
+                        />
                     </div>
                 </div>
             </div>
