@@ -242,15 +242,14 @@ function ToothGlyph({ idPrefix, className }: { idPrefix: string; className?: str
 export default function Hero() {
     return (
         <section
-            className="relative flex border-b border-brand-100 bg-[radial-gradient(120%_90%_at_50%_0%,#e9f3fb_0%,#f6fbfe_45%,#ffffff_100%)] lg:min-h-[calc(100svh-4rem)]"
+            className="relative flex border-b border-brand-100 bg-white lg:min-h-[calc(100svh-4rem)]"
             data-purpose="hero-section"
         >
-            {/* Decorative layer: soft glow behind the tooth + giant wordmark */}
+            {/* Decorative layer: giant wordmark */}
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-0"
             >
-                <div className="absolute top-1/2 left-1/2 h-125 w-125 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(120,190,246,0.32)_0%,rgba(120,190,246,0)_65%)]" />
                 <div className="absolute inset-x-0 bottom-8 flex justify-center px-2 sm:bottom-10">
                     <span className="text-center font-sans text-[clamp(2.25rem,6.8vw,6.2rem)] leading-none font-bold tracking-[-0.03em] whitespace-nowrap text-brand-200/45">
                         Dentalkey – Gentle. Precise.

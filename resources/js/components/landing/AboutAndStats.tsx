@@ -21,8 +21,6 @@ export default function AboutAndStats() {
             id="about"
         >
             <div className="glass-navy-card relative overflow-hidden rounded-2xl p-8 text-white sm:p-12 lg:p-16">
-                {/* Subtle background clinic graphic motif */}
-                <div className="pointer-events-none absolute -right-20 -bottom-20 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl"></div>
                 <div className="relative z-10 grid gap-6 lg:grid-cols-12 lg:items-end">
                     <h2 className="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-white sm:text-4xl lg:col-span-8 lg:text-5xl">
                         Unveil excellence. Discover the{' '}
