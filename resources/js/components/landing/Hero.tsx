@@ -1,7 +1,13 @@
 import { Link } from '@inertiajs/react';
 import { CalendarDays } from 'lucide-react';
 
-function ToothGlyph({ idPrefix, className }: { idPrefix: string; className?: string }) {
+function ToothGlyph({
+    idPrefix,
+    className,
+}: {
+    idPrefix: string;
+    className?: string;
+}) {
     const glass = `${idPrefix}-glass`;
     const deep = `${idPrefix}-deep`;
     const glow = `${idPrefix}-glow`;
@@ -22,35 +28,73 @@ function ToothGlyph({ idPrefix, className }: { idPrefix: string; className?: str
             <defs>
                 <linearGradient id={glass} x1="0.15" y1="0" x2="0.45" y2="1">
                     <stop offset="0" stopColor="#f4fcff" stopOpacity="0.97" />
-                    <stop offset="0.22" stopColor="#c9e9fc" stopOpacity="0.96" />
-                    <stop offset="0.45" stopColor="#8fc9f7" stopOpacity="0.93" />
-                    <stop offset="0.68" stopColor="#5ba6ee" stopOpacity="0.92" />
+                    <stop
+                        offset="0.22"
+                        stopColor="#c9e9fc"
+                        stopOpacity="0.96"
+                    />
+                    <stop
+                        offset="0.45"
+                        stopColor="#8fc9f7"
+                        stopOpacity="0.93"
+                    />
+                    <stop
+                        offset="0.68"
+                        stopColor="#5ba6ee"
+                        stopOpacity="0.92"
+                    />
                     <stop offset="0.86" stopColor="#3a86dc" stopOpacity="0.9" />
                     <stop offset="1" stopColor="#2e74cc" stopOpacity="0.88" />
                 </linearGradient>
                 <linearGradient id={deep} x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" stopColor="#2f7cd4" stopOpacity="0" />
-                    <stop offset="0.65" stopColor="#1d5cb8" stopOpacity="0.35" />
+                    <stop
+                        offset="0.65"
+                        stopColor="#1d5cb8"
+                        stopOpacity="0.35"
+                    />
                     <stop offset="1" stopColor="#14509f" stopOpacity="0.6" />
                 </linearGradient>
                 <radialGradient id={glow} cx="0.45" cy="0.38" r="0.6">
                     <stop offset="0" stopColor="#c8f0ff" stopOpacity="0.9" />
-                    <stop offset="0.55" stopColor="#5db6f5" stopOpacity="0.35" />
+                    <stop
+                        offset="0.55"
+                        stopColor="#5db6f5"
+                        stopOpacity="0.35"
+                    />
                     <stop offset="1" stopColor="#2f7cd4" stopOpacity="0" />
                 </radialGradient>
                 <filter id={blur7} x="-40%" y="-40%" width="180%" height="180%">
                     <feGaussianBlur stdDeviation="7" />
                 </filter>
-                <filter id={blur12} x="-60%" y="-60%" width="220%" height="220%">
+                <filter
+                    id={blur12}
+                    x="-60%"
+                    y="-60%"
+                    width="220%"
+                    height="220%"
+                >
                     <feGaussianBlur stdDeviation="12" />
                 </filter>
-                <filter id={blur16} x="-60%" y="-60%" width="220%" height="220%">
+                <filter
+                    id={blur16}
+                    x="-60%"
+                    y="-60%"
+                    width="220%"
+                    height="220%"
+                >
                     <feGaussianBlur stdDeviation="16" />
                 </filter>
                 <filter id={soft} x="-40%" y="-40%" width="180%" height="180%">
                     <feGaussianBlur stdDeviation="2" />
                 </filter>
-                <filter id={shadow} x="-50%" y="-50%" width="200%" height="200%">
+                <filter
+                    id={shadow}
+                    x="-50%"
+                    y="-50%"
+                    width="200%"
+                    height="200%"
+                >
                     <feDropShadow
                         dx="0"
                         dy="16"

@@ -24,14 +24,12 @@ export default function AboutAndStats() {
                 <div className="relative z-10 grid gap-6 lg:grid-cols-12 lg:items-end">
                     <h2 className="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-white sm:text-4xl lg:col-span-8 lg:text-5xl">
                         Unveil excellence. Discover the{' '}
-                        <span className="whitespace-nowrap">
-                            Dentalkey
-                        </span>{' '}
+                        <span className="whitespace-nowrap">Dentalkey</span>{' '}
                         difference.
                     </h2>
                     <p className="max-w-md text-base leading-relaxed text-brand-200 lg:col-span-4 lg:col-start-9">
-                        At Dentalkey, we believe that your smile deserves
-                        more than just care — it deserves celebration. Our
+                        At Dentalkey, we believe that your smile deserves more
+                        than just care — it deserves celebration. Our
                         board-certified experts offer a comfortable, calming
                         experience paired with modern digital and orthodontic
                         treatments.

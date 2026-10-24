@@ -4,33 +4,47 @@ import { ArrowUpRight, CalendarDays } from 'lucide-react';
 
 function ServiceDefs() {
     return (
-        <svg
-            aria-hidden="true"
-            focusable="false"
-            className="absolute h-0 w-0"
-        >
+        <svg aria-hidden="true" focusable="false" className="absolute h-0 w-0">
             <defs>
                 <linearGradient id="sg-white" x1="0.2" y1="0" x2="0.6" y2="1">
                     <stop offset="0" stopColor="#ffffff" stopOpacity="0.96" />
                     <stop offset="0.6" stopColor="#eaf6ff" stopOpacity="0.9" />
-                    <stop
-                        offset="1"
-                        stopColor="#bfdcf5"
-                        stopOpacity="0.75"
-                    />
+                    <stop offset="1" stopColor="#bfdcf5" stopOpacity="0.75" />
                 </linearGradient>
                 <linearGradient id="sg-core" x1="0" y1="0" x2="0.7" y2="1">
                     <stop offset="0" stopColor="#e8f8ff" stopOpacity="0.9" />
-                    <stop offset="0.55" stopColor="#9fdcff" stopOpacity="0.75" />
+                    <stop
+                        offset="0.55"
+                        stopColor="#9fdcff"
+                        stopOpacity="0.75"
+                    />
                     <stop offset="1" stopColor="#4f9be8" stopOpacity="0.6" />
                 </linearGradient>
-                <filter id="sg-blur4" x="-40%" y="-40%" width="180%" height="180%">
+                <filter
+                    id="sg-blur4"
+                    x="-40%"
+                    y="-40%"
+                    width="180%"
+                    height="180%"
+                >
                     <feGaussianBlur stdDeviation="4" />
                 </filter>
-                <filter id="sg-blur8" x="-60%" y="-60%" width="220%" height="220%">
+                <filter
+                    id="sg-blur8"
+                    x="-60%"
+                    y="-60%"
+                    width="220%"
+                    height="220%"
+                >
                     <feGaussianBlur stdDeviation="8" />
                 </filter>
-                <filter id="sg-shadow" x="-50%" y="-50%" width="200%" height="200%">
+                <filter
+                    id="sg-shadow"
+                    x="-50%"
+                    y="-50%"
+                    width="200%"
+                    height="200%"
+                >
                     <feDropShadow
                         dx="0"
                         dy="10"
@@ -52,7 +66,12 @@ function ServiceDefs() {
 
 function ToothArt({ className }: { className?: string }) {
     return (
-        <svg viewBox="0 0 200 240" fill="none" aria-hidden="true" className={className}>
+        <svg
+            viewBox="0 0 200 240"
+            fill="none"
+            aria-hidden="true"
+            className={className}
+        >
             <g filter="url(#sg-shadow)">
                 <path
                     d="M100 10 C 80 4 56 9 42 25 C 26 44 24 68 29 88 C 33 104 40 114 42 126 C 44 140 40 150 38 162 C 34 184 34 204 41 220 C 47 233 60 235 66 222 C 71 204 74 190 82 176 C 86 169 97 168 102 173 C 107 178 108 196 113 213 C 118 231 130 233 136 220 C 142 206 142 186 138 166 C 136 152 133 144 135 130 C 137 116 144 106 148 90 C 153 68 150 44 136 27 C 122 10 112 12 100 10 Z"
@@ -96,7 +115,12 @@ function ToothArt({ className }: { className?: string }) {
 
 function AlignerArt({ className }: { className?: string }) {
     return (
-        <svg viewBox="0 0 240 190" fill="none" aria-hidden="true" className={className}>
+        <svg
+            viewBox="0 0 240 190"
+            fill="none"
+            aria-hidden="true"
+            className={className}
+        >
             <g filter="url(#sg-shadow)">
                 {/* stacked tray behind */}
                 <path
@@ -160,7 +184,12 @@ function AlignerArt({ className }: { className?: string }) {
 
 function ImplantArt({ className }: { className?: string }) {
     return (
-        <svg viewBox="0 0 140 250" fill="none" aria-hidden="true" className={className}>
+        <svg
+            viewBox="0 0 140 250"
+            fill="none"
+            aria-hidden="true"
+            className={className}
+        >
             <g filter="url(#sg-shadow)">
                 {/* crown */}
                 <path
@@ -169,7 +198,11 @@ function ImplantArt({ className }: { className?: string }) {
                     opacity="0.95"
                     transform="translate(0 -4)"
                 />
-                <path d="M26 78 C 26 30 114 30 114 78 C 114 112 102 124 98 136 L 42 136 C 38 124 26 112 26 78 Z" fill="url(#sg-white)" opacity="0.35" />
+                <path
+                    d="M26 78 C 26 30 114 30 114 78 C 114 112 102 124 98 136 L 42 136 C 38 124 26 112 26 78 Z"
+                    fill="url(#sg-white)"
+                    opacity="0.35"
+                />
                 <ellipse
                     cx="62"
                     cy="58"
@@ -190,9 +223,19 @@ function ImplantArt({ className }: { className?: string }) {
                     filter="url(#sg-blur8)"
                 />
                 {/* abutment */}
-                <rect x="52" y="136" width="36" height="13" rx="3" fill="url(#sg-white)" />
+                <rect
+                    x="52"
+                    y="136"
+                    width="36"
+                    height="13"
+                    rx="3"
+                    fill="url(#sg-white)"
+                />
                 {/* screw */}
-                <path d="M58 149 L82 149 L74 232 L66 232 Z" fill="url(#sg-white)" />
+                <path
+                    d="M58 149 L82 149 L74 232 L66 232 Z"
+                    fill="url(#sg-white)"
+                />
                 <g clipPath="url(#sg-screw)">
                     {[156, 171, 186, 201, 216].map((y, i) => (
                         <line
@@ -231,7 +274,12 @@ function ImplantArt({ className }: { className?: string }) {
 
 function TeethGridArt({ className }: { className?: string }) {
     return (
-        <svg viewBox="0 0 232 170" fill="none" aria-hidden="true" className={className}>
+        <svg
+            viewBox="0 0 232 170"
+            fill="none"
+            aria-hidden="true"
+            className={className}
+        >
             <g filter="url(#sg-shadow)" transform="translate(6 0)">
                 <rect
                     x="8"
@@ -298,7 +346,12 @@ function TeethGridArt({ className }: { className?: string }) {
 
 function MolarSparkArt({ className }: { className?: string }) {
     return (
-        <svg viewBox="0 0 200 240" fill="none" aria-hidden="true" className={className}>
+        <svg
+            viewBox="0 0 200 240"
+            fill="none"
+            aria-hidden="true"
+            className={className}
+        >
             <g filter="url(#sg-shadow)" transform="rotate(-6 100 120)">
                 <path
                     d="M100 10 C 80 4 56 9 42 25 C 26 44 24 68 29 88 C 33 104 40 114 42 126 C 44 140 40 150 38 162 C 34 184 34 204 41 220 C 47 233 60 235 66 222 C 71 204 74 190 82 176 C 86 169 97 168 102 173 C 107 178 108 196 113 213 C 118 231 130 233 136 220 C 142 206 142 186 138 166 C 136 152 133 144 135 130 C 137 116 144 106 148 90 C 153 68 150 44 136 27 C 122 10 112 12 100 10 Z"
@@ -403,9 +456,8 @@ export default function Services() {
                     Expert care for every smile
                 </h2>
                 <p className="max-w-md text-base leading-relaxed text-slate-600 lg:col-span-5 lg:col-start-8">
-                    We offer a full spectrum of treatments &ndash; each
-                    tailored to elevate your health, confidence, and natural
-                    beauty.
+                    We offer a full spectrum of treatments &ndash; each tailored
+                    to elevate your health, confidence, and natural beauty.
                 </p>
             </div>
 
@@ -438,7 +490,7 @@ export default function Services() {
                                     service.artClass ?? 'h-[72%]'
                                 } ${
                                     isActive
-                                        ? 'left-1/2 max-lg:h-[52%] max-lg:top-[34%] lg:left-[30%]'
+                                        ? 'left-1/2 max-lg:top-[34%] max-lg:h-[52%] lg:left-[30%]'
                                         : 'left-1/2'
                                 }`}
                             />
@@ -452,7 +504,7 @@ export default function Services() {
                             <div
                                 className={`absolute inset-y-3.5 right-3.5 w-[46%] rounded-xl bg-white p-4 transition-opacity duration-500 ${
                                     isActive
-                                        ? 'max-lg:hidden opacity-100'
+                                        ? 'opacity-100 max-lg:hidden'
                                         : 'pointer-events-none hidden opacity-0 lg:block'
                                 }`}
                             >
