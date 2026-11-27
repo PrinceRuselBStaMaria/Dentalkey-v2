@@ -27,7 +27,17 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Render JSON for API routes
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        // Render Inertia page for 403 errors
+        // Notice we changed 'Response' to '\Symfony\Component\HttpFoundation\Response'
+        $exceptions->respond(function (\Symfony\Component\HttpFoundation\Response $response, \Throwable $exception, Request $request) {
+            if ($response->getStatusCode() === 403 && ! $request->expectsJson()) {
+                return inertia('errors/403')->toResponse($request)->setStatusCode(403);
+            }
+            return $response;
+        });
     })->create();

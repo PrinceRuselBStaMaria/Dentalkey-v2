@@ -30,6 +30,7 @@ type AppointmentRow = {
 type Props = {
     stats: Stats;
     todaySchedule: AppointmentRow[];
+    isPatient: boolean; // Add this
 };
 
 function formatTime(value: string): string {
@@ -39,12 +40,15 @@ function formatTime(value: string): string {
     });
 }
 
-export default function Dashboard({ stats, todaySchedule }: Props) {
+// Add isPatient to the props here
+export default function Dashboard({ stats, todaySchedule, isPatient }: Props) {
+    // Conditionally build the summary array
     const summary = [
         { label: "Today's appointments", value: stats.appointmentsToday },
         { label: 'Confirmed this week', value: stats.upcomingThisWeek },
         { label: 'Completed this month', value: stats.completedThisMonth },
-        { label: 'Clinicians on staff', value: stats.clinicians },
+        // Only show clinicians if NOT a patient
+        ...(!isPatient ? [{ label: 'Clinicians on staff', value: stats.clinicians }] : []),
     ];
 
     return (
@@ -55,7 +59,7 @@ export default function Dashboard({ stats, todaySchedule }: Props) {
                 <header className="flex flex-wrap items-end justify-between gap-4">
                     <div>
                         <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-                            Today at the studio
+                            {isPatient ? 'Your Health Portal' : 'Today at the studio'}
                         </h1>
                         <p className="mt-1 text-sm text-muted-foreground">
                             {new Date().toLocaleDateString([], {
@@ -63,14 +67,18 @@ export default function Dashboard({ stats, todaySchedule }: Props) {
                                 month: 'long',
                                 day: 'numeric',
                             })}
-                            {' · '}
-                            {stats.services}{' '}
-                            {stats.services === 1 ? 'service' : 'services'} on
-                            the menu
+                            {!isPatient && (
+                                <>
+                                    {' · '}
+                                    {stats.services}{' '}
+                                    {stats.services === 1 ? 'service' : 'services'} on the menu
+                                </>
+                            )}
                         </p>
                     </div>
                 </header>
 
+                {/* Grid will automatically adjust to 3 columns for patients, 4 for staff */}
                 <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     {summary.map((item) => (
                         <div
@@ -94,11 +102,12 @@ export default function Dashboard({ stats, todaySchedule }: Props) {
                                 aria-hidden="true"
                                 className="h-4 w-4 text-muted-foreground"
                             />
-                            Today&rsquo;s schedule
+                            {isPatient ? 'Your Schedule' : "Today's schedule"}
                         </CardTitle>
                         <CardDescription>
-                            Cancelled appointments are excluded. Times are shown
-                            in the clinic&rsquo;s local timezone.
+                            {isPatient
+                                ? 'Your upcoming appointments for today.'
+                                : 'Cancelled appointments are excluded. Times are shown in the clinic’s local timezone.'}
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="p-0">
@@ -112,8 +121,9 @@ export default function Dashboard({ stats, todaySchedule }: Props) {
                                     Nothing booked for today
                                 </p>
                                 <p className="max-w-md text-sm text-muted-foreground">
-                                    Appointments confirmed by patients will
-                                    appear here in start-time order.
+                                    {isPatient
+                                        ? 'You have no appointments scheduled for today.'
+                                        : 'Appointments confirmed by patients will appear here in start-time order.'}
                                 </p>
                             </div>
                         ) : (
@@ -124,34 +134,22 @@ export default function Dashboard({ stats, todaySchedule }: Props) {
                                     </caption>
                                     <thead>
                                         <tr className="border-b border-border text-left text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                                            <th
-                                                className="px-6 py-3 font-medium"
-                                                scope="col"
-                                            >
+                                            <th className="px-6 py-3 font-medium" scope="col">
                                                 Time
                                             </th>
-                                            <th
-                                                className="px-6 py-3 font-medium"
-                                                scope="col"
-                                            >
-                                                Patient
-                                            </th>
-                                            <th
-                                                className="px-6 py-3 font-medium"
-                                                scope="col"
-                                            >
+                                            {/* Hide patient column for patients */}
+                                            {!isPatient && (
+                                                <th className="px-6 py-3 font-medium" scope="col">
+                                                    Patient
+                                                </th>
+                                            )}
+                                            <th className="px-6 py-3 font-medium" scope="col">
                                                 Clinician
                                             </th>
-                                            <th
-                                                className="px-6 py-3 font-medium"
-                                                scope="col"
-                                            >
+                                            <th className="px-6 py-3 font-medium" scope="col">
                                                 Service
                                             </th>
-                                            <th
-                                                className="px-6 py-3 font-medium"
-                                                scope="col"
-                                            >
+                                            <th className="px-6 py-3 font-medium" scope="col">
                                                 Status
                                             </th>
                                         </tr>
@@ -163,27 +161,23 @@ export default function Dashboard({ stats, todaySchedule }: Props) {
                                                 key={appointment.id}
                                             >
                                                 <td className="px-6 py-4 font-medium whitespace-nowrap text-foreground tabular-nums">
-                                                    {formatTime(
-                                                        appointment.startsAt,
-                                                    )}
+                                                    {formatTime(appointment.startsAt)}
                                                     <span className="text-muted-foreground">
                                                         {' – '}
-                                                        {formatTime(
-                                                            appointment.endsAt,
-                                                        )}
+                                                        {formatTime(appointment.endsAt)}
                                                     </span>
                                                 </td>
-                                                <td className="px-6 py-4 text-foreground">
-                                                    {appointment.patient ??
-                                                        'Unassigned'}
+                                                {/* Hide patient name for patients */}
+                                                {!isPatient && (
+                                                    <td className="px-6 py-4 text-foreground">
+                                                        {appointment.patient ?? 'Unassigned'}
+                                                    </td>
+                                                )}
+                                                <td className="px-6 py-4 text-muted-foreground">
+                                                    {appointment.clinician ?? 'Unassigned'}
                                                 </td>
                                                 <td className="px-6 py-4 text-muted-foreground">
-                                                    {appointment.clinician ??
-                                                        'Unassigned'}
-                                                </td>
-                                                <td className="px-6 py-4 text-muted-foreground">
-                                                    {appointment.service ??
-                                                        'Unassigned'}
+                                                    {appointment.service ?? 'Unassigned'}
                                                 </td>
                                                 <td className="px-6 py-4">
                                                     <span className="inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-foreground capitalize">
@@ -199,7 +193,8 @@ export default function Dashboard({ stats, todaySchedule }: Props) {
                     </CardContent>
                 </Card>
 
-                {stats.clinicians === 0 && (
+                {/* Hide the no clinicians warning for patients */}
+                {!isPatient && stats.clinicians === 0 && (
                     <div className="flex items-start gap-3 rounded-xl border border-border bg-card p-5">
                         <Users
                             aria-hidden="true"
