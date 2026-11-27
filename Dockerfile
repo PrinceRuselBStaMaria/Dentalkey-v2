@@ -2,21 +2,21 @@ FROM php:8.4-cli
 
 # Install system dependencies, PHP extensions, and Node.js 22
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        curl \
-        git \
-        unzip \
-        libicu-dev \
-        libpq-dev \
-        libzip-dev \
-        libonig-dev \
+    curl \
+    git \
+    unzip \
+    libicu-dev \
+    libpq-dev \
+    libzip-dev \
+    libonig-dev \
     && docker-php-ext-install -j"$(nproc)" \
-        bcmath \
-        intl \
-        mbstring \
-        pcntl \
-        pdo_pgsql \
-        pgsql \
-        zip \
+    bcmath \
+    intl \
+    mbstring \
+    pcntl \
+    pdo_pgsql \
+    pgsql \
+    zip \
     && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     && apt-get install -y --no-install-recommends nodejs \
     && corepack enable \
@@ -48,5 +48,6 @@ RUN chmod +x docker/start.sh \
     && chmod -R 775 storage bootstrap/cache
 
 EXPOSE 10000
-
+# Disable PHP version fingerprinting
+RUN echo "expose_php = Off" > /usr/local/etc/php/conf.d/security.ini
 CMD ["./docker/start.sh"]
