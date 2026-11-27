@@ -48,7 +48,9 @@ export default function Dashboard({ stats, todaySchedule, isPatient }: Props) {
         { label: 'Confirmed this week', value: stats.upcomingThisWeek },
         { label: 'Completed this month', value: stats.completedThisMonth },
         // Only show clinicians if NOT a patient
-        ...(!isPatient ? [{ label: 'Clinicians on staff', value: stats.clinicians }] : []),
+        ...(!isPatient
+            ? [{ label: 'Clinicians on staff', value: stats.clinicians }]
+            : []),
     ];
 
     return (
@@ -59,7 +61,9 @@ export default function Dashboard({ stats, todaySchedule, isPatient }: Props) {
                 <header className="flex flex-wrap items-end justify-between gap-4">
                     <div>
                         <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-                            {isPatient ? 'Your Health Portal' : 'Today at the studio'}
+                            {isPatient
+                                ? 'Your Health Portal'
+                                : 'Today at the studio'}
                         </h1>
                         <p className="mt-1 text-sm text-muted-foreground">
                             {new Date().toLocaleDateString([], {
@@ -71,7 +75,10 @@ export default function Dashboard({ stats, todaySchedule, isPatient }: Props) {
                                 <>
                                     {' · '}
                                     {stats.services}{' '}
-                                    {stats.services === 1 ? 'service' : 'services'} on the menu
+                                    {stats.services === 1
+                                        ? 'service'
+                                        : 'services'}{' '}
+                                    on the menu
                                 </>
                             )}
                         </p>
@@ -134,22 +141,37 @@ export default function Dashboard({ stats, todaySchedule, isPatient }: Props) {
                                     </caption>
                                     <thead>
                                         <tr className="border-b border-border text-left text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                                            <th className="px-6 py-3 font-medium" scope="col">
+                                            <th
+                                                className="px-6 py-3 font-medium"
+                                                scope="col"
+                                            >
                                                 Time
                                             </th>
                                             {/* Hide patient column for patients */}
                                             {!isPatient && (
-                                                <th className="px-6 py-3 font-medium" scope="col">
+                                                <th
+                                                    className="px-6 py-3 font-medium"
+                                                    scope="col"
+                                                >
                                                     Patient
                                                 </th>
                                             )}
-                                            <th className="px-6 py-3 font-medium" scope="col">
+                                            <th
+                                                className="px-6 py-3 font-medium"
+                                                scope="col"
+                                            >
                                                 Clinician
                                             </th>
-                                            <th className="px-6 py-3 font-medium" scope="col">
+                                            <th
+                                                className="px-6 py-3 font-medium"
+                                                scope="col"
+                                            >
                                                 Service
                                             </th>
-                                            <th className="px-6 py-3 font-medium" scope="col">
+                                            <th
+                                                className="px-6 py-3 font-medium"
+                                                scope="col"
+                                            >
                                                 Status
                                             </th>
                                         </tr>
@@ -161,23 +183,30 @@ export default function Dashboard({ stats, todaySchedule, isPatient }: Props) {
                                                 key={appointment.id}
                                             >
                                                 <td className="px-6 py-4 font-medium whitespace-nowrap text-foreground tabular-nums">
-                                                    {formatTime(appointment.startsAt)}
+                                                    {formatTime(
+                                                        appointment.startsAt,
+                                                    )}
                                                     <span className="text-muted-foreground">
                                                         {' – '}
-                                                        {formatTime(appointment.endsAt)}
+                                                        {formatTime(
+                                                            appointment.endsAt,
+                                                        )}
                                                     </span>
                                                 </td>
                                                 {/* Hide patient name for patients */}
                                                 {!isPatient && (
                                                     <td className="px-6 py-4 text-foreground">
-                                                        {appointment.patient ?? 'Unassigned'}
+                                                        {appointment.patient ??
+                                                            'Unassigned'}
                                                     </td>
                                                 )}
                                                 <td className="px-6 py-4 text-muted-foreground">
-                                                    {appointment.clinician ?? 'Unassigned'}
+                                                    {appointment.clinician ??
+                                                        'Unassigned'}
                                                 </td>
                                                 <td className="px-6 py-4 text-muted-foreground">
-                                                    {appointment.service ?? 'Unassigned'}
+                                                    {appointment.service ??
+                                                        'Unassigned'}
                                                 </td>
                                                 <td className="px-6 py-4">
                                                     <span className="inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-foreground capitalize">

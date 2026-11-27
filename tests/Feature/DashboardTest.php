@@ -18,10 +18,23 @@ test('users without a role cannot view clinic-wide dashboard data', function () 
     $response->assertForbidden();
 });
 
-test('authenticated users with a role can visit the dashboard', function () {
-    Role::firstOrCreate(['name' => 'patient', 'guard_name' => 'web']);
+test('patients cannot visit the clinic dashboard', function () {
+    Role::firstOrCreate(['name' => 'patient']);
+
     $user = User::factory()->create();
     $user->assignRole('patient');
+
+    $this->actingAs($user)
+        ->get('/dashboard')
+        ->assertStatus(403);
+});
+
+test('authenticated users with a role can visit the dashboard', function () {
+    // Change to admin
+    Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
+    $user = User::factory()->create();
+    $user->assignRole('admin');
+
     $this->actingAs($user);
 
     $response = $this->get(route('dashboard'));

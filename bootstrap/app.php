@@ -8,6 +8,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -34,10 +35,11 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Render Inertia page for 403 errors
         // Notice we changed 'Response' to '\Symfony\Component\HttpFoundation\Response'
-        $exceptions->respond(function (\Symfony\Component\HttpFoundation\Response $response, \Throwable $exception, Request $request) {
+        $exceptions->respond(function (Response $response, Throwable $exception, Request $request) {
             if ($response->getStatusCode() === 403 && ! $request->expectsJson()) {
                 return inertia('errors/403')->toResponse($request)->setStatusCode(403);
             }
+
             return $response;
         });
     })->create();

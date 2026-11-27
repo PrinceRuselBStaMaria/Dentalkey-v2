@@ -14,13 +14,14 @@ export default function Forbidden() {
                 Patient Portal Coming Soon
             </h1>
             <p className="mb-8 max-w-md text-muted-foreground">
-                We are currently putting the finishing touches on your personal health dashboard.
-                Clinic-wide data is restricted to authorized staff only.
+                We are currently putting the finishing touches on your personal
+                health dashboard. Clinic-wide data is restricted to authorized
+                staff only.
             </p>
 
             <Link
                 href="/"
-                className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+                className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
             >
                 <ArrowLeft className="h-4 w-4" />
                 Back to Home
@@ -28,4 +29,4 @@ export default function Forbidden() {
         </div>
     );
 }
-Forbidden.layout = null; 
+Forbidden.layout = null;
