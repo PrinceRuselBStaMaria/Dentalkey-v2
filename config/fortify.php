@@ -143,15 +143,15 @@ return [
     |
     */
 
-    'features' => [
-        Features::registration(),
+    'features' => array_values(array_filter([
+        env('ENABLE_REGISTRATION', false) ? Features::registration() : null,
         Features::resetPasswords(),
-        Features::emailVerification(),
+        env('ENABLE_EMAIL_VERIFICATION', true) ? Features::emailVerification() : null,
         Features::twoFactorAuthentication([
             'confirm' => true,
             'confirmPassword' => true,
             // 'window' => 0
         ]),
-    ],
+    ])),
 
 ];

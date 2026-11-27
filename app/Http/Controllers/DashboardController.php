@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Appointment;
 use App\Models\Doctor;
 use App\Models\Service;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -13,8 +14,10 @@ class DashboardController extends Controller
     /**
      * Show the clinic's day at a glance.
      */
-    public function __invoke(): Response
+    public function __invoke(Request $request): Response
     {
+        abort_unless($request->user()?->hasAnyRole(['admin', 'staff', 'patient']), 403);
+
         $startOfToday = now()->startOfDay();
         $endOfToday = now()->endOfDay();
 

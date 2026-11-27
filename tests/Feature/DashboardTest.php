@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Appointment;
+use App\Models\Role;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -9,8 +10,18 @@ test('guests are redirected to the login page', function () {
     $response->assertRedirect(route('login'));
 });
 
-test('authenticated users can visit the dashboard', function () {
+test('users without a role cannot view clinic-wide dashboard data', function () {
     $user = User::factory()->create();
+    $this->actingAs($user);
+
+    $response = $this->get(route('dashboard'));
+    $response->assertForbidden();
+});
+
+test('authenticated users with a role can visit the dashboard', function () {
+    Role::firstOrCreate(['name' => 'patient', 'guard_name' => 'web']);
+    $user = User::factory()->create();
+    $user->assignRole('patient');
     $this->actingAs($user);
 
     $response = $this->get(route('dashboard'));
@@ -18,7 +29,9 @@ test('authenticated users can visit the dashboard', function () {
 });
 
 test('the dashboard summarises the clinic day', function () {
+    Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
     $user = User::factory()->create();
+    $user->assignRole('admin');
     $this->actingAs($user);
 
     Appointment::factory()->create([
@@ -43,7 +56,9 @@ test('the dashboard summarises the clinic day', function () {
 });
 
 test('cancelled appointments are left out of the day schedule', function () {
+    Role::firstOrCreate(['name' => 'staff', 'guard_name' => 'web']);
     $user = User::factory()->create();
+    $user->assignRole('staff');
     $this->actingAs($user);
 
     Appointment::factory()->create([

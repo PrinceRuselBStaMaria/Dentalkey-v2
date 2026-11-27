@@ -48,3 +48,5 @@ yarn-error.log
 .github/agents/
 .github/hooks/
 .github/skills/
+tobefix.md
+notes/*
