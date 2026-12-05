@@ -1,19 +1,63 @@
+# Version control & environment files
 .git
 .github
+.gitignore
+.gitattributes
+.editorconfig
 .env
 .env.*
 !.env.example
+
+# Dependencies & compiled frontend assets
+# (Remove public/build if you pre-build assets outside Docker and copy them in)
 node_modules
 vendor
 public/build
 public/hot
+
+# Local database & SQL dumps
+database/*.sqlite
+database/*.sqlite-journal
+db.sql
+
+# Logs, caches, and runtime artifacts
 storage/logs/*
 storage/framework/cache/*
 storage/framework/sessions/*
 storage/framework/views/*
-database/*.sqlite
-database/*.sqlite-journal
+storage/framework/testing/*
+storage/inertia-devtools/*
+storage/pail/*
+storage/app/*
+!storage/app/.gitignore
+.phpunit.result.cache
+
+# Tests, notes, and documentation
 tests
 notes
 tobefix.md
-.phpunit.result.cache
+docs/
+*.md
+!README.md
+
+# Local tooling, IDE, & deployment configs
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+pint.json
+phpstan.neon
+phpunit.xml
+opencode.json
+boost.json
+components.json
+tsconfig.json
+taskdef.json
+
+# Docker & AI agent directories
+Dockerfile
+.dockerignore
+docker-compose*.yml
+.agents
+.codex
+.impeccable
