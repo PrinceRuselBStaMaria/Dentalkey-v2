@@ -13,6 +13,8 @@
 /vendor
 .DS_Store
 .env
+.env.*
+.env.docker
 .env.backup
 .env.production
 .phpactor.json
@@ -50,3 +52,4 @@ yarn-error.log
 .github/skills/
 tobefix.md
 notes/*
+findings.md
