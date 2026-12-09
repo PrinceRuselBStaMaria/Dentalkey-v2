@@ -61,3 +61,8 @@ docker-compose*.yml
 .agents
 .codex
 .impeccable
+
+#Deployment
+deploy.sh
+compose*.yml
+Caddyfile
