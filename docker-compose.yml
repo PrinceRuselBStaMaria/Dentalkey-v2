@@ -1,6 +1,6 @@
 services:
     app:
-        image: dentalkey-local:latest # your GHCR image, with its tag
+        build: .
         restart: unless-stopped # restart after crashes or reboots
         environment:
             APP_KEY: ${APP_KEY}
