@@ -17,7 +17,7 @@ services:
         restart: unless-stopped
         environment:
             DOMAIN: ${DOMAIN:-localhost}
-        ports: ['8080:80', '8443:443']
+        ports: ['80:80', '443:443']
         volumes:
             - ./Caddyfile:/etc/caddy/Caddyfile
             - caddy_data:/data # where Caddy keeps certificates

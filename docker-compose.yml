@@ -1,6 +1,7 @@
 services:
     app:
         build: .
+        image: dentalkey-local:latest
         restart: unless-stopped # restart after crashes or reboots
         environment:
             APP_KEY: ${APP_KEY}

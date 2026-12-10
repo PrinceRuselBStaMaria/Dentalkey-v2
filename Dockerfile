@@ -1,4 +1,4 @@
-FROM php:8.4-cli AS build
+FROM --platform=$BUILDPLATFORM php:8.4-cli AS build
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl git unzip libicu-dev libpq-dev libzip-dev libonig-dev \
