@@ -1,4 +1,4 @@
-FROM php:8.4-cli AS build
+FROM --platform=$BUILDPLATFORM php:8.4-cli AS build
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl git unzip libicu-dev libpq-dev libzip-dev libonig-dev \
@@ -15,7 +15,7 @@ WORKDIR /var/www/html
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
 
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
 COPY . .
