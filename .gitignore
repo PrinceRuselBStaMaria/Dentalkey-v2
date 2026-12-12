@@ -56,3 +56,4 @@ tobefix.md
 notes/*
 findings.md
 taskdef.json
+*.pyc

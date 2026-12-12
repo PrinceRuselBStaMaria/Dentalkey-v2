@@ -8,5 +8,6 @@ fi
 
 composer audit
 pnpm audit --audit-level=high
+php artisan checkpoint:scan
 pnpm run build
 echo "all checks passed"
