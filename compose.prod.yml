@@ -1,6 +1,7 @@
 services:
     app:
-        image: ghcr.io/princeruselbstamaria/dentalkey-v2:${IMAGE_TAG} # your GHCR image, with its tag
+        image: ghcr.io/princeruselbstamaria/dentalkey-v2:${IMAGE_TAG}
+        platform: linux/arm64
         restart: unless-stopped # restart after crashes or reboots
         environment:
             APP_KEY: ${APP_KEY}
@@ -17,7 +18,7 @@ services:
         restart: unless-stopped
         environment:
             DOMAIN: ${DOMAIN:-localhost}
-        ports: ['80:80', '443:443']
+        ports: [ '${HTTP_PORT:-80}:80', '${HTTPS_PORT:-443}:443' ]
         volumes:
             - ./Caddyfile:/etc/caddy/Caddyfile
             - caddy_data:/data # where Caddy keeps certificates
