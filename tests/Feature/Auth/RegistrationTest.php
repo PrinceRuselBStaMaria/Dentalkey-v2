@@ -1,9 +1,12 @@
 <?php
 
+use App\Models\Role;
 use Laravel\Fortify\Features;
 
 beforeEach(function () {
     $this->skipUnlessFortifyHas(Features::registration());
+
+    Role::firstOrCreate(['name' => 'patient', 'guard_name' => 'web']);
 });
 
 test('registration screen can be rendered', function () {
