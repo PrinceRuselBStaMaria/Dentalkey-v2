@@ -14,7 +14,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
-use Laravel\Fortify\Features;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Spatie\Permission\Traits\HasRoles;
 
@@ -54,18 +53,6 @@ class User extends Authenticatable implements MustVerifyEmail
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
         ];
-    }
-
-    /**
-     * Send the email verification notification when Fortify email verification is enabled.
-     */
-    public function sendEmailVerificationNotification(): void
-    {
-        if (! Features::enabled(Features::emailVerification())) {
-            return;
-        }
-
-        parent::sendEmailVerificationNotification();
     }
 
     /**
