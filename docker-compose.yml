@@ -1,7 +1,6 @@
 services:
     app:
         build: .
-        image: dentalkey-local:latest
         restart: unless-stopped # restart after crashes or reboots
         environment:
             APP_KEY: ${APP_KEY}
@@ -18,7 +17,7 @@ services:
         restart: unless-stopped
         environment:
             DOMAIN: ${DOMAIN:-localhost}
-        ports: ['8080:80', '8443:443']
+        ports: [ '8080:80', '8443:443' ]
         volumes:
             - ./Caddyfile:/etc/caddy/Caddyfile
             - caddy_data:/data # where Caddy keeps certificates

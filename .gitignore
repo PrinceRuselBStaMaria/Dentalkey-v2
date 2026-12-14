@@ -57,3 +57,4 @@ notes/*
 findings.md
 taskdef.json
 *.pyc
+docs
