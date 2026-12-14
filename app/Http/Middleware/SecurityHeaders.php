@@ -30,7 +30,15 @@ class SecurityHeaders
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
         $response->headers->set('Content-Security-Policy', $this->contentSecurityPolicy($nonce));
+
+        // PHP's SAPI (e.g. `php artisan serve`) adds X-Powered-By before the
+        // response reaches the framework, so removing it from the header bag
+        // alone is not enough. Also strip it at the SAPI level when possible;
+        // `expose_php = Off` in production prevents it from ever being set.
         $response->headers->remove('X-Powered-By');
+        if (! headers_sent()) {
+            header_remove('X-Powered-By');
+        }
 
         return $response;
     }
