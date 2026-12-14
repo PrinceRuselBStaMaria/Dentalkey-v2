@@ -58,7 +58,7 @@ class SecurityTest extends TestCase
         $h = $response->headers;
 
         $missing = [];
-        foreach (['X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy'] as $name) {
+        foreach (['X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Content-Security-Policy'] as $name) {
             if (! $h->has($name)) {
                 $missing[] = $name;
             }

@@ -18,15 +18,49 @@ test('users without a role cannot view clinic-wide dashboard data', function () 
     $response->assertForbidden();
 });
 
-test('patients cannot visit the clinic dashboard', function () {
-    Role::firstOrCreate(['name' => 'patient']);
+test('patients can visit their own dashboard', function () {
+    Role::firstOrCreate(['name' => 'patient', 'guard_name' => 'web']);
 
     $user = User::factory()->create();
     $user->assignRole('patient');
 
     $this->actingAs($user)
         ->get('/dashboard')
-        ->assertStatus(403);
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('dashboard')
+            ->where('isPatient', true)
+        );
+});
+
+test('patients only see their own appointments', function () {
+    Role::firstOrCreate(['name' => 'patient', 'guard_name' => 'web']);
+
+    $patient = User::factory()->create();
+    $patient->assignRole('patient');
+
+    $otherPatient = User::factory()->create();
+
+    Appointment::factory()->for($patient, 'patient')->create([
+        'starts_at' => now()->setTime(10, 0),
+        'ends_at' => now()->setTime(10, 30),
+    ]);
+
+    Appointment::factory()->for($otherPatient, 'patient')->create([
+        'starts_at' => now()->setTime(11, 0),
+        'ends_at' => now()->setTime(11, 30),
+    ]);
+
+    $response = $this->actingAs($patient)->get(route('dashboard'));
+
+    $response->assertInertia(fn (Assert $page) => $page
+        ->component('dashboard')
+        ->where('isPatient', true)
+        ->where('stats.appointmentsToday', 1)
+        ->where('stats.clinicians', 0)
+        ->where('stats.services', 0)
+        ->has('todaySchedule', 1)
+    );
 });
 
 test('authenticated users with a role can visit the dashboard', function () {

@@ -15,16 +15,20 @@ class DashboardController extends Controller
     {
         $user = $request->user();
 
-        // 1. Block patients and users with no role immediately
-        abort_unless($user?->hasAnyRole(['admin', 'staff', 'doctor']), 403, 'Patient dashboard is currently unavailable.');
+        // 1. Block users with no recognised role immediately
+        abort_unless($user?->hasAnyRole(['admin', 'staff', 'doctor', 'patient']), 403, 'You do not have access to the dashboard.');
+
+        $isPatient = $user->hasRole('patient');
 
         $startOfToday = now()->startOfDay();
         $endOfToday = now()->endOfDay();
 
-        // 2. Since patients are blocked, this query is purely for clinic staff
-        $appointmentQuery = Appointment::query();
+        // 2. Patients only ever see their own appointments
+        $appointmentQuery = Appointment::query()
+            ->when($isPatient, fn ($query) => $query->where('patient_id', $user->id));
 
         return Inertia::render('dashboard', [
+            'isPatient' => $isPatient,
             'stats' => [
                 'appointmentsToday' => (clone $appointmentQuery)
                     ->whereBetween('starts_at', [$startOfToday, $endOfToday])
@@ -38,8 +42,8 @@ class DashboardController extends Controller
                     ->where('status', 'completed')
                     ->whereBetween('starts_at', [now()->startOfMonth(), now()->endOfMonth()])
                     ->count(),
-                'clinicians' => Doctor::query()->count(),
-                'services' => Service::query()->count(),
+                'clinicians' => $isPatient ? 0 : Doctor::query()->count(),
+                'services' => $isPatient ? 0 : Service::query()->count(),
             ],
             'todaySchedule' => (clone $appointmentQuery)
                 ->with(['patient', 'doctor.user', 'service'])
