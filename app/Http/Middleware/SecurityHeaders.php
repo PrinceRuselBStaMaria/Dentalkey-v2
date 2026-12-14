@@ -49,8 +49,11 @@ class SecurityHeaders
 
         if ($devOrigins === null) {
             // No dev server: lock scripts to self and the per-request nonce.
+            // Styles intentionally allow 'unsafe-inline' (React/Radix), but a
+            // nonce is not included there because CSP ignores 'unsafe-inline'
+            // when a nonce source is present.
             $scriptSources = "'self' 'nonce-{$nonce}'";
-            $styleSources = "'self' 'nonce-{$nonce}'";
+            $styleSources = "'self' 'unsafe-inline'";
             $fontSources = "'self' data:";
             $connectSources = "'self'";
         } elseif ($devOrigins === []) {

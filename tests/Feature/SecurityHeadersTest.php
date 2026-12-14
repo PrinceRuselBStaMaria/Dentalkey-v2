@@ -21,7 +21,9 @@ test('content security policy is enforced with a per-request nonce', function ()
     expect($policy)
         ->toContain("default-src 'self'")
         ->toContain("object-src 'none'")
-        ->toContain("frame-ancestors 'self'");
+        ->toContain("frame-ancestors 'self'")
+        ->toContain("style-src 'self' 'unsafe-inline'")
+        ->not->toContain("script-src 'self' 'unsafe-inline'");
 
     preg_match("/'nonce-([^']+)'/", $policy, $matches);
 
