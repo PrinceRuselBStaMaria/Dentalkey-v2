@@ -26,3 +26,23 @@ test('new users can register', function () {
     $this->assertAuthenticated();
     $response->assertRedirect(route('dashboard', absolute: false));
 });
+
+test('registration is throttled per ip address', function () {
+    foreach (range(1, 5) as $attempt) {
+        $this->post(route('register.store'), [
+            'name' => "Test User {$attempt}",
+            'email' => "test{$attempt}@example.com",
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ])->assertRedirect(route('dashboard', absolute: false));
+
+        $this->post(route('logout'));
+    }
+
+    $this->post(route('register.store'), [
+        'name' => 'Test User 6',
+        'email' => 'test6@example.com',
+        'password' => 'password',
+        'password_confirmation' => 'password',
+    ])->assertStatus(429);
+});
