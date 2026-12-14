@@ -6,14 +6,17 @@ use App\Models\Appointment;
 use App\Models\Doctor;
 use App\Models\Service;
 use App\Models\User;
-use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Exception;
 use Illuminate\Support\Facades\DB;
 
 class BookingService
 {
-    public function book(User $patient, Doctor $doctor, Service $service, Carbon $startsAt): Appointment
+    public function book(User $patient, Doctor $doctor, Service $service, CarbonInterface $startsAt): Appointment
     {
+        if ($startsAt->isPast()) {
+            throw new Exception('Cannot book in the past');
+        }
         $endsAt = $startsAt->copy()->addMinutes($service->duration_minutes);
 
         return DB::transaction(function () use ($patient, $doctor, $service, $startsAt, $endsAt) {
