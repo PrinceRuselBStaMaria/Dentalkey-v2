@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Exceptions\SlotTakenException;
 use App\Models\Appointment;
 use App\Models\Doctor;
 use App\Models\Service;
@@ -29,7 +30,7 @@ class BookingService
                 ->exists();
 
             if ($overlap) {
-                throw new \App\Exceptions\SlotTakenException('Slot Taken');
+                throw new SlotTakenException('Slot Taken');
             }
 
             return Appointment::create([

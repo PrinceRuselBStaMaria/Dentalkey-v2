@@ -23,9 +23,9 @@ class StoreBookingRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'doctor_id'  => 'required|exists:doctors,id',
+            'doctor_id' => 'required|exists:doctors,id',
             'service_id' => 'required|exists:services,id',
-            'starts_at'  => 'required|date|after:now',
+            'starts_at' => 'required|date|after:now',
         ];
     }
 }
