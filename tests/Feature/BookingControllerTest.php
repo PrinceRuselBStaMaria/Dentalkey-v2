@@ -10,18 +10,28 @@ test('a guest cannot book an appointment' ,function(){
     $response->assertRedirect('/login'); // expects a redirect to that URL
     
 });
+beforeEach(function () {
+    $this->patient = User::factory()->create();
+    $this->doctor = Doctor::factory()->create();
+    $this->service = Service::factory()->create();
+});
+
 
 test('a logged-in patient can book an appointment', function () {
     // 1. create a patient, doctor and service (same as your beforeEach)
-    $patient = User::factory()->create();
-    $doctor = Doctor::factory()->create();
-    $service = Service::factory()->create();
-    $response = $this->actingAs($patient)->post('/bookings', [
-        'doctor_id'  => $doctor->id,
-        'service_id' => $service->id,
+
+
+    $response = $this->actingAs( $this->patient)->post('/bookings', [
+        'doctor_id'  => $this->doctor->id,
+        'service_id' => $this->service->id,
         'starts_at'  => now()->addDay()->setHour(10)->toDateTimeString(),
     ]);
 
     $response->assertRedirect();            // any redirect is fine for now
-    $this->assertDatabaseHas('appointments', ['patient_id' => $patient->id]);
+    $this->assertDatabaseHas('appointments', ['patient_id' =>  $this->patient->id]);
+});
+
+test('booking requires doctor, service and start time', function () {
+    $this->actingAs($this->patient)->post('/bookings', [])
+        ->assertSessionHasErrors(['doctor_id', 'service_id', 'starts_at']);
 });

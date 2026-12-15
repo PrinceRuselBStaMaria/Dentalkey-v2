@@ -15,10 +15,16 @@ class BookingController extends Controller
     public function store(Request $request)
     {
 
-        $doctor = Doctor::findOrFail($request->input('doctor_id'));
+        $data = $request->validate([
+            'doctor_id'  => 'required|exists:doctors,id',
+            'service_id' => 'required|exists:services,id',
+            'starts_at'  => 'required|date|after:now',
+        ]);
+
+        $doctor = Doctor::findOrFail($data['doctor_id']);
         $patient = $request->user();
-        $service = Service::findOrFail($request->input('service_id'));
-        $starts_at = Carbon::parse($request->input('starts_at'));
+        $service = Service::findOrFail($data['service_id']);
+        $starts_at = Carbon::parse($data['starts_at']);
         
 
         app(BookingService::class)->book($patient, $doctor, $service, $starts_at);
