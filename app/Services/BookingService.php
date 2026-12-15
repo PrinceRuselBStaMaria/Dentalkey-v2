@@ -29,7 +29,7 @@ class BookingService
                 ->exists();
 
             if ($overlap) {
-                throw new Exception('Slot Taken');
+                throw new \App\Exceptions\SlotTakenException('Slot Taken');
             }
 
             return Appointment::create([

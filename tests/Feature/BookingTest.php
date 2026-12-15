@@ -40,7 +40,7 @@ test('it throws exception if slot overlaps', function () {
     $secondStart = now()->addDay()->setHour(10)->setMinute(0)->setSecond(0);
     // The finished line:
     expect(fn () => $bookingService->book( $this->patient,  $this->doctor, $serviceModel, $secondStart))
-        ->toThrow(Exception::class, 'Slot Taken');
+        ->toThrow(\App\Exceptions\SlotTakenException::class);
 });
 
 test('it rejects a booking in the past', function () {

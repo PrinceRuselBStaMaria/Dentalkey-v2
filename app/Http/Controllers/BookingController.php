@@ -26,7 +26,7 @@ class BookingController extends Controller
 
         try {
             app(BookingService::class)->book($patient, $doctor, $service, $starts_at);
-        } catch (Exception $e) {
+        } catch (\App\Exceptions\SlotTakenException $e) {
             return back()->withErrors(['starts_at' => 'That time is already taken.']);
         }
         
