@@ -35,3 +35,16 @@ test('booking requires doctor, service and start time', function () {
     $this->actingAs($this->patient)->post('/bookings', [])
         ->assertSessionHasErrors(['doctor_id', 'service_id', 'starts_at']);
 });
+
+test('booking a taken slot shows an error instead of crashing', function () {
+    $body = [
+        'doctor_id'  => $this->doctor->id,
+        'service_id' => $this->service->id,
+        'starts_at'  => now()->addDay()->setHour(10)->toDateTimeString(),
+    ];
+
+    $this->actingAs($this->patient)->post('/bookings', $body);   // first booking
+
+    $this->actingAs($this->patient)->post('/bookings', $body)    // same slot again
+        ->assertSessionHasErrors(['starts_at']);                     
+});

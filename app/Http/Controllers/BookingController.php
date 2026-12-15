@@ -7,6 +7,7 @@ use App\Models\Service;
 use App\Models\Doctor;
 use App\Services\BookingService;
 use Carbon\Carbon;
+use Exception;
 
 
 class BookingController extends Controller
@@ -21,7 +22,14 @@ class BookingController extends Controller
         $starts_at = Carbon::parse($data['starts_at']);
         
 
-        app(BookingService::class)->book($patient, $doctor, $service, $starts_at);
+        
+
+        try {
+            app(BookingService::class)->book($patient, $doctor, $service, $starts_at);
+        } catch (Exception $e) {
+            return back()->withErrors(['starts_at' => 'That time is already taken.']);
+        }
+        
         return redirect('/');
     }
 }
