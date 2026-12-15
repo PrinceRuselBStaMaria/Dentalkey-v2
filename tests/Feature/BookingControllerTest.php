@@ -48,3 +48,13 @@ test('booking a taken slot shows an error instead of crashing', function () {
     $this->actingAs($this->patient)->post('/bookings', $body)    // same slot again
         ->assertSessionHasErrors(['starts_at']);                     
 });
+
+test('an unverified patient cannot book', function () {
+    $unverified = User::factory()->unverified()->create();
+
+    $this->actingAs($unverified)->post('/bookings', [
+        'doctor_id'  => $this->doctor->id,
+        'service_id' => $this->service->id,
+        'starts_at'  => now()->addDay()->setHour(10)->toDateTimeString(),
+    ])->assertRedirect(route('verification.notice'));
+});
