@@ -1,8 +1,11 @@
 <?php
 
 use App\Models\Doctor;
+use App\Models\Role;
 use App\Models\Service;
 use App\Models\User;
+use App\Services\BookingService;
+use Inertia\Testing\AssertableInertia as Assert;
 
 test('a guest cannot book an appointment', function () {
 
@@ -63,4 +66,40 @@ test('a successful booking flashes a success message', function () {
         'service_id' => $this->service->id,
         'starts_at' => now()->addDay()->setHour(10)->toDateTimeString(),
     ])->assertSessionHas('success');
+});
+
+test('a patient sees booking options on the booking page', function () {
+    Role::firstOrCreate(['name' => 'patient', 'guard_name' => 'web']);
+    $this->patient->assignRole('patient');
+    $this->actingAs($this->patient)->get('/bookings/create')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('bookings/create')
+            ->has('doctors', 1)
+            ->has('services', 1)
+            ->where('doctors.0.name', $this->doctor->user->name));
+});
+
+test('availability lists free slots and hides booked ones', function () {
+    $monday = now()->next(Carbon\Carbon::MONDAY)->startOfDay();
+    $service = Service::factory()->create(['duration_minutes' => 60]);
+
+    $this->doctor->schedules()->create([
+        'day_of_week' => 1,
+        'start_time' => '09:00',
+        'end_time' => '12:00',
+    ]);
+
+    // someone already booked 10:00
+    app(BookingService::class)->book(
+        $this->patient, $this->doctor, $service, $monday->copy()->setTime(10, 0)
+    );
+
+    $this->actingAs($this->patient)->getJson('/availability?'.http_build_query([
+        'doctor_id' => $this->doctor->id,
+        'service_id' => $service->id,
+        'date' => $monday->toDateString(),
+    ]))
+        ->assertOk()
+        ->assertExactJson(['slots' => ['09:00', '11:00']]);
 });

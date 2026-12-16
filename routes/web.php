@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AvailabilityController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
@@ -7,9 +8,12 @@ use Illuminate\Support\Facades\Route;
 Route::inertia('/', 'welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
+    // get
     Route::get('dashboard', DashboardController::class)->name('dashboard');
+    Route::get('/bookings/create', [BookingController::class, 'create'])->name('bookings.create');
+    Route::get('availability', AvailabilityController::class)->name('availability');
+    // post
+    Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
 });
-
-Route::post('/bookings', [BookingController::class, 'store'])->middleware('auth', 'verified');
 
 require __DIR__.'/settings.php';

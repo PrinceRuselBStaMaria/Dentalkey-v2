@@ -9,9 +9,24 @@ use App\Models\Service;
 use App\Services\BookingService;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class BookingController extends Controller
 {
+    public function create(): Response
+    {
+        return Inertia::render('bookings/create', [
+            'doctors' => Doctor::query()->with('user')->get()
+                ->map(fn (Doctor $doctor): array => [
+                    'id' => $doctor->id,
+                    'name' => $doctor->user?->name,
+                ])
+                ->all(),
+            'services' => Service::query()->get(['id', 'name']),
+        ]);
+    }
+
     public function store(StoreBookingRequest $request): RedirectResponse
     {
 

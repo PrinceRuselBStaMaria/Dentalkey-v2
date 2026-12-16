@@ -26,11 +26,10 @@ type AppointmentRow = {
     clinician: string | null;
     service: string | null;
 };
-
 type Props = {
     stats: Stats;
     todaySchedule: AppointmentRow[];
-    isPatient: boolean; // Add this
+    isPatient: boolean;
 };
 
 function formatTime(value: string): string {
