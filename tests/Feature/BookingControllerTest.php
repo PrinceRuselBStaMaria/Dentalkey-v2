@@ -80,6 +80,45 @@ test('a patient sees booking options on the booking page', function () {
             ->where('doctors.0.name', $this->doctor->user->name));
 });
 
+test('a guest cannot view the booking form', function () {
+    $this->get('/bookings/create')->assertRedirect('/login');
+});
+
+test('booking rejects a start time in the past', function () {
+    $this->actingAs($this->patient)->post('/bookings', [
+        'doctor_id' => $this->doctor->id,
+        'service_id' => $this->service->id,
+        'starts_at' => now()->subHour()->toDateTimeString(),
+    ])->assertSessionHasErrors(['starts_at']);
+
+    $this->assertDatabaseCount('appointments', 0);
+});
+
+test('booking rejects unknown doctor and service', function () {
+    $this->actingAs($this->patient)->post('/bookings', [
+        'doctor_id' => '00000000-0000-0000-0000-000000000000',
+        'service_id' => '00000000-0000-0000-0000-000000000000',
+        'starts_at' => now()->addDay()->toDateTimeString(),
+    ])->assertSessionHasErrors(['doctor_id', 'service_id']);
+});
+
+test('a successful booking stores the chosen doctor and service', function () {
+    $service = Service::factory()->create(['duration_minutes' => 45]);
+
+    $this->actingAs($this->patient)->post('/bookings', [
+        'doctor_id' => $this->doctor->id,
+        'service_id' => $service->id,
+        'starts_at' => now()->addDay()->setHour(10)->toDateTimeString(),
+    ])->assertRedirect('/');
+
+    $this->assertDatabaseHas('appointments', [
+        'patient_id' => $this->patient->id,
+        'doctor_id' => $this->doctor->id,
+        'service_id' => $service->id,
+        'status' => 'confirmed',
+    ]);
+});
+
 test('availability lists free slots and hides booked ones', function () {
     $monday = now()->next(Carbon\Carbon::MONDAY)->startOfDay();
     $service = Service::factory()->create(['duration_minutes' => 60]);
