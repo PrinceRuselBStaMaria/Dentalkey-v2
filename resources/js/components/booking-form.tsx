@@ -30,6 +30,14 @@ import { store } from '@/routes/bookings';
 type Option = { id: string; name: string | null };
 type Props = { doctors: Option[]; services: Option[] };
 
+function formatTime12Hour(time: string): string {
+    const [hours, minutes] = time.split(':').map(Number);
+    const period = hours >= 12 ? 'PM' : 'AM';
+    const hour12 = hours % 12 || 12;
+
+    return `${hour12}:${String(minutes).padStart(2, '0')} ${period}`;
+}
+
 export default function BookingForm({ doctors, services }: Props) {
     const { data, setData, post, processing, errors } = useForm({
         doctor_id: '',
@@ -242,7 +250,7 @@ export default function BookingForm({ doctors, services }: Props) {
                                                             : 'hover:bg-accent hover:text-accent-foreground',
                                                     )}
                                                 >
-                                                    {time}
+                                                    {formatTime12Hour(time)}
                                                 </button>
                                                 <Separator className="my-1" />
                                             </Fragment>
@@ -254,7 +262,10 @@ export default function BookingForm({ doctors, services }: Props) {
 
                         {data.starts_at && (
                             <FieldDescription>
-                                Selected: {data.starts_at.replace('T', ' ')}
+                                Selected:{' '}
+                                {formatTime12Hour(
+                                    data.starts_at.split('T')[1] ?? '',
+                                )}
                             </FieldDescription>
                         )}
 
