@@ -24,6 +24,23 @@ class BookingService
         return DB::transaction(function () use ($patient, $doctor, $service, $startsAt, $endsAt) {
             Doctor::where('id', $doctor->id)->lockForUpdate()->first();
 
+            if ($doctor->schedules()->exists()) {
+                $fitsSchedule = $doctor->schedules()
+                    ->where('day_of_week', $startsAt->dayOfWeek)
+                    ->get()
+                    ->contains(function ($schedule) use ($startsAt, $endsAt): bool {
+                        $windowStart = $startsAt->copy()->setTimeFromTimeString($schedule->start_time);
+                        $windowEnd = $startsAt->copy()->setTimeFromTimeString($schedule->end_time);
+
+                        return $startsAt->greaterThanOrEqualTo($windowStart)
+                            && $endsAt->lessThanOrEqualTo($windowEnd);
+                    });
+
+                if (! $fitsSchedule) {
+                    throw new SlotTakenException('Outside doctor schedule');
+                }
+            }
+
             $overlap = Appointment::where('doctor_id', $doctor->id)
                 ->where('status', '!=', 'cancelled')
                 ->where('starts_at', '<', $endsAt)
