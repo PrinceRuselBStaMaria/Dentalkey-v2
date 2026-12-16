@@ -68,7 +68,7 @@ class DatabaseSeeder extends Seeder
             ['specialty' => 'Orthodontics'],
         );
 
-        foreach ([$doctorOne, $doctorTwo] as $doctor) {
+        foreach (Doctor::all() as $doctor) {
             foreach (range(1, 5) as $dayOfWeek) {
                 DoctorSchedule::firstOrCreate(
                     ['doctor_id' => $doctor->id, 'day_of_week' => $dayOfWeek],
@@ -160,6 +160,10 @@ class DatabaseSeeder extends Seeder
         Carbon $startsAt,
         string $status = 'confirmed',
     ): void {
+        if ($startsAt->isPast()) {
+            return;
+        }
+
         $exists = Appointment::query()
             ->where('doctor_id', $doctor->id)
             ->where('starts_at', $startsAt)

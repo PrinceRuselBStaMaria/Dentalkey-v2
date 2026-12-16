@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Appointment;
+use App\Models\BlockedTime;
 use App\Models\Doctor;
 use App\Models\Service;
 use App\Models\User;
@@ -138,6 +139,89 @@ test('availability does not hide slots booked with another doctor', function () 
     ]))
         ->assertOk()
         ->assertExactJson(['slots' => ['09:00', '09:30', '10:00', '10:30']]);
+});
+
+test('availability hides slots blocked by the doctor', function () {
+    $patient = User::factory()->create();
+    $doctor = Doctor::factory()->create();
+    $service = Service::factory()->create(['duration_minutes' => 30]);
+    $monday = now()->next(Carbon::MONDAY)->startOfDay();
+
+    $doctor->schedules()->create([
+        'day_of_week' => Carbon::MONDAY,
+        'start_time' => '09:00',
+        'end_time' => '11:00',
+    ]);
+
+    BlockedTime::factory()->create([
+        'doctor_id' => $doctor->id,
+        'starts_at' => $monday->copy()->setTime(9, 30),
+        'ends_at' => $monday->copy()->setTime(10, 0),
+        'reason' => 'Training',
+    ]);
+
+    $this->actingAs($patient)->getJson('/availability?'.http_build_query([
+        'doctor_id' => $doctor->id,
+        'service_id' => $service->id,
+        'date' => $monday->toDateString(),
+    ]))
+        ->assertOk()
+        ->assertExactJson(['slots' => ['09:00', '10:00', '10:30']]);
+});
+
+test('availability hides slots blocked for the whole clinic', function () {
+    $patient = User::factory()->create();
+    $doctor = Doctor::factory()->create();
+    $service = Service::factory()->create(['duration_minutes' => 30]);
+    $monday = now()->next(Carbon::MONDAY)->startOfDay();
+
+    $doctor->schedules()->create([
+        'day_of_week' => Carbon::MONDAY,
+        'start_time' => '09:00',
+        'end_time' => '11:00',
+    ]);
+
+    BlockedTime::factory()->create([
+        'doctor_id' => null,
+        'starts_at' => $monday->copy()->setTime(9, 30),
+        'ends_at' => $monday->copy()->setTime(10, 0),
+        'reason' => 'Clinic meeting',
+    ]);
+
+    $this->actingAs($patient)->getJson('/availability?'.http_build_query([
+        'doctor_id' => $doctor->id,
+        'service_id' => $service->id,
+        'date' => $monday->toDateString(),
+    ]))
+        ->assertOk()
+        ->assertExactJson(['slots' => ['09:00', '10:00', '10:30']]);
+});
+
+test('availability hides slots that partly overlap a blocked time', function () {
+    $patient = User::factory()->create();
+    $doctor = Doctor::factory()->create();
+    $service = Service::factory()->create(['duration_minutes' => 30]);
+    $monday = now()->next(Carbon::MONDAY)->startOfDay();
+
+    $doctor->schedules()->create([
+        'day_of_week' => Carbon::MONDAY,
+        'start_time' => '09:00',
+        'end_time' => '11:00',
+    ]);
+
+    BlockedTime::factory()->create([
+        'doctor_id' => $doctor->id,
+        'starts_at' => $monday->copy()->setTime(9, 15),
+        'ends_at' => $monday->copy()->setTime(9, 45),
+    ]);
+
+    $this->actingAs($patient)->getJson('/availability?'.http_build_query([
+        'doctor_id' => $doctor->id,
+        'service_id' => $service->id,
+        'date' => $monday->toDateString(),
+    ]))
+        ->assertOk()
+        ->assertExactJson(['slots' => ['10:00', '10:30']]);
 });
 
 test('availability stops generating slots at the end of the schedule window', function () {

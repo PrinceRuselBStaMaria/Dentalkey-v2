@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\AvailabilityRequest;
 use App\Models\Appointment;
+use App\Models\BlockedTime;
 use App\Models\Doctor;
 use App\Models\Service;
 use Carbon\Carbon;
@@ -17,10 +18,20 @@ class AvailabilityController extends Controller
         $doctor = Doctor::findOrFail($validated->string('doctor_id')->toString());
         $service = Service::findOrFail($validated->string('service_id')->toString());
         $day = Carbon::parse($validated->string('date')->toString())->startOfDay();
+        $dayEnd = $day->copy()->endOfDay();
 
         $booked = Appointment::where('doctor_id', $doctor->id)
             ->where('status', '!=', 'cancelled')
-            ->whereBetween('starts_at', [$day, $day->copy()->endOfDay()])
+            ->whereBetween('starts_at', [$day, $dayEnd])
+            ->get();
+
+        $blocked = BlockedTime::query()
+            ->where(function ($query) use ($doctor) {
+                $query->where('doctor_id', $doctor->id)
+                    ->orWhereNull('doctor_id');
+            })
+            ->where('starts_at', '<', $dayEnd)
+            ->where('ends_at', '>', $day)
             ->get();
 
         $slots = [];
@@ -36,7 +47,11 @@ class AvailabilityController extends Controller
                     fn (Appointment $a) => $a->starts_at < $slotEnd && $a->ends_at > $cursor
                 );
 
-                if (! $taken && $cursor->isFuture()) {
+                $isBlocked = $blocked->contains(
+                    fn (BlockedTime $b) => $b->starts_at < $slotEnd && $b->ends_at > $cursor
+                );
+
+                if (! $taken && ! $isBlocked && $cursor->isFuture()) {
                     $slots[] = $cursor->format('H:i');
                 }
 

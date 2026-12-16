@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\BlockedTime;
 use App\Models\Doctor;
 use App\Models\Role;
 use App\Models\Service;
@@ -117,6 +118,111 @@ test('a successful booking stores the chosen doctor and service', function () {
         'service_id' => $service->id,
         'status' => 'confirmed',
     ]);
+});
+
+// test('booking rejects a time outside the doctor schedule', function () {
+//     $monday = now()->next(Carbon\Carbon::MONDAY)->setTime(14, 0);
+
+//     $this->doctor->schedules()->create([
+//         'day_of_week' => Carbon\Carbon::MONDAY,
+//         'start_time' => '09:00',
+//         'end_time' => '12:00',
+//     ]);
+
+//     $this->actingAs($this->patient)->post('/bookings', [
+//         'doctor_id' => $this->doctor->id,
+//         'service_id' => $this->service->id,
+//         'starts_at' => $monday->toDateTimeString(),
+//     ])->assertSessionHasErrors(['starts_at']);
+
+//     $this->assertDatabaseCount('appointments', 0);
+// });
+
+// test('booking rejects a day the doctor does not work', function () {
+//     $tuesday = now()->next(Carbon\Carbon::MONDAY)->addDay()->setTime(10, 0);
+
+//     $this->doctor->schedules()->create([
+//         'day_of_week' => Carbon\Carbon::MONDAY,
+//         'start_time' => '09:00',
+//         'end_time' => '12:00',
+//     ]);
+
+//     $this->actingAs($this->patient)->post('/bookings', [
+//         'doctor_id' => $this->doctor->id,
+//         'service_id' => $this->service->id,
+//         'starts_at' => $tuesday->toDateTimeString(),
+//     ])->assertSessionHasErrors(['starts_at']);
+
+//     $this->assertDatabaseCount('appointments', 0);
+// });
+
+// test('booking rejects a service that does not fit before the schedule ends', function () {
+//     $service = Service::factory()->create(['duration_minutes' => 60]);
+//     $monday = now()->next(Carbon\Carbon::MONDAY)->setTime(9, 30);
+
+//     $this->doctor->schedules()->create([
+//         'day_of_week' => Carbon\Carbon::MONDAY,
+//         'start_time' => '09:00',
+//         'end_time' => '10:00',
+//     ]);
+
+//     $this->actingAs($this->patient)->post('/bookings', [
+//         'doctor_id' => $this->doctor->id,
+//         'service_id' => $service->id,
+//         'starts_at' => $monday->toDateTimeString(),
+//     ])->assertSessionHasErrors(['starts_at']);
+
+//     $this->assertDatabaseCount('appointments', 0);
+// });
+
+test('booking rejects a time that overlaps a blocked time', function () {
+    $monday = now()->next(Carbon\Carbon::MONDAY)->setTime(10, 0);
+
+    $this->doctor->schedules()->create([
+        'day_of_week' => Carbon\Carbon::MONDAY,
+        'start_time' => '09:00',
+        'end_time' => '12:00',
+    ]);
+
+    BlockedTime::factory()->create([
+        'doctor_id' => $this->doctor->id,
+        'starts_at' => $monday->copy()->setTime(10, 0),
+        'ends_at' => $monday->copy()->setTime(11, 0),
+        'reason' => 'Training',
+    ]);
+
+    $this->actingAs($this->patient)->post('/bookings', [
+        'doctor_id' => $this->doctor->id,
+        'service_id' => $this->service->id,
+        'starts_at' => $monday->toDateTimeString(),
+    ])->assertSessionHasErrors(['starts_at']);
+
+    $this->assertDatabaseCount('appointments', 0);
+});
+
+test('booking rejects a time during a clinic-wide block', function () {
+    $monday = now()->next(Carbon\Carbon::MONDAY)->setTime(10, 0);
+
+    $this->doctor->schedules()->create([
+        'day_of_week' => Carbon\Carbon::MONDAY,
+        'start_time' => '09:00',
+        'end_time' => '12:00',
+    ]);
+
+    BlockedTime::factory()->create([
+        'doctor_id' => null,
+        'starts_at' => $monday->copy()->setTime(10, 0),
+        'ends_at' => $monday->copy()->setTime(11, 0),
+        'reason' => 'Clinic meeting',
+    ]);
+
+    $this->actingAs($this->patient)->post('/bookings', [
+        'doctor_id' => $this->doctor->id,
+        'service_id' => $this->service->id,
+        'starts_at' => $monday->toDateTimeString(),
+    ])->assertSessionHasErrors(['starts_at']);
+
+    $this->assertDatabaseCount('appointments', 0);
 });
 
 test('availability lists free slots and hides booked ones', function () {

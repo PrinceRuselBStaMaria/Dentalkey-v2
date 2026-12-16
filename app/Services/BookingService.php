@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Exceptions\SlotTakenException;
 use App\Models\Appointment;
+use App\Models\BlockedTime;
 use App\Models\Doctor;
 use App\Models\Service;
 use App\Models\User;
@@ -30,6 +31,19 @@ class BookingService
                 ->exists();
 
             if ($overlap) {
+                throw new SlotTakenException('Slot Taken');
+            }
+
+            $isBlocked = BlockedTime::query()
+                ->where(function ($query) use ($doctor) {
+                    $query->where('doctor_id', $doctor->id)
+                        ->orWhereNull('doctor_id');
+                })
+                ->where('starts_at', '<', $endsAt)
+                ->where('ends_at', '>', $startsAt)
+                ->exists();
+
+            if ($isBlocked) {
                 throw new SlotTakenException('Slot Taken');
             }
 
