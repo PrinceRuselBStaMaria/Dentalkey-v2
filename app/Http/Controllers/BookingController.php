@@ -64,7 +64,9 @@ class BookingController extends Controller
             return back()->withErrors(['starts_at' => 'That time is already taken.']);
         }
 
-        return redirect('/')->with('success', 'Appointment booked.');
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Appointment booked.')]);
+
+        return redirect('/dashboard')->with('success', 'Appointment booked.');
     }
 
     public function cancel(Appointment $appointment): RedirectResponse

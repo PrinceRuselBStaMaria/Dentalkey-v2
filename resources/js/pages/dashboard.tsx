@@ -13,6 +13,7 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
     Card,
@@ -298,9 +299,22 @@ export default function Dashboard({
                                                         'Unassigned'}
                                                 </td>
                                                 <td className="px-6 py-4">
-                                                    <span className="inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-foreground capitalize">
+                                                    <Badge
+                                                        variant={
+                                                            appointment.status ===
+                                                            'confirmed'
+                                                                ? 'default'
+                                                                : 'outline'
+                                                        }
+                                                        className={
+                                                            appointment.status ===
+                                                            'confirmed'
+                                                                ? 'bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300 capitalize'
+                                                                : 'capitalize'
+                                                        }
+                                                    >
                                                         {appointment.status}
-                                                    </span>
+                                                    </Badge>
                                                 </td>
                                                 {isPatient && (
                                                     <td className="px-6 py-4 text-right">
@@ -444,11 +458,24 @@ export default function Dashboard({
                                                             'Unassigned'}
                                                     </td>
                                                     <td className="px-6 py-4">
-                                                        <span className="inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-foreground capitalize">
+                                                        <Badge
+                                                            variant={
+                                                                appointment.status ===
+                                                                'confirmed'
+                                                                    ? 'default'
+                                                                    : 'outline'
+                                                            }
+                                                            className={
+                                                                appointment.status ===
+                                                                'confirmed'
+                                                                    ? 'bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300 capitalize'
+                                                                    : 'capitalize'
+                                                            }
+                                                        >
                                                             {
                                                                 appointment.status
                                                             }
-                                                        </span>
+                                                        </Badge>
                                                     </td>
                                                     {isPatient && (
                                                         <td className="px-6 py-4 text-right">

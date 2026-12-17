@@ -144,7 +144,7 @@ test('a successful booking stores the chosen doctor and service', function () {
         'doctor_id' => $this->doctor->id,
         'service_id' => $service->id,
         'starts_at' => now()->addDay()->setHour(10)->toDateTimeString(),
-    ])->assertRedirect('/');
+    ])->assertRedirect('/dashboard');
 
     $this->assertDatabaseHas('appointments', [
         'patient_id' => $this->patient->id,
@@ -277,7 +277,7 @@ test('a patient can book using a slot token from availability', function () {
 
     $this->actingAs($this->patient)->post('/bookings', [
         'slot_token' => $tokens['09:00'],
-    ])->assertRedirect('/')->assertSessionHas('success');
+    ])->assertRedirect('/dashboard')->assertSessionHas('success');
 
     $this->assertDatabaseHas('appointments', [
         'patient_id' => $this->patient->id,
@@ -334,7 +334,7 @@ test('booking with a slot token does not re-query schedules or blocked times', f
 
     $this->actingAs($this->patient)->post('/bookings', [
         'slot_token' => $tokens['09:00'],
-    ])->assertRedirect('/');
+    ])->assertRedirect('/dashboard');
 
     expect(collect($queries)->contains(
         fn (string $sql) => str_contains($sql, 'doctor_schedules')
