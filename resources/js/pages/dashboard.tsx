@@ -65,7 +65,11 @@ function formatDate(value: string): string {
     });
 }
 
-function CancelAppointmentDialog({ appointment }: { appointment: AppointmentRow }) {
+function CancelAppointmentDialog({
+    appointment,
+}: {
+    appointment: AppointmentRow;
+}) {
     const { patch, processing } = useForm({});
 
     function handleCancel() {
@@ -258,7 +262,7 @@ export default function Dashboard({
                                             </th>
                                             {isPatient && (
                                                 <th
-                                                    className="px-6 py-3 font-medium text-right"
+                                                    className="px-6 py-3 text-right font-medium"
                                                     scope="col"
                                                 >
                                                     Actions
@@ -309,7 +313,7 @@ export default function Dashboard({
                                                         className={
                                                             appointment.status ===
                                                             'confirmed'
-                                                                ? 'bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300 capitalize'
+                                                                ? 'bg-green-50 text-green-700 capitalize dark:bg-green-950 dark:text-green-300'
                                                                 : 'capitalize'
                                                         }
                                                     >
@@ -413,7 +417,7 @@ export default function Dashboard({
                                             </th>
                                             {isPatient && (
                                                 <th
-                                                    className="px-6 py-3 font-medium text-right"
+                                                    className="px-6 py-3 text-right font-medium"
                                                     scope="col"
                                                 >
                                                     Actions
@@ -468,13 +472,11 @@ export default function Dashboard({
                                                             className={
                                                                 appointment.status ===
                                                                 'confirmed'
-                                                                    ? 'bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300 capitalize'
+                                                                    ? 'bg-green-50 text-green-700 capitalize dark:bg-green-950 dark:text-green-300'
                                                                     : 'capitalize'
                                                             }
                                                         >
-                                                            {
-                                                                appointment.status
-                                                            }
+                                                            {appointment.status}
                                                         </Badge>
                                                     </td>
                                                     {isPatient && (

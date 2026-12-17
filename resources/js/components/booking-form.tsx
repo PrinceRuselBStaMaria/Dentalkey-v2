@@ -244,10 +244,14 @@ export default function BookingForm({ doctors, services }: Props) {
                                                 <button
                                                     type="button"
                                                     onClick={() => {
-                                                        setData('starts_at', value);
+                                                        setData(
+                                                            'starts_at',
+                                                            value,
+                                                        );
                                                         setData(
                                                             'slot_token',
-                                                            slotTokens[time] ?? '',
+                                                            slotTokens[time] ??
+                                                                '',
                                                         );
                                                     }}
                                                     aria-pressed={isSelected}
