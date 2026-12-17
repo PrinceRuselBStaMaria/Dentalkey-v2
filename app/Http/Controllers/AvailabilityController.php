@@ -9,6 +9,7 @@ use App\Models\Doctor;
 use App\Models\Service;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Crypt;
 
 class AvailabilityController extends Controller
 {
@@ -35,6 +36,7 @@ class AvailabilityController extends Controller
             ->get();
 
         $slots = [];
+        $slotTokens = [];
 
         foreach ($doctor->schedules()->where('day_of_week', $day->dayOfWeek)->get() as $window) {
             $cursor = $day->copy()->setTimeFromTimeString($window->start_time);
@@ -52,13 +54,23 @@ class AvailabilityController extends Controller
                 );
 
                 if (! $taken && ! $isBlocked && $cursor->isFuture()) {
-                    $slots[] = $cursor->format('H:i');
+                    $time = $cursor->format('H:i');
+
+                    $slots[] = $time;
+                    $slotTokens[$time] = Crypt::encrypt([
+                        'doctor_id' => $doctor->id,
+                        'service_id' => $service->id,
+                        'starts_at' => $cursor->toDateTimeString(),
+                    ]);
                 }
 
                 $cursor->addMinutes($service->duration_minutes);
             }
         }
 
-        return response()->json(['slots' => $slots]);
+        return response()->json([
+            'slots' => $slots,
+            'slot_tokens' => $slotTokens,
+        ]);
     }
 }

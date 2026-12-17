@@ -43,10 +43,12 @@ export default function BookingForm({ doctors, services }: Props) {
         doctor_id: '',
         service_id: '',
         starts_at: '',
+        slot_token: '',
     });
 
     const [date, setDate] = useState('');
     const [slots, setSlots] = useState<string[]>([]);
+    const [slotTokens, setSlotTokens] = useState<Record<string, string>>({});
     const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle');
 
     function submit(event: SubmitEvent<HTMLFormElement>) {
@@ -56,8 +58,10 @@ export default function BookingForm({ doctors, services }: Props) {
 
     useEffect(() => {
         setData('starts_at', '');
+        setData('slot_token', '');
         if (!data.doctor_id || !data.service_id || !date) {
             setSlots([]);
+            setSlotTokens({});
             setStatus('idle');
             return;
         }
@@ -76,16 +80,19 @@ export default function BookingForm({ doctors, services }: Props) {
                 if (!res.ok) {
                     setStatus('error');
                     setSlots([]);
+                    setSlotTokens({});
                     return;
                 }
                 return res.json().then((json) => {
                     setSlots(json.slots ?? []);
+                    setSlotTokens(json.slot_tokens ?? {});
                     setStatus('idle');
                 });
             })
             .catch(() => {
                 setStatus('error');
                 setSlots([]);
+                setSlotTokens({});
             });
     }, [data.doctor_id, data.service_id, date, setData]);
 
@@ -236,12 +243,13 @@ export default function BookingForm({ doctors, services }: Props) {
                                             <Fragment key={time}>
                                                 <button
                                                     type="button"
-                                                    onClick={() =>
+                                                    onClick={() => {
+                                                        setData('starts_at', value);
                                                         setData(
-                                                            'starts_at',
-                                                            value,
-                                                        )
-                                                    }
+                                                            'slot_token',
+                                                            slotTokens[time] ?? '',
+                                                        );
+                                                    }}
                                                     aria-pressed={isSelected}
                                                     className={cn(
                                                         'w-full rounded-md px-3 py-2 text-left text-sm transition-colors',

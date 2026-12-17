@@ -6,6 +6,7 @@ use App\Models\Role;
 use App\Models\Service;
 use App\Models\User;
 use App\Services\BookingService;
+use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('a guest cannot book an appointment', function () {
@@ -246,6 +247,89 @@ test('booking rejects a time during a clinic-wide block', function () {
     $this->assertDatabaseCount('appointments', 0);
 });
 
+test('a patient can book using a slot token from availability', function () {
+    $monday = now()->next(Carbon\Carbon::MONDAY)->startOfDay();
+    $service = Service::factory()->create(['duration_minutes' => 30]);
+
+    $this->doctor->schedules()->create([
+        'day_of_week' => Carbon\Carbon::MONDAY,
+        'start_time' => '09:00',
+        'end_time' => '10:00',
+    ]);
+
+    $tokens = $this->actingAs($this->patient)->getJson('/availability?'.http_build_query([
+        'doctor_id' => $this->doctor->id,
+        'service_id' => $service->id,
+        'date' => $monday->toDateString(),
+    ]))->assertOk()->json('slot_tokens');
+
+    $this->actingAs($this->patient)->post('/bookings', [
+        'slot_token' => $tokens['09:00'],
+    ])->assertRedirect('/')->assertSessionHas('success');
+
+    $this->assertDatabaseHas('appointments', [
+        'patient_id' => $this->patient->id,
+        'doctor_id' => $this->doctor->id,
+        'service_id' => $service->id,
+        'starts_at' => $monday->copy()->setTime(9, 0)->toDateTimeString(),
+        'status' => 'confirmed',
+    ]);
+});
+
+test('booking rejects a tampered slot token', function () {
+    $monday = now()->next(Carbon\Carbon::MONDAY)->startOfDay();
+    $service = Service::factory()->create(['duration_minutes' => 30]);
+
+    $this->doctor->schedules()->create([
+        'day_of_week' => Carbon\Carbon::MONDAY,
+        'start_time' => '09:00',
+        'end_time' => '10:00',
+    ]);
+
+    $tokens = $this->actingAs($this->patient)->getJson('/availability?'.http_build_query([
+        'doctor_id' => $this->doctor->id,
+        'service_id' => $service->id,
+        'date' => $monday->toDateString(),
+    ]))->assertOk()->json('slot_tokens');
+
+    $this->actingAs($this->patient)->post('/bookings', [
+        'slot_token' => $tokens['09:00'].'tampered',
+    ])->assertSessionHasErrors(['slot_token']);
+
+    $this->assertDatabaseCount('appointments', 0);
+});
+
+test('booking with a slot token does not re-query schedules or blocked times', function () {
+    $monday = now()->next(Carbon\Carbon::MONDAY)->startOfDay();
+    $service = Service::factory()->create(['duration_minutes' => 30]);
+
+    $this->doctor->schedules()->create([
+        'day_of_week' => Carbon\Carbon::MONDAY,
+        'start_time' => '09:00',
+        'end_time' => '10:00',
+    ]);
+
+    $tokens = $this->actingAs($this->patient)->getJson('/availability?'.http_build_query([
+        'doctor_id' => $this->doctor->id,
+        'service_id' => $service->id,
+        'date' => $monday->toDateString(),
+    ]))->assertOk()->json('slot_tokens');
+
+    $queries = [];
+    DB::listen(function ($query) use (&$queries) {
+        $queries[] = $query->sql;
+    });
+
+    $this->actingAs($this->patient)->post('/bookings', [
+        'slot_token' => $tokens['09:00'],
+    ])->assertRedirect('/');
+
+    expect(collect($queries)->contains(
+        fn (string $sql) => str_contains($sql, 'doctor_schedules')
+            || str_contains($sql, 'blocked_times')
+    ))->toBeFalse();
+});
+
 test('availability lists free slots and hides booked ones', function () {
     $monday = now()->next(Carbon\Carbon::MONDAY)->startOfDay();
     $service = Service::factory()->create(['duration_minutes' => 60]);
@@ -267,5 +351,5 @@ test('availability lists free slots and hides booked ones', function () {
         'date' => $monday->toDateString(),
     ]))
         ->assertOk()
-        ->assertExactJson(['slots' => ['09:00', '11:00']]);
+        ->assertJsonPath('slots', ['09:00', '11:00']);
 });

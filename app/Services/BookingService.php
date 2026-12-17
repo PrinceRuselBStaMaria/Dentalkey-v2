@@ -14,17 +14,22 @@ use Illuminate\Support\Facades\DB;
 
 class BookingService
 {
-    public function book(User $patient, Doctor $doctor, Service $service, CarbonInterface $startsAt): Appointment
-    {
+    public function book(
+        User $patient,
+        Doctor $doctor,
+        Service $service,
+        CarbonInterface $startsAt,
+        bool $verifyScheduleAndBlockedTimes = true,
+    ): Appointment {
         if ($startsAt->isPast()) {
             throw new Exception('Cannot book in the past');
         }
         $endsAt = $startsAt->copy()->addMinutes($service->duration_minutes);
 
-        return DB::transaction(function () use ($patient, $doctor, $service, $startsAt, $endsAt) {
+        return DB::transaction(function () use ($patient, $doctor, $service, $startsAt, $endsAt, $verifyScheduleAndBlockedTimes) {
             Doctor::where('id', $doctor->id)->lockForUpdate()->first();
 
-            if ($doctor->schedules()->exists()) {
+            if ($verifyScheduleAndBlockedTimes && $doctor->schedules()->exists()) {
                 $fitsSchedule = $doctor->schedules()
                     ->where('day_of_week', $startsAt->dayOfWeek)
                     ->get()
@@ -51,17 +56,19 @@ class BookingService
                 throw new SlotTakenException('Slot Taken');
             }
 
-            $isBlocked = BlockedTime::query()
-                ->where(function ($query) use ($doctor) {
-                    $query->where('doctor_id', $doctor->id)
-                        ->orWhereNull('doctor_id');
-                })
-                ->where('starts_at', '<', $endsAt)
-                ->where('ends_at', '>', $startsAt)
-                ->exists();
+            if ($verifyScheduleAndBlockedTimes) {
+                $isBlocked = BlockedTime::query()
+                    ->where(function ($query) use ($doctor) {
+                        $query->where('doctor_id', $doctor->id)
+                            ->orWhereNull('doctor_id');
+                    })
+                    ->where('starts_at', '<', $endsAt)
+                    ->where('ends_at', '>', $startsAt)
+                    ->exists();
 
-            if ($isBlocked) {
-                throw new SlotTakenException('Slot Taken');
+                if ($isBlocked) {
+                    throw new SlotTakenException('Slot Taken');
+                }
             }
 
             return Appointment::create([
