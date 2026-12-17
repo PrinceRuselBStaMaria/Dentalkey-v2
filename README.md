@@ -2,21 +2,22 @@
 
 A clinic management and appointment booking system built with Laravel, React (Inertia.js), and Spatie roles. Features dynamic scheduling and conflict checking.
 
-## Password
+## Demo credentials
 
--password
+Password for all demo accounts: `password`
 
-## Admin:
+### Admin
 
-admin@dentalkey.demo (admin)
+- `admin@dentalkey.demo` — Alex Rivera (admin)
 
-## Doctors:
+### Doctors
 
-Mon–Fri 09:00:00–17:00:00 DoctorSchedule records
+Doctor accounts have the `doctor` role and Mon–Fri 09:00–17:00 `DoctorSchedule` records.
 
-- doctor@dentalkey.demo (staff, General Dentistry)
-- marcus@dentalkey.demo (staff, Orthodontics)
+- `doctor@dentalkey.demo` — Dr. Elena Vance (doctor, General Dentistry)
+- `marcus@dentalkey.demo` — Dr. Marcus Chen (doctor, Orthodontics)
 
-## Patients:
+### Patients
 
-patient@dentalkey.demo (patient) and samira@dentalkey.demo (patient)
+- `patient@dentalkey.demo` — Jordan Taylor (patient)
+- `samira@dentalkey.demo` — Samira Patel (patient)

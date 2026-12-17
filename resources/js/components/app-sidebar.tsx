@@ -1,5 +1,5 @@
-import { Link } from '@inertiajs/react';
-import { LayoutGrid } from 'lucide-react';
+import { Link, usePage } from '@inertiajs/react';
+import { CalendarPlus, LayoutGrid } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -13,17 +13,28 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { create as createBooking } from '@/routes/bookings';
 import type { NavItem } from '@/types';
 
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
-];
+const dashboardNavItem: NavItem = {
+    title: 'Dashboard',
+    href: dashboard(),
+    icon: LayoutGrid,
+};
+
+const bookingNavItem: NavItem = {
+    title: 'Book an appointment',
+    href: createBooking(),
+    icon: CalendarPlus,
+};
 
 export function AppSidebar() {
+    const { auth } = usePage().props;
+    const isPatient = auth.roles.includes('patient');
+    const mainNavItems = isPatient
+        ? [dashboardNavItem, bookingNavItem]
+        : [dashboardNavItem];
+
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>

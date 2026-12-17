@@ -19,13 +19,15 @@ class DashboardController extends Controller
         abort_unless($user?->hasAnyRole(['admin', 'staff', 'doctor', 'patient']), 403, 'You do not have access to the dashboard.');
 
         $isPatient = $user->hasRole('patient');
+        $isDoctor = $user->hasRole('doctor');
 
         $startOfToday = now()->startOfDay();
         $endOfToday = now()->endOfDay();
 
-        // 2. Patients only ever see their own appointments
+        // 2. Patients only see their own appointments; doctors only see theirs
         $appointmentQuery = Appointment::query()
-            ->when($isPatient, fn ($query) => $query->where('patient_id', $user->id));
+            ->when($isPatient, fn ($query) => $query->where('patient_id', $user->id))
+            ->when($isDoctor, fn ($query) => $query->where('doctor_id', $user->doctor?->id));
 
         return Inertia::render('dashboard', [
             'isPatient' => $isPatient,
@@ -51,16 +53,32 @@ class DashboardController extends Controller
                 ->where('status', '!=', 'cancelled')
                 ->orderBy('starts_at')
                 ->get()
-                ->map(fn (Appointment $appointment): array => [
-                    'id' => $appointment->id,
-                    'startsAt' => $appointment->starts_at->toIso8601String(),
-                    'endsAt' => $appointment->ends_at->toIso8601String(),
-                    'status' => $appointment->status,
-                    'patient' => $appointment->patient?->name,
-                    'clinician' => $appointment->doctor?->user?->name,
-                    'service' => $appointment->service?->name,
-                ])
+                ->map(fn (Appointment $appointment): array => $this->appointmentRow($appointment))
+                ->all(),
+            'upcomingAppointments' => (clone $appointmentQuery)
+                ->with(['patient', 'doctor.user', 'service'])
+                ->where('starts_at', '>=', now())
+                ->where('status', 'confirmed')
+                ->orderBy('starts_at')
+                ->get()
+                ->map(fn (Appointment $appointment): array => $this->appointmentRow($appointment))
                 ->all(),
         ]);
+    }
+
+    /**
+     * @return array{id: string, startsAt: string, endsAt: string, status: string, patient: string|null, clinician: string|null, service: string|null}
+     */
+    private function appointmentRow(Appointment $appointment): array
+    {
+        return [
+            'id' => $appointment->id,
+            'startsAt' => $appointment->starts_at->format('Y-m-d\TH:i:s'),
+            'endsAt' => $appointment->ends_at->format('Y-m-d\TH:i:s'),
+            'status' => $appointment->status,
+            'patient' => $appointment->patient?->name,
+            'clinician' => $appointment->doctor?->user?->name,
+            'service' => $appointment->service?->name,
+        ];
     }
 }
