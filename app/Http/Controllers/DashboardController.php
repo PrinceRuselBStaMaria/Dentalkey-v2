@@ -55,8 +55,8 @@ class DashboardController extends Controller
                 ->get()
                 ->map(fn (Appointment $appointment): array => [
                     'id' => $appointment->id,
-                    'startsAt' => $appointment->starts_at->toIso8601String(),
-                    'endsAt' => $appointment->ends_at->toIso8601String(),
+                    'startsAt' => $appointment->starts_at->format('Y-m-d\TH:i:s'),
+                    'endsAt' => $appointment->ends_at->format('Y-m-d\TH:i:s'),
                     'status' => $appointment->status,
                     'patient' => $appointment->patient?->name,
                     'clinician' => $appointment->doctor?->user?->name,

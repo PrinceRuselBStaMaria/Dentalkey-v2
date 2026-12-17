@@ -260,3 +260,24 @@ test('cancelled appointments are left out of the day schedule', function () {
         ->has('todaySchedule', 0)
     );
 });
+
+test('dashboard returns appointment times as clinic wall-clock times without a timezone offset', function () {
+    $this->travelTo('2026-12-16 08:00:00');
+
+    Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
+    $admin = User::factory()->create();
+    $admin->assignRole('admin');
+
+    Appointment::factory()->create([
+        'starts_at' => now()->setTime(10, 0),
+        'ends_at' => now()->setTime(10, 30),
+    ]);
+
+    $this->actingAs($admin)->get(route('dashboard'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->has('todaySchedule', 1)
+            ->where('todaySchedule.0.startsAt', '2026-12-16T10:00:00')
+            ->where('todaySchedule.0.endsAt', '2026-12-16T10:30:00')
+        );
+});
