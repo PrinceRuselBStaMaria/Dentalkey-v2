@@ -200,7 +200,7 @@ export default function BookingForm({ doctors, services }: Props) {
                     <FieldSet>
                         <FieldLegend>Available times</FieldLegend>
                         <FieldDescription>
-                            Times are shown in your local time zone.
+                            Times are shown in the clinic’s local time zone.
                         </FieldDescription>
 
                         {!hasSelection && (

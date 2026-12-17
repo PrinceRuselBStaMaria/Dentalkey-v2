@@ -83,6 +83,27 @@ test('availability hides times that already passed today', function () {
         ->assertJsonPath('slots', ['10:30', '11:00', '11:30']);
 });
 
+test('availability hides times that already passed in the clinic timezone', function () {
+    $this->travelTo(Carbon::parse('2026-12-17 15:00:00', 'Asia/Manila')); // Thursday
+
+    $patient = User::factory()->create();
+    $doctor = Doctor::factory()->create();
+    $service = Service::factory()->create(['duration_minutes' => 30]);
+    $doctor->schedules()->create([
+        'day_of_week' => Carbon::THURSDAY,
+        'start_time' => '09:00',
+        'end_time' => '17:00',
+    ]);
+
+    $this->actingAs($patient)->getJson('/availability?'.http_build_query([
+        'doctor_id' => $doctor->id,
+        'service_id' => $service->id,
+        'date' => '2026-12-17',
+    ]))
+        ->assertOk()
+        ->assertJsonPath('slots', ['15:30', '16:00', '16:30']);
+});
+
 test('availability ignores cancelled appointments', function () {
     $patient = User::factory()->create();
     $doctor = Doctor::factory()->create();

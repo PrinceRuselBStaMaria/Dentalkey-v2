@@ -117,6 +117,18 @@ test('booking rejects a start time in the past', function () {
     $this->assertDatabaseCount('appointments', 0);
 });
 
+test('booking rejects a time that already passed in the clinic timezone', function () {
+    $this->travelTo(Carbon\Carbon::parse('2026-12-17 15:00:00', 'Asia/Manila'));
+
+    $this->actingAs($this->patient)->post('/bookings', [
+        'doctor_id' => $this->doctor->id,
+        'service_id' => $this->service->id,
+        'starts_at' => '2026-12-17T10:00:00',
+    ])->assertSessionHasErrors(['starts_at']);
+
+    $this->assertDatabaseCount('appointments', 0);
+});
+
 test('booking rejects unknown doctor and service', function () {
     $this->actingAs($this->patient)->post('/bookings', [
         'doctor_id' => '00000000-0000-0000-0000-000000000000',
