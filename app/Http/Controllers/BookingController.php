@@ -17,7 +17,10 @@ class BookingController extends Controller
     public function create(): Response
     {
         return Inertia::render('bookings/create', [
-            'doctors' => Doctor::query()->with('user')->get()
+            'doctors' => Doctor::query()
+                ->with('user')
+                ->whereHas('user.roles', fn ($query) => $query->where('name', 'doctor'))
+                ->get()
                 ->map(fn (Doctor $doctor): array => [
                     'id' => $doctor->id,
                     'name' => $doctor->user?->name,

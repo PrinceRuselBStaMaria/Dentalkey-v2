@@ -33,14 +33,14 @@ class DatabaseSeeder extends Seeder
         $doctorUserOne = $this->seedUser(
             name: 'Dr. Elena Vance',
             email: 'doctor@dentalkey.demo',
-            role: 'staff',
+            role: 'doctor',
             phone: '555-0102',
         );
 
         $doctorUserTwo = $this->seedUser(
             name: 'Dr. Marcus Chen',
             email: 'marcus@dentalkey.demo',
-            role: 'staff',
+            role: 'doctor',
             phone: '555-0103',
         );
 

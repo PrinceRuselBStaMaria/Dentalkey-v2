@@ -3,6 +3,7 @@
 use App\Http\Controllers\AvailabilityController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\UserRoleController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
@@ -14,6 +15,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('availability', AvailabilityController::class)->name('availability');
     // post
     Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
+    Route::put('/admin/users/{user}/role', [UserRoleController::class, 'update'])->name('admin.users.role.update');
 });
 
 require __DIR__.'/settings.php';

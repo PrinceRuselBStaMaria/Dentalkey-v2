@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Appointment;
+use App\Models\Doctor;
 use App\Models\Role;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -128,6 +129,115 @@ test('admins see every patient\'s appointments on the dashboard', function () {
             ->has('todaySchedule', 2)
             ->where('todaySchedule.0.patient', $firstPatient->name)
             ->where('todaySchedule.1.patient', $secondPatient->name)
+        );
+});
+
+test('doctors only see their own appointments in today\'s schedule', function () {
+    $this->travelTo('2026-12-16 08:00:00');
+
+    Role::firstOrCreate(['name' => 'doctor', 'guard_name' => 'web']);
+    $doctorUser = User::factory()->create(['name' => 'Dr. Elena Vance']);
+    $doctorUser->assignRole('doctor');
+    $doctor = Doctor::factory()->for($doctorUser, 'user')->create();
+
+    $otherDoctorUser = User::factory()->create(['name' => 'Dr. Marcus Chen']);
+    $otherDoctorUser->assignRole('doctor');
+    $otherDoctor = Doctor::factory()->for($otherDoctorUser, 'user')->create();
+
+    $ownPatient = User::factory()->create(['name' => 'Jordan Taylor']);
+    $otherPatient = User::factory()->create(['name' => 'Samira Patel']);
+
+    Appointment::factory()->for($ownPatient, 'patient')->create([
+        'doctor_id' => $doctor->id,
+        'starts_at' => now()->setTime(10, 0),
+        'ends_at' => now()->setTime(10, 30),
+    ]);
+
+    Appointment::factory()->for($otherPatient, 'patient')->create([
+        'doctor_id' => $otherDoctor->id,
+        'starts_at' => now()->setTime(11, 0),
+        'ends_at' => now()->setTime(11, 30),
+    ]);
+
+    $this->actingAs($doctorUser)->get(route('dashboard'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('dashboard')
+            ->has('todaySchedule', 1)
+            ->where('todaySchedule.0.patient', 'Jordan Taylor')
+            ->where('todaySchedule.0.clinician', 'Dr. Elena Vance')
+            ->where('todaySchedule.0.service', fn ($service) => is_string($service))
+        );
+});
+
+test('doctors only see their own appointments in the dashboard stats', function () {
+    $this->travelTo('2026-12-16 08:00:00');
+
+    Role::firstOrCreate(['name' => 'doctor', 'guard_name' => 'web']);
+    $doctorUser = User::factory()->create();
+    $doctorUser->assignRole('doctor');
+    $doctor = Doctor::factory()->for($doctorUser, 'user')->create();
+
+    $otherDoctorUser = User::factory()->create();
+    $otherDoctorUser->assignRole('doctor');
+    $otherDoctor = Doctor::factory()->for($otherDoctorUser, 'user')->create();
+
+    Appointment::factory()->create([
+        'doctor_id' => $doctor->id,
+        'starts_at' => now()->setTime(10, 0),
+        'ends_at' => now()->setTime(10, 30),
+        'status' => 'confirmed',
+    ]);
+
+    Appointment::factory()->create([
+        'doctor_id' => $doctor->id,
+        'starts_at' => now()->subDays(3)->setTime(10, 0),
+        'ends_at' => now()->subDays(3)->setTime(10, 30),
+        'status' => 'completed',
+    ]);
+
+    Appointment::factory()->create([
+        'doctor_id' => $otherDoctor->id,
+        'starts_at' => now()->setTime(11, 0),
+        'ends_at' => now()->setTime(11, 30),
+        'status' => 'confirmed',
+    ]);
+
+    Appointment::factory()->create([
+        'doctor_id' => $otherDoctor->id,
+        'starts_at' => now()->subDays(4)->setTime(11, 0),
+        'ends_at' => now()->subDays(4)->setTime(11, 30),
+        'status' => 'completed',
+    ]);
+
+    $this->actingAs($doctorUser)->get(route('dashboard'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('dashboard')
+            ->where('stats.appointmentsToday', 1)
+            ->where('stats.upcomingThisWeek', 1)
+            ->where('stats.completedThisMonth', 1)
+        );
+});
+
+test('doctor users without a doctor profile see no clinic appointments', function () {
+    $this->travelTo('2026-12-16 08:00:00');
+
+    Role::firstOrCreate(['name' => 'doctor', 'guard_name' => 'web']);
+    $doctorUser = User::factory()->create();
+    $doctorUser->assignRole('doctor');
+
+    Appointment::factory()->create([
+        'starts_at' => now()->setTime(10, 0),
+        'ends_at' => now()->setTime(10, 30),
+    ]);
+
+    $this->actingAs($doctorUser)->get(route('dashboard'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('dashboard')
+            ->where('stats.appointmentsToday', 0)
+            ->has('todaySchedule', 0)
         );
 });
 
