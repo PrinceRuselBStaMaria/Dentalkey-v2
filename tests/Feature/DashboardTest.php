@@ -281,3 +281,114 @@ test('dashboard returns appointment times as clinic wall-clock times without a t
             ->where('todaySchedule.0.endsAt', '2026-12-16T10:30:00')
         );
 });
+
+test('patients see only their own confirmed upcoming appointments', function () {
+    $this->travelTo('2026-12-16 08:00:00');
+
+    Role::firstOrCreate(['name' => 'patient', 'guard_name' => 'web']);
+    $patient = User::factory()->create();
+    $patient->assignRole('patient');
+    $otherPatient = User::factory()->create();
+
+    $later = Appointment::factory()->for($patient, 'patient')->create([
+        'starts_at' => now()->addDays(2)->setTime(14, 0),
+        'ends_at' => now()->addDays(2)->setTime(14, 30),
+        'status' => 'confirmed',
+    ]);
+
+    $sooner = Appointment::factory()->for($patient, 'patient')->create([
+        'starts_at' => now()->addDay()->setTime(9, 0),
+        'ends_at' => now()->addDay()->setTime(9, 30),
+        'status' => 'confirmed',
+    ]);
+
+    // A later appointment today is upcoming too, even though it is also in todaySchedule.
+    $today = Appointment::factory()->for($patient, 'patient')->create([
+        'starts_at' => now()->setTime(16, 0),
+        'ends_at' => now()->setTime(16, 30),
+        'status' => 'confirmed',
+    ]);
+
+    // Excluded: another patient, past, cancelled, completed.
+    Appointment::factory()->for($otherPatient, 'patient')->create([
+        'starts_at' => now()->addDay()->setTime(10, 0),
+        'ends_at' => now()->addDay()->setTime(10, 30),
+        'status' => 'confirmed',
+    ]);
+
+    Appointment::factory()->for($patient, 'patient')->create([
+        'starts_at' => now()->subDay()->setTime(10, 0),
+        'ends_at' => now()->subDay()->setTime(10, 30),
+        'status' => 'confirmed',
+    ]);
+
+    Appointment::factory()->for($patient, 'patient')->create([
+        'starts_at' => now()->addDay()->setTime(11, 0),
+        'ends_at' => now()->addDay()->setTime(11, 30),
+        'status' => 'cancelled',
+    ]);
+
+    Appointment::factory()->for($patient, 'patient')->create([
+        'starts_at' => now()->addDay()->setTime(12, 0),
+        'ends_at' => now()->addDay()->setTime(12, 30),
+        'status' => 'completed',
+    ]);
+
+    $this->actingAs($patient)->get(route('dashboard'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('dashboard')
+            ->has('upcomingAppointments', 3)
+            ->where('upcomingAppointments.0.id', $today->id)
+            ->where('upcomingAppointments.0.startsAt', '2026-12-16T16:00:00')
+            ->where('upcomingAppointments.0.endsAt', '2026-12-16T16:30:00')
+            ->where('upcomingAppointments.0.status', 'confirmed')
+            ->where('upcomingAppointments.0.clinician', fn ($value) => is_string($value))
+            ->where('upcomingAppointments.0.service', fn ($value) => is_string($value))
+            ->where('upcomingAppointments.1.id', $sooner->id)
+            ->where('upcomingAppointments.1.startsAt', '2026-12-17T09:00:00')
+            ->where('upcomingAppointments.2.id', $later->id)
+        );
+});
+
+test('doctors see only their own confirmed upcoming appointments', function () {
+    $this->travelTo('2026-12-16 08:00:00');
+
+    Role::firstOrCreate(['name' => 'doctor', 'guard_name' => 'web']);
+    $doctorUser = User::factory()->create();
+    $doctorUser->assignRole('doctor');
+    $doctor = Doctor::factory()->for($doctorUser, 'user')->create();
+
+    $otherDoctorUser = User::factory()->create();
+    $otherDoctorUser->assignRole('doctor');
+    $otherDoctor = Doctor::factory()->for($otherDoctorUser, 'user')->create();
+
+    $own = Appointment::factory()->create([
+        'doctor_id' => $doctor->id,
+        'starts_at' => now()->addDay()->setTime(10, 0),
+        'ends_at' => now()->addDay()->setTime(10, 30),
+        'status' => 'confirmed',
+    ]);
+
+    Appointment::factory()->create([
+        'doctor_id' => $doctor->id,
+        'starts_at' => now()->addDay()->setTime(10, 30),
+        'ends_at' => now()->addDay()->setTime(11, 0),
+        'status' => 'cancelled',
+    ]);
+
+    Appointment::factory()->create([
+        'doctor_id' => $otherDoctor->id,
+        'starts_at' => now()->addDay()->setTime(11, 0),
+        'ends_at' => now()->addDay()->setTime(11, 30),
+        'status' => 'confirmed',
+    ]);
+
+    $this->actingAs($doctorUser)->get(route('dashboard'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('dashboard')
+            ->has('upcomingAppointments', 1)
+            ->where('upcomingAppointments.0.id', $own->id)
+        );
+});

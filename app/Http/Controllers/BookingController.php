@@ -4,12 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Exceptions\SlotTakenException;
 use App\Http\Requests\StoreBookingRequest;
+use App\Models\Appointment;
 use App\Models\Doctor;
 use App\Models\Service;
 use App\Services\BookingService;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -63,5 +65,28 @@ class BookingController extends Controller
         }
 
         return redirect('/')->with('success', 'Appointment booked.');
+    }
+
+    public function cancel(Appointment $appointment): RedirectResponse
+    {
+        Gate::authorize('cancel', $appointment);
+
+        if ($appointment->status !== 'confirmed') {
+            return back()->withErrors(['appointment' => 'Only confirmed appointments can be cancelled.']);
+        }
+
+        if ($appointment->starts_at->isPast()) {
+            return back()->withErrors(['appointment' => 'Appointments that have already started cannot be cancelled.']);
+        }
+
+        if ($appointment->starts_at->lessThan(now()->addHours(24))) {
+            return back()->withErrors(['appointment' => 'Appointments cannot be cancelled within 24 hours of the scheduled time.']);
+        }
+
+        $appointment->update(['status' => 'cancelled']);
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Appointment cancelled.')]);
+
+        return back()->with('success', 'Appointment cancelled.');
     }
 }

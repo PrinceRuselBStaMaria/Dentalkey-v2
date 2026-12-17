@@ -53,16 +53,32 @@ class DashboardController extends Controller
                 ->where('status', '!=', 'cancelled')
                 ->orderBy('starts_at')
                 ->get()
-                ->map(fn (Appointment $appointment): array => [
-                    'id' => $appointment->id,
-                    'startsAt' => $appointment->starts_at->format('Y-m-d\TH:i:s'),
-                    'endsAt' => $appointment->ends_at->format('Y-m-d\TH:i:s'),
-                    'status' => $appointment->status,
-                    'patient' => $appointment->patient?->name,
-                    'clinician' => $appointment->doctor?->user?->name,
-                    'service' => $appointment->service?->name,
-                ])
+                ->map(fn (Appointment $appointment): array => $this->appointmentRow($appointment))
+                ->all(),
+            'upcomingAppointments' => (clone $appointmentQuery)
+                ->with(['patient', 'doctor.user', 'service'])
+                ->where('starts_at', '>=', now())
+                ->where('status', 'confirmed')
+                ->orderBy('starts_at')
+                ->get()
+                ->map(fn (Appointment $appointment): array => $this->appointmentRow($appointment))
                 ->all(),
         ]);
+    }
+
+    /**
+     * @return array{id: string, startsAt: string, endsAt: string, status: string, patient: string|null, clinician: string|null, service: string|null}
+     */
+    private function appointmentRow(Appointment $appointment): array
+    {
+        return [
+            'id' => $appointment->id,
+            'startsAt' => $appointment->starts_at->format('Y-m-d\TH:i:s'),
+            'endsAt' => $appointment->ends_at->format('Y-m-d\TH:i:s'),
+            'status' => $appointment->status,
+            'patient' => $appointment->patient?->name,
+            'clinician' => $appointment->doctor?->user?->name,
+            'service' => $appointment->service?->name,
+        ];
     }
 }

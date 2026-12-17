@@ -15,6 +15,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('availability', AvailabilityController::class)->name('availability');
     // post
     Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
+    Route::patch('/bookings/{appointment}/cancel', [BookingController::class, 'cancel'])->name('bookings.cancel');
     Route::put('/admin/users/{user}/role', [UserRoleController::class, 'update'])->name('admin.users.role.update');
 });
 
