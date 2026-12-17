@@ -39,9 +39,8 @@ export default function Navbar() {
 
     return (
         <header
-            className={`sticky top-0 z-40 bg-white transition-transform duration-300 ${
-                showNavbar ? 'translate-y-0' : '-translate-y-full'
-            }`}
+            className={`sticky top-0 z-40 bg-white transition-transform duration-300 ${showNavbar ? 'translate-y-0' : '-translate-y-full'
+                }`}
         >
             <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 sm:px-10 lg:px-16">
                 <Link
@@ -49,27 +48,7 @@ export default function Navbar() {
                     href="/"
                     aria-label="Dentalkey — home"
                 >
-                    <svg
-                        aria-hidden="true"
-                        className="h-7 w-7 text-brand-600"
-                        fill="none"
-                        viewBox="0 0 32 32"
-                        xmlns="http://www.w3.org/2000/svg"
-                    >
-                        <path
-                            d="M16 4C11.5817 4 8 7.58172 8 12C8 17.5 11 22 13.5 26.5C14.2 27.8 15.1 28 16 28C16.9 28 17.8 27.8 18.5 26.5C21 22 24 17.5 24 12C24 7.58172 20.4183 4 16 4Z"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinejoin="round"
-                        />
-                        <path
-                            d="M16 9V17"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                        />
-                        <circle cx="16" cy="21" r="1.5" fill="currentColor" />
-                    </svg>
+                    <img src="/favicon.ico" alt="" className="h-7 w-7" />
                     <span className="font-display text-lg font-semibold tracking-[-0.01em] text-brand-950">
                         Dentalkey
                     </span>
