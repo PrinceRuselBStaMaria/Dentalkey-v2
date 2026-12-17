@@ -71,13 +71,34 @@ test('a successful booking flashes a success message', function () {
 
 test('a patient sees booking options on the booking page', function () {
     Role::firstOrCreate(['name' => 'patient', 'guard_name' => 'web']);
+    Role::firstOrCreate(['name' => 'doctor', 'guard_name' => 'web']);
     $this->patient->assignRole('patient');
+    $this->doctor->user->assignRole('doctor');
+
     $this->actingAs($this->patient)->get('/bookings/create')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('bookings/create')
             ->has('doctors', 1)
             ->has('services', 1)
+            ->where('doctors.0.name', $this->doctor->user->name));
+});
+
+test('only user accounts with the doctor role appear in the booking dropdown', function () {
+    Role::firstOrCreate(['name' => 'patient', 'guard_name' => 'web']);
+    Role::firstOrCreate(['name' => 'doctor', 'guard_name' => 'web']);
+    $this->patient->assignRole('patient');
+    $this->doctor->user->assignRole('doctor');
+
+    $staffDoctor = Doctor::factory()->create();
+    $staffDoctor->user->assignRole('patient');
+
+    $this->actingAs($this->patient)->get('/bookings/create')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('bookings/create')
+            ->has('doctors', 1)
+            ->where('doctors.0.id', $this->doctor->id)
             ->where('doctors.0.name', $this->doctor->user->name));
 });
 

@@ -102,6 +102,35 @@ test('the dashboard summarises the clinic day', function () {
     );
 });
 
+test('admins see every patient\'s appointments on the dashboard', function () {
+    Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
+    $admin = User::factory()->create();
+    $admin->assignRole('admin');
+    $firstPatient = User::factory()->create();
+    $secondPatient = User::factory()->create();
+
+    Appointment::factory()->for($firstPatient, 'patient')->create([
+        'starts_at' => now()->setTime(10, 0),
+        'ends_at' => now()->setTime(10, 30),
+    ]);
+
+    Appointment::factory()->for($secondPatient, 'patient')->create([
+        'starts_at' => now()->setTime(11, 0),
+        'ends_at' => now()->setTime(11, 30),
+    ]);
+
+    $this->actingAs($admin)->get(route('dashboard'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('dashboard')
+            ->where('isPatient', false)
+            ->where('stats.appointmentsToday', 2)
+            ->has('todaySchedule', 2)
+            ->where('todaySchedule.0.patient', $firstPatient->name)
+            ->where('todaySchedule.1.patient', $secondPatient->name)
+        );
+});
+
 test('cancelled appointments are left out of the day schedule', function () {
     Role::firstOrCreate(['name' => 'staff', 'guard_name' => 'web']);
     $user = User::factory()->create();
